@@ -15,6 +15,10 @@ INSERT INTO "icon_aliases" VALUES('arrow-up-1-0','arrow-up-10',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('arrow-up-a-z','arrow-up-az',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('arrow-up-narrow-wide','sort-asc',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('arrow-up-z-a','arrow-up-za',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('arrows-from-axis-dashed-horizontal','unfold-vertical',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('arrows-from-axis-dashed-vertical','unfold-horizontal',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('arrows-to-axis-dashed-horizontal','fold-vertical',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('arrows-to-axis-dashed-vertical','fold-horizontal',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('axis-3d','axis-3-d',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('badge-check','verified',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('badge-exclamation-point','badge-alert',0,'');
@@ -28,6 +32,10 @@ INSERT INTO "icon_aliases" VALUES('book-exclamation-point','book-alert',0,'');
 INSERT INTO "icon_aliases" VALUES('braces','curly-braces',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('building-complex','building-2',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('captions','subtitles',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('carets-to-axis-dashed-horizontal','flip-horizontal-2',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('carets-to-axis-dashed-horizontal','triangles-centerline-dashed-horizontal',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('carets-to-axis-dashed-vertical','flip-vertical-2',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('carets-to-axis-dashed-vertical','triangles-centerline-dashed-vertical',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('chart-area','area-chart',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('chart-bar','bar-chart-horizontal',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('chart-bar-big','bar-chart-horizontal-big',1,'alias.name');
@@ -150,6 +158,7 @@ INSERT INTO "icon_aliases" VALUES('grid-3x3-off','grid-3-x-3-off',1,'alias.name'
 INSERT INTO "icon_aliases" VALUES('half-note','music-3',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('hand-grab','grab',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('hand-helping','helping-hand',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('hockey-stick','ice-hockey',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('house','home',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('ice-cream-bowl','ice-cream-2',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('ice-cream-cone','ice-cream',1,'alias.name');
@@ -194,6 +203,7 @@ INSERT INTO "icon_aliases" VALUES('pen-line','edit-3',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('plug-zap','plug-zap-2',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('printer-3d','printer-3-d',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('rectangle-ellipsis','form-input',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('rectangle-horizontal-play','rectangle-landscape-play',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('rotate-3d','rotate-3-d',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('rotate-ccw-clock','history',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('rows-2','rows',1,'alias.name');
@@ -225,10 +235,12 @@ INSERT INTO "icon_aliases" VALUES('square-arrow-up-right','arrow-up-right-square
 INSERT INTO "icon_aliases" VALUES('square-arrow-up-right-exit','arrow-up-right-from-square',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('square-arrow-up-right-exit','square-arrow-out-up-right',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('square-asterisk','asterisk-square',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('square-axis-dashed-horizontal','flip-vertical',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('square-axis-dashed-horizontal','square-centerline-dashed-vertical',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('square-axis-dashed-vertical','flip-horizontal',1,'alias.name');
+INSERT INTO "icon_aliases" VALUES('square-axis-dashed-vertical','square-centerline-dashed-horizontal',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('square-bookmark','album',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('square-bottom-dashed-scissors','scissors-square-dashed-bottom',1,'alias.name');
-INSERT INTO "icon_aliases" VALUES('square-centerline-dashed-horizontal','flip-horizontal',1,'alias.name');
-INSERT INTO "icon_aliases" VALUES('square-centerline-dashed-vertical','flip-vertical',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('square-chart-gantt','gantt-chart-square',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('square-chart-gantt','square-gantt-chart',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('square-check','check-square-2',1,'alias.name');
@@ -289,8 +301,6 @@ INSERT INTO "icon_aliases" VALUES('trash','trash-2',1,'alias.duplicate');
 INSERT INTO "icon_aliases" VALUES('tree-palm','palmtree',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('triangle-exclamation-point','alert-triangle',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('triangle-exclamation-point','triangle-alert',0,'');
-INSERT INTO "icon_aliases" VALUES('triangles-centerline-dashed-horizontal','flip-horizontal-2',1,'alias.name');
-INSERT INTO "icon_aliases" VALUES('triangles-centerline-dashed-vertical','flip-vertical-2',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('tv-minimal','tv-2',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('university','school-2',1,'alias.name');
 INSERT INTO "icon_aliases" VALUES('user-round','user-2',1,'alias.name');
@@ -375,6 +385,16 @@ INSERT INTO "icon_categories" VALUES('aperture','photography');
 INSERT INTO "icon_categories" VALUES('app-window','development');
 INSERT INTO "icon_categories" VALUES('app-window','layout');
 INSERT INTO "icon_categories" VALUES('app-window-mac','$extends:app-window');
+INSERT INTO "icon_categories" VALUES('app-window-mac-minus','$extends:app-window-mac');
+INSERT INTO "icon_categories" VALUES('app-window-mac-plus','$extends:app-window-mac');
+INSERT INTO "icon_categories" VALUES('app-window-minus','design');
+INSERT INTO "icon_categories" VALUES('app-window-minus','development');
+INSERT INTO "icon_categories" VALUES('app-window-minus','files');
+INSERT INTO "icon_categories" VALUES('app-window-minus','layout');
+INSERT INTO "icon_categories" VALUES('app-window-plus','design');
+INSERT INTO "icon_categories" VALUES('app-window-plus','development');
+INSERT INTO "icon_categories" VALUES('app-window-plus','files');
+INSERT INTO "icon_categories" VALUES('app-window-plus','layout');
 INSERT INTO "icon_categories" VALUES('apple','food-beverage');
 INSERT INTO "icon_categories" VALUES('archive','files');
 INSERT INTO "icon_categories" VALUES('archive','mail');
@@ -462,6 +482,22 @@ INSERT INTO "icon_categories" VALUES('arrow-up-wide-narrow','text');
 INSERT INTO "icon_categories" VALUES('arrow-up-z-a','$extends:arrow-up');
 INSERT INTO "icon_categories" VALUES('arrow-up-z-a','layout');
 INSERT INTO "icon_categories" VALUES('arrow-up-z-a','text');
+INSERT INTO "icon_categories" VALUES('arrows-from-axis-dashed-horizontal','arrows');
+INSERT INTO "icon_categories" VALUES('arrows-from-axis-dashed-horizontal','layout');
+INSERT INTO "icon_categories" VALUES('arrows-from-axis-dashed-vertical','arrows');
+INSERT INTO "icon_categories" VALUES('arrows-from-axis-dashed-vertical','layout');
+INSERT INTO "icon_categories" VALUES('arrows-from-axis-horizontal','arrows');
+INSERT INTO "icon_categories" VALUES('arrows-from-axis-horizontal','layout');
+INSERT INTO "icon_categories" VALUES('arrows-from-axis-vertical','arrows');
+INSERT INTO "icon_categories" VALUES('arrows-from-axis-vertical','layout');
+INSERT INTO "icon_categories" VALUES('arrows-to-axis-dashed-horizontal','arrows');
+INSERT INTO "icon_categories" VALUES('arrows-to-axis-dashed-horizontal','layout');
+INSERT INTO "icon_categories" VALUES('arrows-to-axis-dashed-vertical','arrows');
+INSERT INTO "icon_categories" VALUES('arrows-to-axis-dashed-vertical','layout');
+INSERT INTO "icon_categories" VALUES('arrows-to-axis-horizontal','arrows');
+INSERT INTO "icon_categories" VALUES('arrows-to-axis-horizontal','layout');
+INSERT INTO "icon_categories" VALUES('arrows-to-axis-vertical','arrows');
+INSERT INTO "icon_categories" VALUES('arrows-to-axis-vertical','layout');
 INSERT INTO "icon_categories" VALUES('arrows-up-from-line','arrows');
 INSERT INTO "icon_categories" VALUES('arrows-up-from-line','transportation');
 INSERT INTO "icon_categories" VALUES('asterisk','development');
@@ -490,6 +526,7 @@ INSERT INTO "icon_categories" VALUES('axis-3d','design');
 INSERT INTO "icon_categories" VALUES('azerbaijani-manat','finance');
 INSERT INTO "icon_categories" VALUES('baby','accessibility');
 INSERT INTO "icon_categories" VALUES('baby','people');
+INSERT INTO "icon_categories" VALUES('backpack','education');
 INSERT INTO "icon_categories" VALUES('backpack','gaming');
 INSERT INTO "icon_categories" VALUES('backpack','travel');
 INSERT INTO "icon_categories" VALUES('bacon','food-beverage');
@@ -531,6 +568,9 @@ INSERT INTO "icon_categories" VALUES('badge-turkish-lira','shopping');
 INSERT INTO "icon_categories" VALUES('badge-x','social');
 INSERT INTO "icon_categories" VALUES('baggage-claim','transportation');
 INSERT INTO "icon_categories" VALUES('baggage-claim','travel');
+INSERT INTO "icon_categories" VALUES('balcony','buildings');
+INSERT INTO "icon_categories" VALUES('balcony','home');
+INSERT INTO "icon_categories" VALUES('balcony','travel');
 INSERT INTO "icon_categories" VALUES('ball-wave','sports');
 INSERT INTO "icon_categories" VALUES('balloon','emoji');
 INSERT INTO "icon_categories" VALUES('ban','account');
@@ -542,9 +582,14 @@ INSERT INTO "icon_categories" VALUES('banknote-arrow-down','$extends:banknote');
 INSERT INTO "icon_categories" VALUES('banknote-arrow-up','$extends:banknote');
 INSERT INTO "icon_categories" VALUES('banknote-check','$extends:banknote');
 INSERT INTO "icon_categories" VALUES('banknote-x','$extends:banknote');
+INSERT INTO "icon_categories" VALUES('barcode','logistics');
 INSERT INTO "icon_categories" VALUES('barcode','shopping');
 INSERT INTO "icon_categories" VALUES('barrel','food-beverage');
+INSERT INTO "icon_categories" VALUES('baseball','gaming');
+INSERT INTO "icon_categories" VALUES('baseball','sports');
 INSERT INTO "icon_categories" VALUES('baseline','text');
+INSERT INTO "icon_categories" VALUES('basketball','gaming');
+INSERT INTO "icon_categories" VALUES('basketball','sports');
 INSERT INTO "icon_categories" VALUES('bath','home');
 INSERT INTO "icon_categories" VALUES('bath','travel');
 INSERT INTO "icon_categories" VALUES('battery','devices');
@@ -554,6 +599,9 @@ INSERT INTO "icon_categories" VALUES('battery-full','$extends:battery');
 INSERT INTO "icon_categories" VALUES('battery-low','$extends:battery');
 INSERT INTO "icon_categories" VALUES('battery-medium','$extends:battery');
 INSERT INTO "icon_categories" VALUES('battery-plus','devices');
+INSERT INTO "icon_categories" VALUES('beach-ball','gaming');
+INSERT INTO "icon_categories" VALUES('beach-ball','sports');
+INSERT INTO "icon_categories" VALUES('beach-ball','travel');
 INSERT INTO "icon_categories" VALUES('beaker','gaming');
 INSERT INTO "icon_categories" VALUES('beaker','science');
 INSERT INTO "icon_categories" VALUES('bean','food-beverage');
@@ -620,6 +668,7 @@ INSERT INTO "icon_categories" VALUES('bone','gaming');
 INSERT INTO "icon_categories" VALUES('bone','medical');
 INSERT INTO "icon_categories" VALUES('bone-fracture','medical');
 INSERT INTO "icon_categories" VALUES('book','development');
+INSERT INTO "icon_categories" VALUES('book','education');
 INSERT INTO "icon_categories" VALUES('book','gaming');
 INSERT INTO "icon_categories" VALUES('book','text');
 INSERT INTO "icon_categories" VALUES('book-a','gaming');
@@ -651,6 +700,7 @@ INSERT INTO "icon_categories" VALUES('book-minus','$extends:book');
 INSERT INTO "icon_categories" VALUES('book-open','$extends:book');
 INSERT INTO "icon_categories" VALUES('book-open-check','$extends:book-open');
 INSERT INTO "icon_categories" VALUES('book-open-text','development');
+INSERT INTO "icon_categories" VALUES('book-open-text','education');
 INSERT INTO "icon_categories" VALUES('book-open-text','text');
 INSERT INTO "icon_categories" VALUES('book-plus','$extends:book');
 INSERT INTO "icon_categories" VALUES('book-search','$extends:book');
@@ -674,29 +724,50 @@ INSERT INTO "icon_categories" VALUES('bookmark-plus','$extends:bookmark');
 INSERT INTO "icon_categories" VALUES('bookmark-x','$extends:bookmark');
 INSERT INTO "icon_categories" VALUES('boom-box','devices');
 INSERT INTO "icon_categories" VALUES('boom-box','multimedia');
+INSERT INTO "icon_categories" VALUES('bot','ai');
 INSERT INTO "icon_categories" VALUES('bot','development');
 INSERT INTO "icon_categories" VALUES('bot','social');
+INSERT INTO "icon_categories" VALUES('bot-check','$extends:bot');
 INSERT INTO "icon_categories" VALUES('bot-message-square','$extends:bot');
+INSERT INTO "icon_categories" VALUES('bot-minus','$extends:bot');
 INSERT INTO "icon_categories" VALUES('bot-off','$extends:bot');
+INSERT INTO "icon_categories" VALUES('bot-plus','$extends:bot');
+INSERT INTO "icon_categories" VALUES('bot-x','$extends:bot');
 INSERT INTO "icon_categories" VALUES('bottle-wine','food-beverage');
 INSERT INTO "icon_categories" VALUES('bow-arrow','gaming');
 INSERT INTO "icon_categories" VALUES('bow-arrow','sports');
+INSERT INTO "icon_categories" VALUES('bowl-chopsticks','food-beverage');
+INSERT INTO "icon_categories" VALUES('bowling','gaming');
+INSERT INTO "icon_categories" VALUES('bowling','sports');
 INSERT INTO "icon_categories" VALUES('box','development');
 INSERT INTO "icon_categories" VALUES('box','gaming');
 INSERT INTO "icon_categories" VALUES('box','math');
 INSERT INTO "icon_categories" VALUES('box','shapes');
+INSERT INTO "icon_categories" VALUES('box-dashed','$extends:box');
+INSERT INTO "icon_categories" VALUES('box-dashed','design');
 INSERT INTO "icon_categories" VALUES('boxes','development');
 INSERT INTO "icon_categories" VALUES('boxes','gaming');
+INSERT INTO "icon_categories" VALUES('boxes','logistics');
 INSERT INTO "icon_categories" VALUES('boxes','shapes');
 INSERT INTO "icon_categories" VALUES('boxes-linked','development');
+INSERT INTO "icon_categories" VALUES('boxes-linked','logistics');
+INSERT INTO "icon_categories" VALUES('boxing-glove','gaming');
+INSERT INTO "icon_categories" VALUES('boxing-glove','sports');
 INSERT INTO "icon_categories" VALUES('braces','development');
 INSERT INTO "icon_categories" VALUES('braces','files');
+INSERT INTO "icon_categories" VALUES('braces-sigma','development');
+INSERT INTO "icon_categories" VALUES('braces-sigma','math');
+INSERT INTO "icon_categories" VALUES('braces-sigma','science');
+INSERT INTO "icon_categories" VALUES('braces-sigma','text');
 INSERT INTO "icon_categories" VALUES('brackets','development');
 INSERT INTO "icon_categories" VALUES('brackets','files');
+INSERT INTO "icon_categories" VALUES('brain','ai');
 INSERT INTO "icon_categories" VALUES('brain','medical');
 INSERT INTO "icon_categories" VALUES('brain','science');
+INSERT INTO "icon_categories" VALUES('brain-circuit','ai');
 INSERT INTO "icon_categories" VALUES('brain-circuit','development');
 INSERT INTO "icon_categories" VALUES('brain-circuit','science');
+INSERT INTO "icon_categories" VALUES('brain-cog','ai');
 INSERT INTO "icon_categories" VALUES('brain-cog','development');
 INSERT INTO "icon_categories" VALUES('brain-cog','science');
 INSERT INTO "icon_categories" VALUES('brain-off','$extends:brain');
@@ -713,6 +784,7 @@ INSERT INTO "icon_categories" VALUES('bridge','travel');
 INSERT INTO "icon_categories" VALUES('briefcase','travel');
 INSERT INTO "icon_categories" VALUES('briefcase-business','$extends:briefcase');
 INSERT INTO "icon_categories" VALUES('briefcase-conveyor-belt','$extends:briefcase');
+INSERT INTO "icon_categories" VALUES('briefcase-conveyor-belt','logistics');
 INSERT INTO "icon_categories" VALUES('briefcase-medical','medical');
 INSERT INTO "icon_categories" VALUES('briefcase-plus','$extends:briefcase');
 INSERT INTO "icon_categories" VALUES('briefcase-plus','account');
@@ -751,6 +823,7 @@ INSERT INTO "icon_categories" VALUES('cake','social');
 INSERT INTO "icon_categories" VALUES('cake-slice','food-beverage');
 INSERT INTO "icon_categories" VALUES('cake-slice','social');
 INSERT INTO "icon_categories" VALUES('calculator','devices');
+INSERT INTO "icon_categories" VALUES('calculator','education');
 INSERT INTO "icon_categories" VALUES('calculator','math');
 INSERT INTO "icon_categories" VALUES('calendar','time');
 INSERT INTO "icon_categories" VALUES('calendar-1','$extends:calendar');
@@ -807,6 +880,28 @@ INSERT INTO "icon_categories" VALUES('caravan','travel');
 INSERT INTO "icon_categories" VALUES('card-sim','communication');
 INSERT INTO "icon_categories" VALUES('card-sim','connectivity');
 INSERT INTO "icon_categories" VALUES('card-sim','devices');
+INSERT INTO "icon_categories" VALUES('carets-from-axis-dashed-horizontal','arrows');
+INSERT INTO "icon_categories" VALUES('carets-from-axis-dashed-horizontal','design');
+INSERT INTO "icon_categories" VALUES('carets-from-axis-dashed-horizontal','photography');
+INSERT INTO "icon_categories" VALUES('carets-from-axis-dashed-vertical','arrows');
+INSERT INTO "icon_categories" VALUES('carets-from-axis-dashed-vertical','design');
+INSERT INTO "icon_categories" VALUES('carets-from-axis-dashed-vertical','photography');
+INSERT INTO "icon_categories" VALUES('carets-from-axis-horizontal','arrows');
+INSERT INTO "icon_categories" VALUES('carets-from-axis-horizontal','design');
+INSERT INTO "icon_categories" VALUES('carets-from-axis-horizontal','photography');
+INSERT INTO "icon_categories" VALUES('carets-from-axis-vertical','arrows');
+INSERT INTO "icon_categories" VALUES('carets-from-axis-vertical','design');
+INSERT INTO "icon_categories" VALUES('carets-from-axis-vertical','photography');
+INSERT INTO "icon_categories" VALUES('carets-to-axis-dashed-horizontal','design');
+INSERT INTO "icon_categories" VALUES('carets-to-axis-dashed-horizontal','photography');
+INSERT INTO "icon_categories" VALUES('carets-to-axis-dashed-vertical','design');
+INSERT INTO "icon_categories" VALUES('carets-to-axis-dashed-vertical','photography');
+INSERT INTO "icon_categories" VALUES('carets-to-axis-horizontal','arrows');
+INSERT INTO "icon_categories" VALUES('carets-to-axis-horizontal','design');
+INSERT INTO "icon_categories" VALUES('carets-to-axis-horizontal','photography');
+INSERT INTO "icon_categories" VALUES('carets-to-axis-vertical','arrows');
+INSERT INTO "icon_categories" VALUES('carets-to-axis-vertical','design');
+INSERT INTO "icon_categories" VALUES('carets-to-axis-vertical','photography');
 INSERT INTO "icon_categories" VALUES('carrot','food-beverage');
 INSERT INTO "icon_categories" VALUES('carton','food-beverage');
 INSERT INTO "icon_categories" VALUES('carton-off','$extends:carton');
@@ -889,20 +984,43 @@ INSERT INTO "icon_categories" VALUES('chevron-up','arrows');
 INSERT INTO "icon_categories" VALUES('chevron-up','math');
 INSERT INTO "icon_categories" VALUES('chevrons-down','arrows');
 INSERT INTO "icon_categories" VALUES('chevrons-down-up','arrows');
+INSERT INTO "icon_categories" VALUES('chevrons-down-up-offset','arrows');
+INSERT INTO "icon_categories" VALUES('chevrons-down-up-offset','development');
+INSERT INTO "icon_categories" VALUES('chevrons-from-axis-dashed-horizontal','arrows');
+INSERT INTO "icon_categories" VALUES('chevrons-from-axis-dashed-horizontal','layout');
+INSERT INTO "icon_categories" VALUES('chevrons-from-axis-dashed-vertical','arrows');
+INSERT INTO "icon_categories" VALUES('chevrons-from-axis-dashed-vertical','layout');
+INSERT INTO "icon_categories" VALUES('chevrons-from-axis-horizontal','arrows');
+INSERT INTO "icon_categories" VALUES('chevrons-from-axis-horizontal','layout');
+INSERT INTO "icon_categories" VALUES('chevrons-from-axis-vertical','arrows');
+INSERT INTO "icon_categories" VALUES('chevrons-from-axis-vertical','layout');
 INSERT INTO "icon_categories" VALUES('chevrons-left','arrows');
 INSERT INTO "icon_categories" VALUES('chevrons-left-right','arrows');
 INSERT INTO "icon_categories" VALUES('chevrons-left-right-ellipsis','connectivity');
 INSERT INTO "icon_categories" VALUES('chevrons-left-right-ellipsis','devices');
 INSERT INTO "icon_categories" VALUES('chevrons-right','arrows');
 INSERT INTO "icon_categories" VALUES('chevrons-right-left','arrows');
+INSERT INTO "icon_categories" VALUES('chevrons-right-left-offset','arrows');
+INSERT INTO "icon_categories" VALUES('chevrons-right-left-offset','connectivity');
+INSERT INTO "icon_categories" VALUES('chevrons-right-left-offset','development');
+INSERT INTO "icon_categories" VALUES('chevrons-to-axis-dashed-horizontal','arrows');
+INSERT INTO "icon_categories" VALUES('chevrons-to-axis-dashed-horizontal','layout');
+INSERT INTO "icon_categories" VALUES('chevrons-to-axis-dashed-vertical','arrows');
+INSERT INTO "icon_categories" VALUES('chevrons-to-axis-dashed-vertical','layout');
+INSERT INTO "icon_categories" VALUES('chevrons-to-axis-horizontal','arrows');
+INSERT INTO "icon_categories" VALUES('chevrons-to-axis-horizontal','layout');
+INSERT INTO "icon_categories" VALUES('chevrons-to-axis-vertical','arrows');
+INSERT INTO "icon_categories" VALUES('chevrons-to-axis-vertical','layout');
 INSERT INTO "icon_categories" VALUES('chevrons-up','arrows');
 INSERT INTO "icon_categories" VALUES('chevrons-up-down','arrows');
+INSERT INTO "icon_categories" VALUES('chocolate-bar','food-beverage');
 INSERT INTO "icon_categories" VALUES('church','buildings');
 INSERT INTO "icon_categories" VALUES('church','navigation');
 INSERT INTO "icon_categories" VALUES('cigarette','medical');
 INSERT INTO "icon_categories" VALUES('cigarette','transportation');
 INSERT INTO "icon_categories" VALUES('cigarette','travel');
 INSERT INTO "icon_categories" VALUES('cigarette-off','$extends:cigarette');
+INSERT INTO "icon_categories" VALUES('cinema','multimedia');
 INSERT INTO "icon_categories" VALUES('circle','shapes');
 INSERT INTO "icon_categories" VALUES('circle-arrow-down','arrows');
 INSERT INTO "icon_categories" VALUES('circle-arrow-down-left-exit','arrows');
@@ -912,6 +1030,8 @@ INSERT INTO "icon_categories" VALUES('circle-arrow-right','arrows');
 INSERT INTO "icon_categories" VALUES('circle-arrow-up','arrows');
 INSERT INTO "icon_categories" VALUES('circle-arrow-up-left-exit','arrows');
 INSERT INTO "icon_categories" VALUES('circle-arrow-up-right-exit','arrows');
+INSERT INTO "icon_categories" VALUES('circle-bounce','design');
+INSERT INTO "icon_categories" VALUES('circle-bounce','science');
 INSERT INTO "icon_categories" VALUES('circle-check','notifications');
 INSERT INTO "icon_categories" VALUES('circle-check-big','$extends:circle-check');
 INSERT INTO "icon_categories" VALUES('circle-chevron-down','arrows');
@@ -985,6 +1105,8 @@ INSERT INTO "icon_categories" VALUES('circle-percent','finance');
 INSERT INTO "icon_categories" VALUES('circle-percent','math');
 INSERT INTO "icon_categories" VALUES('circle-percent','shopping');
 INSERT INTO "icon_categories" VALUES('circle-percent','social');
+INSERT INTO "icon_categories" VALUES('circle-person-arms-spread','accessibility');
+INSERT INTO "icon_categories" VALUES('circle-person-arms-spread','people');
 INSERT INTO "icon_categories" VALUES('circle-pile','$extends:circle');
 INSERT INTO "icon_categories" VALUES('circle-play','multimedia');
 INSERT INTO "icon_categories" VALUES('circle-plus','development');
@@ -999,6 +1121,7 @@ INSERT INTO "icon_categories" VALUES('circle-slash','math');
 INSERT INTO "icon_categories" VALUES('circle-slash-2','$extends:circle-slash');
 INSERT INTO "icon_categories" VALUES('circle-slash-2','shapes');
 INSERT INTO "icon_categories" VALUES('circle-small','$extends:circle');
+INSERT INTO "icon_categories" VALUES('circle-speed-lines','design');
 INSERT INTO "icon_categories" VALUES('circle-star','gaming');
 INSERT INTO "icon_categories" VALUES('circle-star','sports');
 INSERT INTO "icon_categories" VALUES('circle-stop','multimedia');
@@ -1093,6 +1216,8 @@ INSERT INTO "icon_categories" VALUES('coins','gaming');
 INSERT INTO "icon_categories" VALUES('columns-2','design');
 INSERT INTO "icon_categories" VALUES('columns-2','layout');
 INSERT INTO "icon_categories" VALUES('columns-2','text');
+INSERT INTO "icon_categories" VALUES('columns-2-plus-left','$extends:columns-2');
+INSERT INTO "icon_categories" VALUES('columns-2-plus-right','$extends:columns-2');
 INSERT INTO "icon_categories" VALUES('columns-3','design');
 INSERT INTO "icon_categories" VALUES('columns-3','layout');
 INSERT INTO "icon_categories" VALUES('columns-3','text');
@@ -1121,6 +1246,7 @@ INSERT INTO "icon_categories" VALUES('contact','communication');
 INSERT INTO "icon_categories" VALUES('contact','social');
 INSERT INTO "icon_categories" VALUES('contact-round','$extends:contact');
 INSERT INTO "icon_categories" VALUES('container','development');
+INSERT INTO "icon_categories" VALUES('container','logistics');
 INSERT INTO "icon_categories" VALUES('container','transportation');
 INSERT INTO "icon_categories" VALUES('contrast','accessibility');
 INSERT INTO "icon_categories" VALUES('contrast','design');
@@ -1150,6 +1276,7 @@ INSERT INTO "icon_categories" VALUES('corner-up-left','arrows');
 INSERT INTO "icon_categories" VALUES('corner-up-right','arrows');
 INSERT INTO "icon_categories" VALUES('cpu','devices');
 INSERT INTO "icon_categories" VALUES('cpu-ai','$extends:cpu');
+INSERT INTO "icon_categories" VALUES('cpu-ai','ai');
 INSERT INTO "icon_categories" VALUES('cpu-ai','development');
 INSERT INTO "icon_categories" VALUES('creative-commons','text');
 INSERT INTO "icon_categories" VALUES('credit-card','account');
@@ -1211,6 +1338,9 @@ INSERT INTO "icon_categories" VALUES('diagram-flow-horizontal','design');
 INSERT INTO "icon_categories" VALUES('diagram-flow-vertical','charts');
 INSERT INTO "icon_categories" VALUES('diagram-flow-vertical','design');
 INSERT INTO "icon_categories" VALUES('diagram-flow-vertical','development');
+INSERT INTO "icon_categories" VALUES('diagram-sankey','charts');
+INSERT INTO "icon_categories" VALUES('diagram-sankey','finance');
+INSERT INTO "icon_categories" VALUES('diagram-sankey','science');
 INSERT INTO "icon_categories" VALUES('diameter','design');
 INSERT INTO "icon_categories" VALUES('diameter','math');
 INSERT INTO "icon_categories" VALUES('diameter','shapes');
@@ -1247,6 +1377,9 @@ INSERT INTO "icon_categories" VALUES('dna-off','$extends:dna');
 INSERT INTO "icon_categories" VALUES('dna-off','food-beverage');
 INSERT INTO "icon_categories" VALUES('dock','layout');
 INSERT INTO "icon_categories" VALUES('dog','animals');
+INSERT INTO "icon_categories" VALUES('doghouse','animals');
+INSERT INTO "icon_categories" VALUES('doghouse','buildings');
+INSERT INTO "icon_categories" VALUES('doghouse','home');
 INSERT INTO "icon_categories" VALUES('dollar-sign','finance');
 INSERT INTO "icon_categories" VALUES('dome','buildings');
 INSERT INTO "icon_categories" VALUES('dome','navigation');
@@ -1259,6 +1392,7 @@ INSERT INTO "icon_categories" VALUES('door-closed-cog','home');
 INSERT INTO "icon_categories" VALUES('door-closed-cog','security');
 INSERT INTO "icon_categories" VALUES('door-closed-locked','$extends:door-closed');
 INSERT INTO "icon_categories" VALUES('door-closed-package','home');
+INSERT INTO "icon_categories" VALUES('door-closed-package','logistics');
 INSERT INTO "icon_categories" VALUES('door-closed-package','shopping');
 INSERT INTO "icon_categories" VALUES('door-closed-package','transportation');
 INSERT INTO "icon_categories" VALUES('door-open','home');
@@ -1306,6 +1440,11 @@ INSERT INTO "icon_categories" VALUES('eighth-notes','multimedia');
 INSERT INTO "icon_categories" VALUES('eject','devices');
 INSERT INTO "icon_categories" VALUES('eject','files');
 INSERT INTO "icon_categories" VALUES('eject','multimedia');
+INSERT INTO "icon_categories" VALUES('elevator','accessibility');
+INSERT INTO "icon_categories" VALUES('elevator','buildings');
+INSERT INTO "icon_categories" VALUES('elevator','home');
+INSERT INTO "icon_categories" VALUES('elevator','navigation');
+INSERT INTO "icon_categories" VALUES('elevator','transportation');
 INSERT INTO "icon_categories" VALUES('ellipse','shapes');
 INSERT INTO "icon_categories" VALUES('ellipsis','development');
 INSERT INTO "icon_categories" VALUES('ellipsis','layout');
@@ -1320,6 +1459,7 @@ INSERT INTO "icon_categories" VALUES('equal-approximately-not','development');
 INSERT INTO "icon_categories" VALUES('equal-approximately-not','science');
 INSERT INTO "icon_categories" VALUES('equal-not','$extends:equal');
 INSERT INTO "icon_categories" VALUES('eraser','design');
+INSERT INTO "icon_categories" VALUES('eraser','education');
 INSERT INTO "icon_categories" VALUES('eraser','text');
 INSERT INTO "icon_categories" VALUES('ethernet-port','connectivity');
 INSERT INTO "icon_categories" VALUES('ethernet-port','devices');
@@ -1437,6 +1577,8 @@ INSERT INTO "icon_categories" VALUES('file-terminal','$extends:file');
 INSERT INTO "icon_categories" VALUES('file-terminal','development');
 INSERT INTO "icon_categories" VALUES('file-text','$extends:file');
 INSERT INTO "icon_categories" VALUES('file-text','text');
+INSERT INTO "icon_categories" VALUES('file-text-sparkles','$extends:file-text');
+INSERT INTO "icon_categories" VALUES('file-text-sparkles','ai');
 INSERT INTO "icon_categories" VALUES('file-type','$extends:file');
 INSERT INTO "icon_categories" VALUES('file-type','text');
 INSERT INTO "icon_categories" VALUES('file-type-corner','$extends:file-type');
@@ -1484,16 +1626,10 @@ INSERT INTO "icon_categories" VALUES('flask-conical-off','$extends:flask-conical
 INSERT INTO "icon_categories" VALUES('flask-round','gaming');
 INSERT INTO "icon_categories" VALUES('flask-round','science');
 INSERT INTO "icon_categories" VALUES('flower','nature');
-INSERT INTO "icon_categories" VALUES('flower','seasons');
 INSERT INTO "icon_categories" VALUES('flower','sustainability');
 INSERT INTO "icon_categories" VALUES('flower-2','nature');
-INSERT INTO "icon_categories" VALUES('flower-2','seasons');
 INSERT INTO "icon_categories" VALUES('flower-2','sustainability');
 INSERT INTO "icon_categories" VALUES('focus','photography');
-INSERT INTO "icon_categories" VALUES('fold-horizontal','arrows');
-INSERT INTO "icon_categories" VALUES('fold-horizontal','layout');
-INSERT INTO "icon_categories" VALUES('fold-vertical','arrows');
-INSERT INTO "icon_categories" VALUES('fold-vertical','layout');
 INSERT INTO "icon_categories" VALUES('folder','files');
 INSERT INTO "icon_categories" VALUES('folder-archive','$extends:folder');
 INSERT INTO "icon_categories" VALUES('folder-bookmark','$extends:folder');
@@ -1520,12 +1656,16 @@ INSERT INTO "icon_categories" VALUES('folder-key','security');
 INSERT INTO "icon_categories" VALUES('folder-lock','$extends:folder');
 INSERT INTO "icon_categories" VALUES('folder-lock','security');
 INSERT INTO "icon_categories" VALUES('folder-minus','$extends:folder');
+INSERT INTO "icon_categories" VALUES('folder-network','$extends:folder');
+INSERT INTO "icon_categories" VALUES('folder-network','connectivity');
+INSERT INTO "icon_categories" VALUES('folder-network','development');
 INSERT INTO "icon_categories" VALUES('folder-open','$extends:folder');
 INSERT INTO "icon_categories" VALUES('folder-open-dot','$extends:folder-open');
 INSERT INTO "icon_categories" VALUES('folder-open-dot','development');
 INSERT INTO "icon_categories" VALUES('folder-output','$extends:folder');
 INSERT INTO "icon_categories" VALUES('folder-pen','$extends:folder');
 INSERT INTO "icon_categories" VALUES('folder-plus','$extends:folder');
+INSERT INTO "icon_categories" VALUES('folder-plus-corner','$extends:folder');
 INSERT INTO "icon_categories" VALUES('folder-root','$extends:folder');
 INSERT INTO "icon_categories" VALUES('folder-root','development');
 INSERT INTO "icon_categories" VALUES('folder-search','$extends:folder');
@@ -1541,7 +1681,12 @@ INSERT INTO "icon_categories" VALUES('folder-users','account');
 INSERT INTO "icon_categories" VALUES('folder-users','people');
 INSERT INTO "icon_categories" VALUES('folder-x','$extends:folder');
 INSERT INTO "icon_categories" VALUES('folders','files');
+INSERT INTO "icon_categories" VALUES('football','gaming');
+INSERT INTO "icon_categories" VALUES('football','sports');
+INSERT INTO "icon_categories" VALUES('football-helmet','gaming');
+INSERT INTO "icon_categories" VALUES('football-helmet','sports');
 INSERT INTO "icon_categories" VALUES('footprints','navigation');
+INSERT INTO "icon_categories" VALUES('forklift','logistics');
 INSERT INTO "icon_categories" VALUES('forklift','transportation');
 INSERT INTO "icon_categories" VALUES('form','development');
 INSERT INTO "icon_categories" VALUES('forward','mail');
@@ -1616,6 +1761,8 @@ INSERT INTO "icon_categories" VALUES('globe','navigation');
 INSERT INTO "icon_categories" VALUES('globe-ban','$extends:globe');
 INSERT INTO "icon_categories" VALUES('globe-ban','security');
 INSERT INTO "icon_categories" VALUES('globe-check','$extends:globe');
+INSERT INTO "icon_categories" VALUES('globe-clock','$extends:globe');
+INSERT INTO "icon_categories" VALUES('globe-clock','time');
 INSERT INTO "icon_categories" VALUES('globe-code','$extends:globe');
 INSERT INTO "icon_categories" VALUES('globe-code','development');
 INSERT INTO "icon_categories" VALUES('globe-lock','connectivity');
@@ -1624,12 +1771,17 @@ INSERT INTO "icon_categories" VALUES('globe-off','$extends:globe');
 INSERT INTO "icon_categories" VALUES('globe-plus','$extends:globe');
 INSERT INTO "icon_categories" VALUES('globe-x','$extends:globe');
 INSERT INTO "icon_categories" VALUES('goal','gaming');
+INSERT INTO "icon_categories" VALUES('golf-ball','sports');
 INSERT INTO "icon_categories" VALUES('gpu','devices');
 INSERT INTO "icon_categories" VALUES('gpu','gaming');
 INSERT INTO "icon_categories" VALUES('graduation-cap','buildings');
+INSERT INTO "icon_categories" VALUES('graduation-cap','education');
 INSERT INTO "icon_categories" VALUES('grape','food-beverage');
 INSERT INTO "icon_categories" VALUES('graph-hub','connectivity');
 INSERT INTO "icon_categories" VALUES('graph-hub','development');
+INSERT INTO "icon_categories" VALUES('graph-path','charts');
+INSERT INTO "icon_categories" VALUES('graph-path','finance');
+INSERT INTO "icon_categories" VALUES('graph-path','travel');
 INSERT INTO "icon_categories" VALUES('graph-ring','charts');
 INSERT INTO "icon_categories" VALUES('graph-star','charts');
 INSERT INTO "icon_categories" VALUES('graph-star','development');
@@ -1679,6 +1831,8 @@ INSERT INTO "icon_categories" VALUES('hand-metal','emoji');
 INSERT INTO "icon_categories" VALUES('hand-metal','multimedia');
 INSERT INTO "icon_categories" VALUES('hand-platter','food-beverage');
 INSERT INTO "icon_categories" VALUES('hand-platter','people');
+INSERT INTO "icon_categories" VALUES('hand-truck','shopping');
+INSERT INTO "icon_categories" VALUES('hand-truck','transportation');
 INSERT INTO "icon_categories" VALUES('handbag','shopping');
 INSERT INTO "icon_categories" VALUES('handbag','travel');
 INSERT INTO "icon_categories" VALUES('handle-bottom-right','design');
@@ -1738,12 +1892,15 @@ INSERT INTO "icon_categories" VALUES('helicopter','travel');
 INSERT INTO "icon_categories" VALUES('hexagon','development');
 INSERT INTO "icon_categories" VALUES('hexagon','shapes');
 INSERT INTO "icon_categories" VALUES('highlighter','design');
+INSERT INTO "icon_categories" VALUES('highlighter','education');
 INSERT INTO "icon_categories" VALUES('highlighter','text');
 INSERT INTO "icon_categories" VALUES('hiking-stick','nature');
 INSERT INTO "icon_categories" VALUES('hiking-stick','navigation');
 INSERT INTO "icon_categories" VALUES('hiking-stick','sports');
 INSERT INTO "icon_categories" VALUES('hiking-stick','travel');
 INSERT INTO "icon_categories" VALUES('hockey-stick','sports');
+INSERT INTO "icon_categories" VALUES('hole','shapes');
+INSERT INTO "icon_categories" VALUES('hole','tools');
 INSERT INTO "icon_categories" VALUES('hop','food-beverage');
 INSERT INTO "icon_categories" VALUES('hop-off','$extends:hop');
 INSERT INTO "icon_categories" VALUES('hospital','buildings');
@@ -1760,6 +1917,14 @@ INSERT INTO "icon_categories" VALUES('hourglass-cog','time');
 INSERT INTO "icon_categories" VALUES('house','buildings');
 INSERT INTO "icon_categories" VALUES('house','home');
 INSERT INTO "icon_categories" VALUES('house','navigation');
+INSERT INTO "icon_categories" VALUES('house-arrow-left','account');
+INSERT INTO "icon_categories" VALUES('house-arrow-left','arrows');
+INSERT INTO "icon_categories" VALUES('house-arrow-left','buildings');
+INSERT INTO "icon_categories" VALUES('house-arrow-left','home');
+INSERT INTO "icon_categories" VALUES('house-arrow-right','account');
+INSERT INTO "icon_categories" VALUES('house-arrow-right','arrows');
+INSERT INTO "icon_categories" VALUES('house-arrow-right','buildings');
+INSERT INTO "icon_categories" VALUES('house-arrow-right','home');
 INSERT INTO "icon_categories" VALUES('house-cog','buildings');
 INSERT INTO "icon_categories" VALUES('house-cog','home');
 INSERT INTO "icon_categories" VALUES('house-heart','buildings');
@@ -1776,6 +1941,7 @@ INSERT INTO "icon_categories" VALUES('houses','buildings');
 INSERT INTO "icon_categories" VALUES('houses','home');
 INSERT INTO "icon_categories" VALUES('ice-cream-bowl','food-beverage');
 INSERT INTO "icon_categories" VALUES('ice-cream-cone','food-beverage');
+INSERT INTO "icon_categories" VALUES('ice-skate','sports');
 INSERT INTO "icon_categories" VALUES('id-card','account');
 INSERT INTO "icon_categories" VALUES('id-card','security');
 INSERT INTO "icon_categories" VALUES('id-card-lanyard','$extends:id-card');
@@ -1794,6 +1960,9 @@ INSERT INTO "icon_categories" VALUES('image-play','$extends:image');
 INSERT INTO "icon_categories" VALUES('image-plus','files');
 INSERT INTO "icon_categories" VALUES('image-plus','multimedia');
 INSERT INTO "icon_categories" VALUES('image-plus','photography');
+INSERT INTO "icon_categories" VALUES('image-sparkles','ai');
+INSERT INTO "icon_categories" VALUES('image-sparkles','multimedia');
+INSERT INTO "icon_categories" VALUES('image-sparkles','photography');
 INSERT INTO "icon_categories" VALUES('image-up','$extends:image');
 INSERT INTO "icon_categories" VALUES('image-upscale','multimedia');
 INSERT INTO "icon_categories" VALUES('image-upscale','photography');
@@ -1817,6 +1986,8 @@ INSERT INTO "icon_categories" VALUES('iteration-ccw','development');
 INSERT INTO "icon_categories" VALUES('iteration-cw','arrows');
 INSERT INTO "icon_categories" VALUES('iteration-cw','development');
 INSERT INTO "icon_categories" VALUES('iv-bag','medical');
+INSERT INTO "icon_categories" VALUES('jacket','shopping');
+INSERT INTO "icon_categories" VALUES('jacket','sports');
 INSERT INTO "icon_categories" VALUES('japanese-yen','finance');
 INSERT INTO "icon_categories" VALUES('joystick','devices');
 INSERT INTO "icon_categories" VALUES('joystick','gaming');
@@ -1891,11 +2062,11 @@ INSERT INTO "icon_categories" VALUES('layout-panel-left','layout');
 INSERT INTO "icon_categories" VALUES('layout-panel-top','layout');
 INSERT INTO "icon_categories" VALUES('layout-template','layout');
 INSERT INTO "icon_categories" VALUES('leaf','nature');
-INSERT INTO "icon_categories" VALUES('leaf','seasons');
 INSERT INTO "icon_categories" VALUES('leaf','sustainability');
 INSERT INTO "icon_categories" VALUES('leafy-green','food-beverage');
 INSERT INTO "icon_categories" VALUES('leafy-green','sustainability');
 INSERT INTO "icon_categories" VALUES('lectern','communication');
+INSERT INTO "icon_categories" VALUES('lectern','education');
 INSERT INTO "icon_categories" VALUES('lens','photography');
 INSERT INTO "icon_categories" VALUES('lens','science');
 INSERT INTO "icon_categories" VALUES('lens','tools');
@@ -1935,6 +2106,7 @@ INSERT INTO "icon_categories" VALUES('letter-x','letters-digits');
 INSERT INTO "icon_categories" VALUES('letter-y','letters-digits');
 INSERT INTO "icon_categories" VALUES('letter-z','letters-digits');
 INSERT INTO "icon_categories" VALUES('letters','letters-digits');
+INSERT INTO "icon_categories" VALUES('library','education');
 INSERT INTO "icon_categories" VALUES('library','multimedia');
 INSERT INTO "icon_categories" VALUES('library','text');
 INSERT INTO "icon_categories" VALUES('library-big','$extends:library');
@@ -2001,6 +2173,8 @@ INSERT INTO "icon_categories" VALUES('list-tree','layout');
 INSERT INTO "icon_categories" VALUES('list-video','multimedia');
 INSERT INTO "icon_categories" VALUES('list-x','$extends:list');
 INSERT INTO "icon_categories" VALUES('list-x','multimedia');
+INSERT INTO "icon_categories" VALUES('list-x-corner','multimedia');
+INSERT INTO "icon_categories" VALUES('list-x-corner','text');
 INSERT INTO "icon_categories" VALUES('loader','cursors');
 INSERT INTO "icon_categories" VALUES('loader-circle','cursors');
 INSERT INTO "icon_categories" VALUES('loader-pinwheel','cursors');
@@ -2041,6 +2215,8 @@ INSERT INTO "icon_categories" VALUES('mail-pen','mail');
 INSERT INTO "icon_categories" VALUES('mail-plus','mail');
 INSERT INTO "icon_categories" VALUES('mail-question-mark','mail');
 INSERT INTO "icon_categories" VALUES('mail-search','mail');
+INSERT INTO "icon_categories" VALUES('mail-send','communication');
+INSERT INTO "icon_categories" VALUES('mail-send','mail');
 INSERT INTO "icon_categories" VALUES('mail-x','mail');
 INSERT INTO "icon_categories" VALUES('mailbox','mail');
 INSERT INTO "icon_categories" VALUES('mails','mail');
@@ -2256,17 +2432,21 @@ INSERT INTO "icon_categories" VALUES('newspaper','multimedia');
 INSERT INTO "icon_categories" VALUES('nfc','connectivity');
 INSERT INTO "icon_categories" VALUES('nfc','devices');
 INSERT INTO "icon_categories" VALUES('nfc','finance');
+INSERT INTO "icon_categories" VALUES('nigerian-naira','finance');
 INSERT INTO "icon_categories" VALUES('non-binary','medical');
 INSERT INTO "icon_categories" VALUES('non-binary','people');
 INSERT INTO "icon_categories" VALUES('notebook','design');
+INSERT INTO "icon_categories" VALUES('notebook','education');
 INSERT INTO "icon_categories" VALUES('notebook','text');
 INSERT INTO "icon_categories" VALUES('notebook-dot','notifications');
 INSERT INTO "icon_categories" VALUES('notebook-dot','text');
+INSERT INTO "icon_categories" VALUES('notebook-pen','education');
 INSERT INTO "icon_categories" VALUES('notebook-pen','text');
 INSERT INTO "icon_categories" VALUES('notebook-tabs','account');
 INSERT INTO "icon_categories" VALUES('notebook-tabs','communication');
 INSERT INTO "icon_categories" VALUES('notebook-tabs','social');
 INSERT INTO "icon_categories" VALUES('notebook-text','text');
+INSERT INTO "icon_categories" VALUES('notepad-text','education');
 INSERT INTO "icon_categories" VALUES('notepad-text','text');
 INSERT INTO "icon_categories" VALUES('notepad-text-dashed','$extends:notepad-text');
 INSERT INTO "icon_categories" VALUES('numbers','letters-digits');
@@ -2293,7 +2473,9 @@ INSERT INTO "icon_categories" VALUES('origami','animals');
 INSERT INTO "icon_categories" VALUES('origami','design');
 INSERT INTO "icon_categories" VALUES('package','development');
 INSERT INTO "icon_categories" VALUES('package','files');
+INSERT INTO "icon_categories" VALUES('package','logistics');
 INSERT INTO "icon_categories" VALUES('package-2','$extends:package');
+INSERT INTO "icon_categories" VALUES('package-arrow-bend-up-left','$extends:package');
 INSERT INTO "icon_categories" VALUES('package-check','$extends:package');
 INSERT INTO "icon_categories" VALUES('package-minus','$extends:package');
 INSERT INTO "icon_categories" VALUES('package-open','$extends:package');
@@ -2305,6 +2487,7 @@ INSERT INTO "icon_categories" VALUES('package-x','development');
 INSERT INTO "icon_categories" VALUES('package-x','files');
 INSERT INTO "icon_categories" VALUES('paint-bucket','design');
 INSERT INTO "icon_categories" VALUES('paint-bucket','tools');
+INSERT INTO "icon_categories" VALUES('paint-gun','tools');
 INSERT INTO "icon_categories" VALUES('paint-roller','design');
 INSERT INTO "icon_categories" VALUES('paint-roller','home');
 INSERT INTO "icon_categories" VALUES('paint-roller','tools');
@@ -2374,9 +2557,11 @@ INSERT INTO "icon_categories" VALUES('pencil-line','text');
 INSERT INTO "icon_categories" VALUES('pencil-line','tools');
 INSERT INTO "icon_categories" VALUES('pencil-off','$extends:pencil');
 INSERT INTO "icon_categories" VALUES('pencil-ruler','design');
+INSERT INTO "icon_categories" VALUES('pencil-ruler','education');
 INSERT INTO "icon_categories" VALUES('pencil-ruler','layout');
 INSERT INTO "icon_categories" VALUES('pencil-ruler','tools');
 INSERT INTO "icon_categories" VALUES('pencil-sparkles','$extends:pencil');
+INSERT INTO "icon_categories" VALUES('pencil-sparkles','ai');
 INSERT INTO "icon_categories" VALUES('pentagon','shapes');
 INSERT INTO "icon_categories" VALUES('percent','development');
 INSERT INTO "icon_categories" VALUES('percent','finance');
@@ -2436,6 +2621,9 @@ INSERT INTO "icon_categories" VALUES('plane','transportation');
 INSERT INTO "icon_categories" VALUES('plane','travel');
 INSERT INTO "icon_categories" VALUES('plane-landing','transportation');
 INSERT INTO "icon_categories" VALUES('plane-landing','travel');
+INSERT INTO "icon_categories" VALUES('plane-off','navigation');
+INSERT INTO "icon_categories" VALUES('plane-off','transportation');
+INSERT INTO "icon_categories" VALUES('plane-off','travel');
 INSERT INTO "icon_categories" VALUES('plane-takeoff','transportation');
 INSERT INTO "icon_categories" VALUES('plane-takeoff','travel');
 INSERT INTO "icon_categories" VALUES('plant-pot','home');
@@ -2466,6 +2654,7 @@ INSERT INTO "icon_categories" VALUES('power','devices');
 INSERT INTO "icon_categories" VALUES('power-off','$extends:power');
 INSERT INTO "icon_categories" VALUES('presentation','communication');
 INSERT INTO "icon_categories" VALUES('presentation','design');
+INSERT INTO "icon_categories" VALUES('presentation','education');
 INSERT INTO "icon_categories" VALUES('presentation','multimedia');
 INSERT INTO "icon_categories" VALUES('printer','devices');
 INSERT INTO "icon_categories" VALUES('printer-3d','$extends:printer');
@@ -2532,6 +2721,12 @@ INSERT INTO "icon_categories" VALUES('rectangle-goggles','gaming');
 INSERT INTO "icon_categories" VALUES('rectangle-goggles','multimedia');
 INSERT INTO "icon_categories" VALUES('rectangle-horizontal','design');
 INSERT INTO "icon_categories" VALUES('rectangle-horizontal','shapes');
+INSERT INTO "icon_categories" VALUES('rectangle-horizontal-play','arrows');
+INSERT INTO "icon_categories" VALUES('rectangle-horizontal-play','multimedia');
+INSERT INTO "icon_categories" VALUES('rectangle-horizontal-plus','development');
+INSERT INTO "icon_categories" VALUES('rectangle-horizontal-plus','math');
+INSERT INTO "icon_categories" VALUES('rectangle-horizontal-plus','text');
+INSERT INTO "icon_categories" VALUES('rectangle-horizontal-plus','tools');
 INSERT INTO "icon_categories" VALUES('rectangle-vertical','design');
 INSERT INTO "icon_categories" VALUES('rectangle-vertical','shapes');
 INSERT INTO "icon_categories" VALUES('recycle','sustainability');
@@ -2577,7 +2772,6 @@ INSERT INTO "icon_categories" VALUES('rocking-chair','home');
 INSERT INTO "icon_categories" VALUES('roller-coaster','navigation');
 INSERT INTO "icon_categories" VALUES('roller-coaster','travel');
 INSERT INTO "icon_categories" VALUES('rose','nature');
-INSERT INTO "icon_categories" VALUES('rose','seasons');
 INSERT INTO "icon_categories" VALUES('rose','social');
 INSERT INTO "icon_categories" VALUES('rotate-3d','design');
 INSERT INTO "icon_categories" VALUES('rotate-ccw','arrows');
@@ -2595,6 +2789,7 @@ INSERT INTO "icon_categories" VALUES('rotate-cw-clock','arrows');
 INSERT INTO "icon_categories" VALUES('rotate-cw-clock','time');
 INSERT INTO "icon_categories" VALUES('rotate-cw-fading-clock','time');
 INSERT INTO "icon_categories" VALUES('rotate-cw-square','$extends:rotate-cw');
+INSERT INTO "icon_categories" VALUES('route','logistics');
 INSERT INTO "icon_categories" VALUES('route','navigation');
 INSERT INTO "icon_categories" VALUES('route-arrow-right','$extends:route');
 INSERT INTO "icon_categories" VALUES('route-arrow-right','arrows');
@@ -2605,6 +2800,8 @@ INSERT INTO "icon_categories" VALUES('router','home');
 INSERT INTO "icon_categories" VALUES('rows-2','design');
 INSERT INTO "icon_categories" VALUES('rows-2','layout');
 INSERT INTO "icon_categories" VALUES('rows-2','text');
+INSERT INTO "icon_categories" VALUES('rows-2-plus-bottom','$extends:rows-2');
+INSERT INTO "icon_categories" VALUES('rows-2-plus-top','$extends:rows-2');
 INSERT INTO "icon_categories" VALUES('rows-3','design');
 INSERT INTO "icon_categories" VALUES('rows-3','layout');
 INSERT INTO "icon_categories" VALUES('rows-3','text');
@@ -2613,8 +2810,10 @@ INSERT INTO "icon_categories" VALUES('rows-4','layout');
 INSERT INTO "icon_categories" VALUES('rows-4','text');
 INSERT INTO "icon_categories" VALUES('rss','development');
 INSERT INTO "icon_categories" VALUES('rss','social');
+INSERT INTO "icon_categories" VALUES('rugby-ball','gaming');
 INSERT INTO "icon_categories" VALUES('rugby-ball','sports');
 INSERT INTO "icon_categories" VALUES('ruler','design');
+INSERT INTO "icon_categories" VALUES('ruler','education');
 INSERT INTO "icon_categories" VALUES('ruler','layout');
 INSERT INTO "icon_categories" VALUES('ruler','math');
 INSERT INTO "icon_categories" VALUES('ruler','tools');
@@ -2645,6 +2844,7 @@ INSERT INTO "icon_categories" VALUES('scan','photography');
 INSERT INTO "icon_categories" VALUES('scan','security');
 INSERT INTO "icon_categories" VALUES('scan','shopping');
 INSERT INTO "icon_categories" VALUES('scan-barcode','devices');
+INSERT INTO "icon_categories" VALUES('scan-barcode','logistics');
 INSERT INTO "icon_categories" VALUES('scan-barcode','shopping');
 INSERT INTO "icon_categories" VALUES('scan-box','design');
 INSERT INTO "icon_categories" VALUES('scan-box','devices');
@@ -2670,6 +2870,7 @@ INSERT INTO "icon_categories" VALUES('scan-square','photography');
 INSERT INTO "icon_categories" VALUES('scan-text','devices');
 INSERT INTO "icon_categories" VALUES('scan-text','text');
 INSERT INTO "icon_categories" VALUES('school','buildings');
+INSERT INTO "icon_categories" VALUES('school','education');
 INSERT INTO "icon_categories" VALUES('school','navigation');
 INSERT INTO "icon_categories" VALUES('scissors','design');
 INSERT INTO "icon_categories" VALUES('scissors','text');
@@ -2678,11 +2879,13 @@ INSERT INTO "icon_categories" VALUES('scissors-line-dashed','design');
 INSERT INTO "icon_categories" VALUES('scissors-line-dashed','tools');
 INSERT INTO "icon_categories" VALUES('scooter','transportation');
 INSERT INTO "icon_categories" VALUES('scratch-blocks','development');
+INSERT INTO "icon_categories" VALUES('scratch-blocks','education');
 INSERT INTO "icon_categories" VALUES('screen-share','communication');
 INSERT INTO "icon_categories" VALUES('screen-share','connectivity');
 INSERT INTO "icon_categories" VALUES('screen-share','devices');
 INSERT INTO "icon_categories" VALUES('screen-share-off','$extends:screen-share');
 INSERT INTO "icon_categories" VALUES('screw','tools');
+INSERT INTO "icon_categories" VALUES('screwdriver','tools');
 INSERT INTO "icon_categories" VALUES('scroll','development');
 INSERT INTO "icon_categories" VALUES('scroll','gaming');
 INSERT INTO "icon_categories" VALUES('scroll','text');
@@ -2791,6 +2994,7 @@ INSERT INTO "icon_categories" VALUES('ship','navigation');
 INSERT INTO "icon_categories" VALUES('ship','transportation');
 INSERT INTO "icon_categories" VALUES('ship','travel');
 INSERT INTO "icon_categories" VALUES('ship-cargo','$extends:ship');
+INSERT INTO "icon_categories" VALUES('ship-cargo','logistics');
 INSERT INTO "icon_categories" VALUES('ship-wheel','$extends:ship');
 INSERT INTO "icon_categories" VALUES('shirt','shopping');
 INSERT INTO "icon_categories" VALUES('shopping-bag','shopping');
@@ -2813,6 +3017,8 @@ INSERT INTO "icon_categories" VALUES('shrink','layout');
 INSERT INTO "icon_categories" VALUES('shrub','nature');
 INSERT INTO "icon_categories" VALUES('shuffle','arrows');
 INSERT INTO "icon_categories" VALUES('shuffle','multimedia');
+INSERT INTO "icon_categories" VALUES('shuttlecock','gaming');
+INSERT INTO "icon_categories" VALUES('shuttlecock','sports');
 INSERT INTO "icon_categories" VALUES('sigma','letters-digits');
 INSERT INTO "icon_categories" VALUES('sigma','math');
 INSERT INTO "icon_categories" VALUES('sigma','science');
@@ -2850,7 +3056,6 @@ INSERT INTO "icon_categories" VALUES('smartphone-user-round','devices');
 INSERT INTO "icon_categories" VALUES('smartphone-user-round','people');
 INSERT INTO "icon_categories" VALUES('snail','animals');
 INSERT INTO "icon_categories" VALUES('snail','food-beverage');
-INSERT INTO "icon_categories" VALUES('snowflake','seasons');
 INSERT INTO "icon_categories" VALUES('snowflake','weather');
 INSERT INTO "icon_categories" VALUES('soap-dispenser-droplet','home');
 INSERT INTO "icon_categories" VALUES('soap-dispenser-droplet','travel');
@@ -2862,7 +3067,9 @@ INSERT INTO "icon_categories" VALUES('soup','food-beverage');
 INSERT INTO "icon_categories" VALUES('space','text');
 INSERT INTO "icon_categories" VALUES('spade','gaming');
 INSERT INTO "icon_categories" VALUES('spade','shapes');
+INSERT INTO "icon_categories" VALUES('sparkle','ai');
 INSERT INTO "icon_categories" VALUES('sparkle','shapes');
+INSERT INTO "icon_categories" VALUES('sparkles','ai');
 INSERT INTO "icon_categories" VALUES('sparkles','gaming');
 INSERT INTO "icon_categories" VALUES('sparkles','multimedia');
 INSERT INTO "icon_categories" VALUES('speaker','devices');
@@ -2885,7 +3092,6 @@ INSERT INTO "icon_categories" VALUES('spotlight','photography');
 INSERT INTO "icon_categories" VALUES('spray-can','design');
 INSERT INTO "icon_categories" VALUES('spray-can','tools');
 INSERT INTO "icon_categories" VALUES('sprout','nature');
-INSERT INTO "icon_categories" VALUES('sprout','seasons');
 INSERT INTO "icon_categories" VALUES('sprout','sustainability');
 INSERT INTO "icon_categories" VALUES('square','multimedia');
 INSERT INTO "icon_categories" VALUES('square','shapes');
@@ -2930,6 +3136,14 @@ INSERT INTO "icon_categories" VALUES('square-asterisk','development');
 INSERT INTO "icon_categories" VALUES('square-asterisk','math');
 INSERT INTO "icon_categories" VALUES('square-asterisk','security');
 INSERT INTO "icon_categories" VALUES('square-asterisk','text');
+INSERT INTO "icon_categories" VALUES('square-axis-dashed-horizontal','design');
+INSERT INTO "icon_categories" VALUES('square-axis-dashed-horizontal','photography');
+INSERT INTO "icon_categories" VALUES('square-axis-dashed-vertical','design');
+INSERT INTO "icon_categories" VALUES('square-axis-dashed-vertical','photography');
+INSERT INTO "icon_categories" VALUES('square-axis-horizontal','design');
+INSERT INTO "icon_categories" VALUES('square-axis-horizontal','photography');
+INSERT INTO "icon_categories" VALUES('square-axis-vertical','design');
+INSERT INTO "icon_categories" VALUES('square-axis-vertical','photography');
 INSERT INTO "icon_categories" VALUES('square-bookmark','multimedia');
 INSERT INTO "icon_categories" VALUES('square-bookmark','photography');
 INSERT INTO "icon_categories" VALUES('square-bottom-dashed-scissors','design');
@@ -2937,10 +3151,6 @@ INSERT INTO "icon_categories" VALUES('square-bottom-dashed-scissors','developmen
 INSERT INTO "icon_categories" VALUES('square-bottom-dashed-scissors','files');
 INSERT INTO "icon_categories" VALUES('square-bottom-dashed-scissors','text');
 INSERT INTO "icon_categories" VALUES('square-bottom-dashed-scissors','tools');
-INSERT INTO "icon_categories" VALUES('square-centerline-dashed-horizontal','design');
-INSERT INTO "icon_categories" VALUES('square-centerline-dashed-horizontal','photography');
-INSERT INTO "icon_categories" VALUES('square-centerline-dashed-vertical','design');
-INSERT INTO "icon_categories" VALUES('square-centerline-dashed-vertical','photography');
 INSERT INTO "icon_categories" VALUES('square-chart-gantt','$extends:chart-gantt');
 INSERT INTO "icon_categories" VALUES('square-chart-gantt','development');
 INSERT INTO "icon_categories" VALUES('square-check','notifications');
@@ -3064,6 +3274,7 @@ INSERT INTO "icon_categories" VALUES('square-play','multimedia');
 INSERT INTO "icon_categories" VALUES('square-plus','development');
 INSERT INTO "icon_categories" VALUES('square-plus','math');
 INSERT INTO "icon_categories" VALUES('square-plus','text');
+INSERT INTO "icon_categories" VALUES('square-plus-corner','$extends:square-plus');
 INSERT INTO "icon_categories" VALUES('square-power','devices');
 INSERT INTO "icon_categories" VALUES('square-radical','development');
 INSERT INTO "icon_categories" VALUES('square-radical','math');
@@ -3080,6 +3291,7 @@ INSERT INTO "icon_categories" VALUES('square-sigma','math');
 INSERT INTO "icon_categories" VALUES('square-sigma','text');
 INSERT INTO "icon_categories" VALUES('square-slash','development');
 INSERT INTO "icon_categories" VALUES('square-slash','math');
+INSERT INTO "icon_categories" VALUES('square-sparkles','ai');
 INSERT INTO "icon_categories" VALUES('square-sparkles','multimedia');
 INSERT INTO "icon_categories" VALUES('square-sparkles','photography');
 INSERT INTO "icon_categories" VALUES('square-split-horizontal','layout');
@@ -3094,6 +3306,24 @@ INSERT INTO "icon_categories" VALUES('square-stop','multimedia');
 INSERT INTO "icon_categories" VALUES('square-terminal','development');
 INSERT INTO "icon_categories" VALUES('square-text','layout');
 INSERT INTO "icon_categories" VALUES('square-text','text');
+INSERT INTO "icon_categories" VALUES('square-text-align-bottom-center','layout');
+INSERT INTO "icon_categories" VALUES('square-text-align-bottom-center','text');
+INSERT INTO "icon_categories" VALUES('square-text-align-bottom-left','layout');
+INSERT INTO "icon_categories" VALUES('square-text-align-bottom-left','text');
+INSERT INTO "icon_categories" VALUES('square-text-align-bottom-right','layout');
+INSERT INTO "icon_categories" VALUES('square-text-align-bottom-right','text');
+INSERT INTO "icon_categories" VALUES('square-text-align-middle-center','layout');
+INSERT INTO "icon_categories" VALUES('square-text-align-middle-center','text');
+INSERT INTO "icon_categories" VALUES('square-text-align-middle-left','layout');
+INSERT INTO "icon_categories" VALUES('square-text-align-middle-left','text');
+INSERT INTO "icon_categories" VALUES('square-text-align-middle-right','layout');
+INSERT INTO "icon_categories" VALUES('square-text-align-middle-right','text');
+INSERT INTO "icon_categories" VALUES('square-text-align-top-center','layout');
+INSERT INTO "icon_categories" VALUES('square-text-align-top-center','text');
+INSERT INTO "icon_categories" VALUES('square-text-align-top-left','layout');
+INSERT INTO "icon_categories" VALUES('square-text-align-top-left','text');
+INSERT INTO "icon_categories" VALUES('square-text-align-top-right','layout');
+INSERT INTO "icon_categories" VALUES('square-text-align-top-right','text');
 INSERT INTO "icon_categories" VALUES('square-user','account');
 INSERT INTO "icon_categories" VALUES('square-user-round','$extends:square-user');
 INSERT INTO "icon_categories" VALUES('square-x','math');
@@ -3107,6 +3337,12 @@ INSERT INTO "icon_categories" VALUES('squircle-dashed','$extends:squircle');
 INSERT INTO "icon_categories" VALUES('squircle-dashed','design');
 INSERT INTO "icon_categories" VALUES('squircle-dashed','development');
 INSERT INTO "icon_categories" VALUES('squirrel','animals');
+INSERT INTO "icon_categories" VALUES('stairs-arrow-down-left','arrows');
+INSERT INTO "icon_categories" VALUES('stairs-arrow-down-left','buildings');
+INSERT INTO "icon_categories" VALUES('stairs-arrow-down-left','navigation');
+INSERT INTO "icon_categories" VALUES('stairs-arrow-up-right','arrows');
+INSERT INTO "icon_categories" VALUES('stairs-arrow-up-right','buildings');
+INSERT INTO "icon_categories" VALUES('stairs-arrow-up-right','navigation');
 INSERT INTO "icon_categories" VALUES('stamp','design');
 INSERT INTO "icon_categories" VALUES('stamp','tools');
 INSERT INTO "icon_categories" VALUES('star','emoji');
@@ -3119,6 +3355,9 @@ INSERT INTO "icon_categories" VALUES('star-minus','$extends:star');
 INSERT INTO "icon_categories" VALUES('star-off','social');
 INSERT INTO "icon_categories" VALUES('star-plus','$extends:star');
 INSERT INTO "icon_categories" VALUES('star-x','$extends:star');
+INSERT INTO "icon_categories" VALUES('steering-wheel','gaming');
+INSERT INTO "icon_categories" VALUES('steering-wheel','sports');
+INSERT INTO "icon_categories" VALUES('steering-wheel','transportation');
 INSERT INTO "icon_categories" VALUES('step-back','arrows');
 INSERT INTO "icon_categories" VALUES('step-back','multimedia');
 INSERT INTO "icon_categories" VALUES('step-forward','arrows');
@@ -3155,10 +3394,11 @@ INSERT INTO "icon_categories" VALUES('stroke-line-join-miter','design');
 INSERT INTO "icon_categories" VALUES('stroke-line-join-miter','shapes');
 INSERT INTO "icon_categories" VALUES('stroke-line-join-round','design');
 INSERT INTO "icon_categories" VALUES('stroke-line-join-round','shapes');
+INSERT INTO "icon_categories" VALUES('stroke-width','design');
 INSERT INTO "icon_categories" VALUES('subscript','text');
+INSERT INTO "icon_categories" VALUES('summary','ai');
 INSERT INTO "icon_categories" VALUES('summary','text');
 INSERT INTO "icon_categories" VALUES('sun','accessibility');
-INSERT INTO "icon_categories" VALUES('sun','seasons');
 INSERT INTO "icon_categories" VALUES('sun','sustainability');
 INSERT INTO "icon_categories" VALUES('sun','weather');
 INSERT INTO "icon_categories" VALUES('sun-dim','accessibility');
@@ -3166,7 +3406,6 @@ INSERT INTO "icon_categories" VALUES('sun-dim','weather');
 INSERT INTO "icon_categories" VALUES('sun-medium','accessibility');
 INSERT INTO "icon_categories" VALUES('sun-medium','weather');
 INSERT INTO "icon_categories" VALUES('sun-moon','accessibility');
-INSERT INTO "icon_categories" VALUES('sun-snow','seasons');
 INSERT INTO "icon_categories" VALUES('sun-snow','weather');
 INSERT INTO "icon_categories" VALUES('sunrise','time');
 INSERT INTO "icon_categories" VALUES('sunrise','weather');
@@ -3193,6 +3432,8 @@ INSERT INTO "icon_categories" VALUES('table-of-contents','text');
 INSERT INTO "icon_categories" VALUES('table-properties','$extends:table');
 INSERT INTO "icon_categories" VALUES('table-properties','development');
 INSERT INTO "icon_categories" VALUES('table-rows-split','$extends:table');
+INSERT INTO "icon_categories" VALUES('table-tennis','gaming');
+INSERT INTO "icon_categories" VALUES('table-tennis','sports');
 INSERT INTO "icon_categories" VALUES('tablet','devices');
 INSERT INTO "icon_categories" VALUES('tablet-smartphone','$extends:tablet');
 INSERT INTO "icon_categories" VALUES('tablet-smartphone','design');
@@ -3220,6 +3461,8 @@ INSERT INTO "icon_categories" VALUES('tangent','shapes');
 INSERT INTO "icon_categories" VALUES('target','gaming');
 INSERT INTO "icon_categories" VALUES('telescope','science');
 INSERT INTO "icon_categories" VALUES('telescope','tools');
+INSERT INTO "icon_categories" VALUES('tennis-ball','gaming');
+INSERT INTO "icon_categories" VALUES('tennis-ball','sports');
 INSERT INTO "icon_categories" VALUES('tent','nature');
 INSERT INTO "icon_categories" VALUES('tent','travel');
 INSERT INTO "icon_categories" VALUES('tent-tree','nature');
@@ -3308,10 +3551,13 @@ INSERT INTO "icon_categories" VALUES('tractor','food-beverage');
 INSERT INTO "icon_categories" VALUES('tractor','sustainability');
 INSERT INTO "icon_categories" VALUES('tractor','transportation');
 INSERT INTO "icon_categories" VALUES('traffic-cone','transportation');
+INSERT INTO "icon_categories" VALUES('trailer','logistics');
 INSERT INTO "icon_categories" VALUES('trailer','transportation');
 INSERT INTO "icon_categories" VALUES('train-front','transportation');
 INSERT INTO "icon_categories" VALUES('train-front-tunnel','$extends:train-front');
 INSERT INTO "icon_categories" VALUES('train-front-tunnel','navigation');
+INSERT INTO "icon_categories" VALUES('train-high-speed','$extends:train-front');
+INSERT INTO "icon_categories" VALUES('train-high-speed','travel');
 INSERT INTO "icon_categories" VALUES('train-track','navigation');
 INSERT INTO "icon_categories" VALUES('train-track','transportation');
 INSERT INTO "icon_categories" VALUES('tram-front','transportation');
@@ -3319,6 +3565,8 @@ INSERT INTO "icon_categories" VALUES('transgender','medical');
 INSERT INTO "icon_categories" VALUES('transgender','people');
 INSERT INTO "icon_categories" VALUES('trash','files');
 INSERT INTO "icon_categories" VALUES('trash','mail');
+INSERT INTO "icon_categories" VALUES('trash-leaf','$extends:trash');
+INSERT INTO "icon_categories" VALUES('trash-leaf','sustainability');
 INSERT INTO "icon_categories" VALUES('trash-off','$extends:trash');
 INSERT INTO "icon_categories" VALUES('tree-deciduous','nature');
 INSERT INTO "icon_categories" VALUES('tree-deciduous','sustainability');
@@ -3341,12 +3589,9 @@ INSERT INTO "icon_categories" VALUES('triangle-exclamation-point','development')
 INSERT INTO "icon_categories" VALUES('triangle-exclamation-point','notifications');
 INSERT INTO "icon_categories" VALUES('triangle-right','$extends:triangle');
 INSERT INTO "icon_categories" VALUES('triangle-right','math');
-INSERT INTO "icon_categories" VALUES('triangles-centerline-dashed-horizontal','design');
-INSERT INTO "icon_categories" VALUES('triangles-centerline-dashed-horizontal','photography');
-INSERT INTO "icon_categories" VALUES('triangles-centerline-dashed-vertical','design');
-INSERT INTO "icon_categories" VALUES('triangles-centerline-dashed-vertical','photography');
 INSERT INTO "icon_categories" VALUES('trophy','gaming');
 INSERT INTO "icon_categories" VALUES('trophy','sports');
+INSERT INTO "icon_categories" VALUES('truck','logistics');
 INSERT INTO "icon_categories" VALUES('truck','transportation');
 INSERT INTO "icon_categories" VALUES('truck-electric','$extends:truck');
 INSERT INTO "icon_categories" VALUES('tube-lotion','home');
@@ -3373,13 +3618,10 @@ INSERT INTO "icon_categories" VALUES('undo','arrows');
 INSERT INTO "icon_categories" VALUES('undo','text');
 INSERT INTO "icon_categories" VALUES('undo-2','$extends:undo');
 INSERT INTO "icon_categories" VALUES('undo-dot','$extends:undo');
-INSERT INTO "icon_categories" VALUES('unfold-horizontal','arrows');
-INSERT INTO "icon_categories" VALUES('unfold-horizontal','layout');
-INSERT INTO "icon_categories" VALUES('unfold-vertical','arrows');
-INSERT INTO "icon_categories" VALUES('unfold-vertical','layout');
 INSERT INTO "icon_categories" VALUES('ungroup','files');
 INSERT INTO "icon_categories" VALUES('ungroup','layout');
 INSERT INTO "icon_categories" VALUES('university','buildings');
+INSERT INTO "icon_categories" VALUES('university','education');
 INSERT INTO "icon_categories" VALUES('university','navigation');
 INSERT INTO "icon_categories" VALUES('unlink','text');
 INSERT INTO "icon_categories" VALUES('unlink-2','$extends:unlink');
@@ -3409,6 +3651,9 @@ INSERT INTO "icon_categories" VALUES('user-round','$extends:user');
 INSERT INTO "icon_categories" VALUES('user-round-arrow-left','$extends:user-round');
 INSERT INTO "icon_categories" VALUES('user-round-arrow-left','people');
 INSERT INTO "icon_categories" VALUES('user-round-check','$extends:user-round');
+INSERT INTO "icon_categories" VALUES('user-round-clock','$extends:user-round');
+INSERT INTO "icon_categories" VALUES('user-round-clock','people');
+INSERT INTO "icon_categories" VALUES('user-round-clock','time');
 INSERT INTO "icon_categories" VALUES('user-round-cog','$extends:user-round');
 INSERT INTO "icon_categories" VALUES('user-round-exclamation-point','$extends:user-round');
 INSERT INTO "icon_categories" VALUES('user-round-group','$extends:user-round');
@@ -3446,6 +3691,7 @@ INSERT INTO "icon_categories" VALUES('utensils-crossed','$extends:utensils');
 INSERT INTO "icon_categories" VALUES('utility-pole','buildings');
 INSERT INTO "icon_categories" VALUES('utility-pole','home');
 INSERT INTO "icon_categories" VALUES('utility-pole','sustainability');
+INSERT INTO "icon_categories" VALUES('van','logistics');
 INSERT INTO "icon_categories" VALUES('van','transportation');
 INSERT INTO "icon_categories" VALUES('variable','development');
 INSERT INTO "icon_categories" VALUES('variable','math');
@@ -3506,8 +3752,12 @@ INSERT INTO "icon_categories" VALUES('wand','design');
 INSERT INTO "icon_categories" VALUES('wand','gaming');
 INSERT INTO "icon_categories" VALUES('wand','photography');
 INSERT INTO "icon_categories" VALUES('wand-sparkles','$extends:wand');
+INSERT INTO "icon_categories" VALUES('wand-sparkles','ai');
 INSERT INTO "icon_categories" VALUES('warehouse','buildings');
+INSERT INTO "icon_categories" VALUES('warehouse','logistics');
 INSERT INTO "icon_categories" VALUES('warehouse','navigation');
+INSERT INTO "icon_categories" VALUES('warehouse-waves','buildings');
+INSERT INTO "icon_categories" VALUES('warehouse-waves','development');
 INSERT INTO "icon_categories" VALUES('washing-machine','devices');
 INSERT INTO "icon_categories" VALUES('washing-machine','home');
 INSERT INTO "icon_categories" VALUES('washing-machine','travel');
@@ -3708,9 +3958,11 @@ INSERT INTO "icon_tags" VALUES('alarm-smoke','equipment');
 INSERT INTO "icon_tags" VALUES('alarm-smoke','fire');
 INSERT INTO "icon_tags" VALUES('alarm-smoke','safety');
 INSERT INTO "icon_tags" VALUES('alarm-smoke','warning');
+INSERT INTO "icon_tags" VALUES('align-center-horizontal','$group:position-center');
 INSERT INTO "icon_tags" VALUES('align-center-horizontal','flex');
 INSERT INTO "icon_tags" VALUES('align-center-horizontal','items');
 INSERT INTO "icon_tags" VALUES('align-center-horizontal','justify');
+INSERT INTO "icon_tags" VALUES('align-center-vertical','$group:position-center');
 INSERT INTO "icon_tags" VALUES('align-center-vertical','flex');
 INSERT INTO "icon_tags" VALUES('align-center-vertical','items');
 INSERT INTO "icon_tags" VALUES('align-center-vertical','justify');
@@ -3722,6 +3974,7 @@ INSERT INTO "icon_tags" VALUES('align-end-vertical','$group:position-right');
 INSERT INTO "icon_tags" VALUES('align-end-vertical','flex');
 INSERT INTO "icon_tags" VALUES('align-end-vertical','items');
 INSERT INTO "icon_tags" VALUES('align-end-vertical','justify');
+INSERT INTO "icon_tags" VALUES('align-horizontal-distribute-center','$group:position-center');
 INSERT INTO "icon_tags" VALUES('align-horizontal-distribute-center','around');
 INSERT INTO "icon_tags" VALUES('align-horizontal-distribute-center','evenly');
 INSERT INTO "icon_tags" VALUES('align-horizontal-distribute-center','flex');
@@ -3736,7 +3989,7 @@ INSERT INTO "icon_tags" VALUES('align-horizontal-distribute-start','$group:posit
 INSERT INTO "icon_tags" VALUES('align-horizontal-distribute-start','flex');
 INSERT INTO "icon_tags" VALUES('align-horizontal-distribute-start','items');
 INSERT INTO "icon_tags" VALUES('align-horizontal-distribute-start','justify');
-INSERT INTO "icon_tags" VALUES('align-horizontal-justify-center','center');
+INSERT INTO "icon_tags" VALUES('align-horizontal-justify-center','$group:position-center');
 INSERT INTO "icon_tags" VALUES('align-horizontal-justify-center','flex');
 INSERT INTO "icon_tags" VALUES('align-horizontal-justify-center','items');
 INSERT INTO "icon_tags" VALUES('align-horizontal-justify-center','justify');
@@ -3769,6 +4022,7 @@ INSERT INTO "icon_tags" VALUES('align-start-vertical','$group:position-left');
 INSERT INTO "icon_tags" VALUES('align-start-vertical','flex');
 INSERT INTO "icon_tags" VALUES('align-start-vertical','items');
 INSERT INTO "icon_tags" VALUES('align-start-vertical','justify');
+INSERT INTO "icon_tags" VALUES('align-vertical-distribute-center','$group:position-center');
 INSERT INTO "icon_tags" VALUES('align-vertical-distribute-center','around');
 INSERT INTO "icon_tags" VALUES('align-vertical-distribute-center','evenly');
 INSERT INTO "icon_tags" VALUES('align-vertical-distribute-center','flex');
@@ -3783,8 +4037,8 @@ INSERT INTO "icon_tags" VALUES('align-vertical-distribute-start','$group:positio
 INSERT INTO "icon_tags" VALUES('align-vertical-distribute-start','flex');
 INSERT INTO "icon_tags" VALUES('align-vertical-distribute-start','items');
 INSERT INTO "icon_tags" VALUES('align-vertical-distribute-start','justify');
+INSERT INTO "icon_tags" VALUES('align-vertical-justify-center','$group:position-center');
 INSERT INTO "icon_tags" VALUES('align-vertical-justify-center','between');
-INSERT INTO "icon_tags" VALUES('align-vertical-justify-center','center');
 INSERT INTO "icon_tags" VALUES('align-vertical-justify-center','distribute');
 INSERT INTO "icon_tags" VALUES('align-vertical-justify-center','flex');
 INSERT INTO "icon_tags" VALUES('align-vertical-justify-center','items');
@@ -3895,10 +4149,19 @@ INSERT INTO "icon_tags" VALUES('aperture','exposure');
 INSERT INTO "icon_tags" VALUES('aperture','photo');
 INSERT INTO "icon_tags" VALUES('aperture','pictures');
 INSERT INTO "icon_tags" VALUES('aperture','shutter');
+INSERT INTO "icon_tags" VALUES('app-window','app');
 INSERT INTO "icon_tags" VALUES('app-window','application');
 INSERT INTO "icon_tags" VALUES('app-window','executable');
+INSERT INTO "icon_tags" VALUES('app-window','gui');
+INSERT INTO "icon_tags" VALUES('app-window','instance');
+INSERT INTO "icon_tags" VALUES('app-window','integration');
+INSERT INTO "icon_tags" VALUES('app-window','interface');
 INSERT INTO "icon_tags" VALUES('app-window','menu bar');
+INSERT INTO "icon_tags" VALUES('app-window','modal');
 INSERT INTO "icon_tags" VALUES('app-window','pane');
+INSERT INTO "icon_tags" VALUES('app-window','popup');
+INSERT INTO "icon_tags" VALUES('app-window','software');
+INSERT INTO "icon_tags" VALUES('app-window','window');
 INSERT INTO "icon_tags" VALUES('app-window-mac','$extends:app-window');
 INSERT INTO "icon_tags" VALUES('app-window-mac','close button');
 INSERT INTO "icon_tags" VALUES('app-window-mac','desktop');
@@ -3910,6 +4173,28 @@ INSERT INTO "icon_tags" VALUES('app-window-mac','osx');
 INSERT INTO "icon_tags" VALUES('app-window-mac','preferences');
 INSERT INTO "icon_tags" VALUES('app-window-mac','title bar');
 INSERT INTO "icon_tags" VALUES('app-window-mac','traffic lights');
+INSERT INTO "icon_tags" VALUES('app-window-mac-minus','$extends:app-window-mac');
+INSERT INTO "icon_tags" VALUES('app-window-mac-minus','$group:minus');
+INSERT INTO "icon_tags" VALUES('app-window-mac-minus','close');
+INSERT INTO "icon_tags" VALUES('app-window-mac-minus','collapse');
+INSERT INTO "icon_tags" VALUES('app-window-mac-minus','uninstall');
+INSERT INTO "icon_tags" VALUES('app-window-mac-plus','$extends:app-window-mac');
+INSERT INTO "icon_tags" VALUES('app-window-mac-plus','$group:plus');
+INSERT INTO "icon_tags" VALUES('app-window-mac-plus','expand');
+INSERT INTO "icon_tags" VALUES('app-window-mac-plus','install');
+INSERT INTO "icon_tags" VALUES('app-window-mac-plus','open');
+INSERT INTO "icon_tags" VALUES('app-window-mac-plus','tab');
+INSERT INTO "icon_tags" VALUES('app-window-minus','$extends:app-window');
+INSERT INTO "icon_tags" VALUES('app-window-minus','$group:minus');
+INSERT INTO "icon_tags" VALUES('app-window-minus','close');
+INSERT INTO "icon_tags" VALUES('app-window-minus','collapse');
+INSERT INTO "icon_tags" VALUES('app-window-minus','uninstall');
+INSERT INTO "icon_tags" VALUES('app-window-plus','$extends:app-window');
+INSERT INTO "icon_tags" VALUES('app-window-plus','$group:plus');
+INSERT INTO "icon_tags" VALUES('app-window-plus','expand');
+INSERT INTO "icon_tags" VALUES('app-window-plus','install');
+INSERT INTO "icon_tags" VALUES('app-window-plus','open');
+INSERT INTO "icon_tags" VALUES('app-window-plus','tab');
 INSERT INTO "icon_tags" VALUES('apple','bite');
 INSERT INTO "icon_tags" VALUES('apple','core');
 INSERT INTO "icon_tags" VALUES('apple','diet');
@@ -4011,9 +4296,8 @@ INSERT INTO "icon_tags" VALUES('arrow-down-a-z','$group:sort');
 INSERT INTO "icon_tags" VALUES('arrow-down-a-z','alphabetical');
 INSERT INTO "icon_tags" VALUES('arrow-down-from-line','$extends:arrow-down');
 INSERT INTO "icon_tags" VALUES('arrow-down-from-line','$group:direction-down');
+INSERT INTO "icon_tags" VALUES('arrow-down-from-line','$group:expand');
 INSERT INTO "icon_tags" VALUES('arrow-down-from-line','download');
-INSERT INTO "icon_tags" VALUES('arrow-down-from-line','expand');
-INSERT INTO "icon_tags" VALUES('arrow-down-from-line','fold');
 INSERT INTO "icon_tags" VALUES('arrow-down-left','$group:direction-down-left');
 INSERT INTO "icon_tags" VALUES('arrow-down-narrow-wide','$group:direction-down');
 INSERT INTO "icon_tags" VALUES('arrow-down-narrow-wide','$group:sort');
@@ -4026,12 +4310,11 @@ INSERT INTO "icon_tags" VALUES('arrow-down-to-dot','step');
 INSERT INTO "icon_tags" VALUES('arrow-down-to-dot','waypoint');
 INSERT INTO "icon_tags" VALUES('arrow-down-to-line','$extends:arrow-down');
 INSERT INTO "icon_tags" VALUES('arrow-down-to-line','$extends:download');
+INSERT INTO "icon_tags" VALUES('arrow-down-to-line','$group:collapse');
 INSERT INTO "icon_tags" VALUES('arrow-down-to-line','$group:direction-down');
 INSERT INTO "icon_tags" VALUES('arrow-down-to-line','$group:navigation-last');
 INSERT INTO "icon_tags" VALUES('arrow-down-to-line','behind');
-INSERT INTO "icon_tags" VALUES('arrow-down-to-line','collapse');
 INSERT INTO "icon_tags" VALUES('arrow-down-to-line','download');
-INSERT INTO "icon_tags" VALUES('arrow-down-to-line','fold');
 INSERT INTO "icon_tags" VALUES('arrow-down-to-line','git');
 INSERT INTO "icon_tags" VALUES('arrow-down-to-line','version control');
 INSERT INTO "icon_tags" VALUES('arrow-down-up','$group:direction-down');
@@ -4061,9 +4344,8 @@ INSERT INTO "icon_tags" VALUES('arrow-left','<-');
 INSERT INTO "icon_tags" VALUES('arrow-left','previous');
 INSERT INTO "icon_tags" VALUES('arrow-left-from-line','$extends:arrow-left');
 INSERT INTO "icon_tags" VALUES('arrow-left-from-line','$group:direction-left');
+INSERT INTO "icon_tags" VALUES('arrow-left-from-line','$group:expand');
 INSERT INTO "icon_tags" VALUES('arrow-left-from-line','<-|');
-INSERT INTO "icon_tags" VALUES('arrow-left-from-line','expand');
-INSERT INTO "icon_tags" VALUES('arrow-left-from-line','fold');
 INSERT INTO "icon_tags" VALUES('arrow-left-right','$group:direction-left');
 INSERT INTO "icon_tags" VALUES('arrow-left-right','$group:direction-right');
 INSERT INTO "icon_tags" VALUES('arrow-left-right','->');
@@ -4077,10 +4359,9 @@ INSERT INTO "icon_tags" VALUES('arrow-left-right','switch');
 INSERT INTO "icon_tags" VALUES('arrow-left-right','transaction');
 INSERT INTO "icon_tags" VALUES('arrow-left-right','two-way');
 INSERT INTO "icon_tags" VALUES('arrow-left-to-line','$extends:arrow-left');
+INSERT INTO "icon_tags" VALUES('arrow-left-to-line','$group:collapse');
 INSERT INTO "icon_tags" VALUES('arrow-left-to-line','$group:direction-left');
 INSERT INTO "icon_tags" VALUES('arrow-left-to-line','$group:navigation-first');
-INSERT INTO "icon_tags" VALUES('arrow-left-to-line','collapse');
-INSERT INTO "icon_tags" VALUES('arrow-left-to-line','fold');
 INSERT INTO "icon_tags" VALUES('arrow-left-to-line','|<-');
 INSERT INTO "icon_tags" VALUES('arrow-right','$group:direction-right');
 INSERT INTO "icon_tags" VALUES('arrow-right','$group:navigation-next');
@@ -4088,9 +4369,8 @@ INSERT INTO "icon_tags" VALUES('arrow-right','->');
 INSERT INTO "icon_tags" VALUES('arrow-right','next');
 INSERT INTO "icon_tags" VALUES('arrow-right-from-line','$extends:arrow-right');
 INSERT INTO "icon_tags" VALUES('arrow-right-from-line','$group:direction-right');
-INSERT INTO "icon_tags" VALUES('arrow-right-from-line','expand');
+INSERT INTO "icon_tags" VALUES('arrow-right-from-line','$group:expand');
 INSERT INTO "icon_tags" VALUES('arrow-right-from-line','export');
-INSERT INTO "icon_tags" VALUES('arrow-right-from-line','fold');
 INSERT INTO "icon_tags" VALUES('arrow-right-from-line','|->');
 INSERT INTO "icon_tags" VALUES('arrow-right-left','$group:direction-left');
 INSERT INTO "icon_tags" VALUES('arrow-right-left','$group:direction-right');
@@ -4105,11 +4385,10 @@ INSERT INTO "icon_tags" VALUES('arrow-right-left','switch');
 INSERT INTO "icon_tags" VALUES('arrow-right-left','transaction');
 INSERT INTO "icon_tags" VALUES('arrow-right-left','two-way');
 INSERT INTO "icon_tags" VALUES('arrow-right-to-line','$extends:arrow-right');
+INSERT INTO "icon_tags" VALUES('arrow-right-to-line','$group:collapse');
 INSERT INTO "icon_tags" VALUES('arrow-right-to-line','$group:direction-right');
 INSERT INTO "icon_tags" VALUES('arrow-right-to-line','$group:navigation-last');
 INSERT INTO "icon_tags" VALUES('arrow-right-to-line','->|');
-INSERT INTO "icon_tags" VALUES('arrow-right-to-line','collapse');
-INSERT INTO "icon_tags" VALUES('arrow-right-to-line','fold');
 INSERT INTO "icon_tags" VALUES('arrow-right-to-line','indent');
 INSERT INTO "icon_tags" VALUES('arrow-right-to-line','keyboard');
 INSERT INTO "icon_tags" VALUES('arrow-right-to-line','mac');
@@ -4145,8 +4424,7 @@ INSERT INTO "icon_tags" VALUES('arrow-up-from-dot','out');
 INSERT INTO "icon_tags" VALUES('arrow-up-from-dot','step');
 INSERT INTO "icon_tags" VALUES('arrow-up-from-line','$extends:arrow-up');
 INSERT INTO "icon_tags" VALUES('arrow-up-from-line','$group:direction-up');
-INSERT INTO "icon_tags" VALUES('arrow-up-from-line','expand');
-INSERT INTO "icon_tags" VALUES('arrow-up-from-line','fold');
+INSERT INTO "icon_tags" VALUES('arrow-up-from-line','$group:expand');
 INSERT INTO "icon_tags" VALUES('arrow-up-from-line','git');
 INSERT INTO "icon_tags" VALUES('arrow-up-from-line','push');
 INSERT INTO "icon_tags" VALUES('arrow-up-from-line','upload');
@@ -4156,10 +4434,9 @@ INSERT INTO "icon_tags" VALUES('arrow-up-narrow-wide','$group:direction-up');
 INSERT INTO "icon_tags" VALUES('arrow-up-narrow-wide','$group:sort');
 INSERT INTO "icon_tags" VALUES('arrow-up-right','$group:direction-up-right');
 INSERT INTO "icon_tags" VALUES('arrow-up-to-line','$extends:arrow-up');
+INSERT INTO "icon_tags" VALUES('arrow-up-to-line','$group:collapse');
 INSERT INTO "icon_tags" VALUES('arrow-up-to-line','$group:direction-up');
 INSERT INTO "icon_tags" VALUES('arrow-up-to-line','$group:navigation-first');
-INSERT INTO "icon_tags" VALUES('arrow-up-to-line','collapse');
-INSERT INTO "icon_tags" VALUES('arrow-up-to-line','fold');
 INSERT INTO "icon_tags" VALUES('arrow-up-to-line','upload');
 INSERT INTO "icon_tags" VALUES('arrow-up-wide-narrow','$group:direction-up');
 INSERT INTO "icon_tags" VALUES('arrow-up-wide-narrow','$group:sort');
@@ -4168,6 +4445,18 @@ INSERT INTO "icon_tags" VALUES('arrow-up-z-a','$group:letter');
 INSERT INTO "icon_tags" VALUES('arrow-up-z-a','$group:sort');
 INSERT INTO "icon_tags" VALUES('arrow-up-z-a','alphabetical');
 INSERT INTO "icon_tags" VALUES('arrow-up-z-a','reverse');
+INSERT INTO "icon_tags" VALUES('arrows-from-axis-dashed-horizontal','$group:dashed');
+INSERT INTO "icon_tags" VALUES('arrows-from-axis-dashed-horizontal','$group:expand');
+INSERT INTO "icon_tags" VALUES('arrows-from-axis-dashed-vertical','$group:dashed');
+INSERT INTO "icon_tags" VALUES('arrows-from-axis-dashed-vertical','$group:expand');
+INSERT INTO "icon_tags" VALUES('arrows-from-axis-horizontal','$group:expand');
+INSERT INTO "icon_tags" VALUES('arrows-from-axis-vertical','$group:expand');
+INSERT INTO "icon_tags" VALUES('arrows-to-axis-dashed-horizontal','$group:collapse');
+INSERT INTO "icon_tags" VALUES('arrows-to-axis-dashed-horizontal','$group:dashed');
+INSERT INTO "icon_tags" VALUES('arrows-to-axis-dashed-vertical','$group:collapse');
+INSERT INTO "icon_tags" VALUES('arrows-to-axis-dashed-vertical','$group:dashed');
+INSERT INTO "icon_tags" VALUES('arrows-to-axis-horizontal','$group:collapse');
+INSERT INTO "icon_tags" VALUES('arrows-to-axis-vertical','$group:collapse');
 INSERT INTO "icon_tags" VALUES('arrows-up-from-line','$group:direction-up');
 INSERT INTO "icon_tags" VALUES('arrows-up-from-line','box');
 INSERT INTO "icon_tags" VALUES('arrows-up-from-line','fragile');
@@ -4266,12 +4555,10 @@ INSERT INTO "icon_tags" VALUES('audio-lines-off','silence');
 INSERT INTO "icon_tags" VALUES('audio-lines-off','waveform');
 INSERT INTO "icon_tags" VALUES('audio-lines-x','$extends:audio-lines');
 INSERT INTO "icon_tags" VALUES('audio-lines-x','$group:x');
-INSERT INTO "icon_tags" VALUES('audio-lines-x','disabled');
 INSERT INTO "icon_tags" VALUES('audio-lines-x','equaliser');
 INSERT INTO "icon_tags" VALUES('audio-lines-x','equalizer');
 INSERT INTO "icon_tags" VALUES('audio-lines-x','mute');
 INSERT INTO "icon_tags" VALUES('audio-lines-x','silence');
-INSERT INTO "icon_tags" VALUES('audio-lines-x','unavailable');
 INSERT INTO "icon_tags" VALUES('audio-lines-x','waveform');
 INSERT INTO "icon_tags" VALUES('audio-waveform','airwaves');
 INSERT INTO "icon_tags" VALUES('audio-waveform','broadcast');
@@ -4559,6 +4846,22 @@ INSERT INTO "icon_tags" VALUES('baggage-claim','luggage');
 INSERT INTO "icon_tags" VALUES('baggage-claim','suitcase');
 INSERT INTO "icon_tags" VALUES('baggage-claim','travel');
 INSERT INTO "icon_tags" VALUES('baggage-claim','trolley');
+INSERT INTO "icon_tags" VALUES('balcony','accommodation');
+INSERT INTO "icon_tags" VALUES('balcony','architecture');
+INSERT INTO "icon_tags" VALUES('balcony','balustrade');
+INSERT INTO "icon_tags" VALUES('balcony','booking');
+INSERT INTO "icon_tags" VALUES('balcony','building');
+INSERT INTO "icon_tags" VALUES('balcony','building management');
+INSERT INTO "icon_tags" VALUES('balcony','home');
+INSERT INTO "icon_tags" VALUES('balcony','home design');
+INSERT INTO "icon_tags" VALUES('balcony','hotel');
+INSERT INTO "icon_tags" VALUES('balcony','outdoor');
+INSERT INTO "icon_tags" VALUES('balcony','patio');
+INSERT INTO "icon_tags" VALUES('balcony','property');
+INSERT INTO "icon_tags" VALUES('balcony','railing');
+INSERT INTO "icon_tags" VALUES('balcony','real estate');
+INSERT INTO "icon_tags" VALUES('balcony','terrace');
+INSERT INTO "icon_tags" VALUES('balcony','veranda');
 INSERT INTO "icon_tags" VALUES('ball-wave','aquatic');
 INSERT INTO "icon_tags" VALUES('ball-wave','aquatic sports');
 INSERT INTO "icon_tags" VALUES('ball-wave','aquatics');
@@ -4669,8 +4972,6 @@ INSERT INTO "icon_tags" VALUES('banknote-check','verification');
 INSERT INTO "icon_tags" VALUES('banknote-x','$extends:banknote');
 INSERT INTO "icon_tags" VALUES('banknote-x','$group:x');
 INSERT INTO "icon_tags" VALUES('banknote-x','declined');
-INSERT INTO "icon_tags" VALUES('banknote-x','error');
-INSERT INTO "icon_tags" VALUES('banknote-x','failed');
 INSERT INTO "icon_tags" VALUES('banknote-x','lost');
 INSERT INTO "icon_tags" VALUES('banknote-x','rejected');
 INSERT INTO "icon_tags" VALUES('barcode','buy');
@@ -4702,9 +5003,27 @@ INSERT INTO "icon_tags" VALUES('barrel','whiskey');
 INSERT INTO "icon_tags" VALUES('barrel','wine');
 INSERT INTO "icon_tags" VALUES('barrel','winery');
 INSERT INTO "icon_tags" VALUES('barrel','wood');
+INSERT INTO "icon_tags" VALUES('baseball','bat');
+INSERT INTO "icon_tags" VALUES('baseball','catcher');
+INSERT INTO "icon_tags" VALUES('baseball','diamond');
+INSERT INTO "icon_tags" VALUES('baseball','home run');
+INSERT INTO "icon_tags" VALUES('baseball','innings');
+INSERT INTO "icon_tags" VALUES('baseball','pitcher');
+INSERT INTO "icon_tags" VALUES('baseball','rounders');
+INSERT INTO "icon_tags" VALUES('baseball','softball');
 INSERT INTO "icon_tags" VALUES('baseline','$group:letter');
 INSERT INTO "icon_tags" VALUES('baseline','color');
 INSERT INTO "icon_tags" VALUES('baseline','format');
+INSERT INTO "icon_tags" VALUES('basketball','alley-oop');
+INSERT INTO "icon_tags" VALUES('basketball','bounce');
+INSERT INTO "icon_tags" VALUES('basketball','court');
+INSERT INTO "icon_tags" VALUES('basketball','dribble');
+INSERT INTO "icon_tags" VALUES('basketball','hoop');
+INSERT INTO "icon_tags" VALUES('basketball','nba');
+INSERT INTO "icon_tags" VALUES('basketball','netball');
+INSERT INTO "icon_tags" VALUES('basketball','score');
+INSERT INTO "icon_tags" VALUES('basketball','slam dunk');
+INSERT INTO "icon_tags" VALUES('basketball','team');
 INSERT INTO "icon_tags" VALUES('bath','amenities');
 INSERT INTO "icon_tags" VALUES('bath','bathroom');
 INSERT INTO "icon_tags" VALUES('bath','services');
@@ -4726,6 +5045,16 @@ INSERT INTO "icon_tags" VALUES('battery-plus','economy');
 INSERT INTO "icon_tags" VALUES('battery-plus','health');
 INSERT INTO "icon_tags" VALUES('battery-plus','maximum');
 INSERT INTO "icon_tags" VALUES('battery-plus','upgrade');
+INSERT INTO "icon_tags" VALUES('beach-ball','children');
+INSERT INTO "icon_tags" VALUES('beach-ball','holiday');
+INSERT INTO "icon_tags" VALUES('beach-ball','inflatable');
+INSERT INTO "icon_tags" VALUES('beach-ball','kids');
+INSERT INTO "icon_tags" VALUES('beach-ball','play');
+INSERT INTO "icon_tags" VALUES('beach-ball','pool');
+INSERT INTO "icon_tags" VALUES('beach-ball','seaside');
+INSERT INTO "icon_tags" VALUES('beach-ball','summer');
+INSERT INTO "icon_tags" VALUES('beach-ball','toys');
+INSERT INTO "icon_tags" VALUES('beach-ball','vacation');
 INSERT INTO "icon_tags" VALUES('beaker','chemistry');
 INSERT INTO "icon_tags" VALUES('beaker','cup');
 INSERT INTO "icon_tags" VALUES('beaker','experiment');
@@ -5302,6 +5631,7 @@ INSERT INTO "icon_tags" VALUES('book-open-check','tested');
 INSERT INTO "icon_tags" VALUES('book-open-check','true');
 INSERT INTO "icon_tags" VALUES('book-open-check','truth');
 INSERT INTO "icon_tags" VALUES('book-open-text','$extends:book-open');
+INSERT INTO "icon_tags" VALUES('book-open-text','$group:text');
 INSERT INTO "icon_tags" VALUES('book-open-text','docs');
 INSERT INTO "icon_tags" VALUES('book-open-text','knowledge base');
 INSERT INTO "icon_tags" VALUES('book-open-text','wiki');
@@ -5325,6 +5655,7 @@ INSERT INTO "icon_tags" VALUES('book-plus','write');
 INSERT INTO "icon_tags" VALUES('book-search','$extends:book');
 INSERT INTO "icon_tags" VALUES('book-search','$group:search');
 INSERT INTO "icon_tags" VALUES('book-text','$extends:book');
+INSERT INTO "icon_tags" VALUES('book-text','$group:text');
 INSERT INTO "icon_tags" VALUES('book-text','docs');
 INSERT INTO "icon_tags" VALUES('book-text','knowledge base');
 INSERT INTO "icon_tags" VALUES('book-text','wiki');
@@ -5421,13 +5752,33 @@ INSERT INTO "icon_tags" VALUES('boom-box','music');
 INSERT INTO "icon_tags" VALUES('boom-box','radio');
 INSERT INTO "icon_tags" VALUES('boom-box','sound');
 INSERT INTO "icon_tags" VALUES('boom-box','speakers');
+INSERT INTO "icon_tags" VALUES('bot','agent');
 INSERT INTO "icon_tags" VALUES('bot','ai');
+INSERT INTO "icon_tags" VALUES('bot','ai-assistant');
 INSERT INTO "icon_tags" VALUES('bot','assistant');
+INSERT INTO "icon_tags" VALUES('bot','automation');
 INSERT INTO "icon_tags" VALUES('bot','chat');
+INSERT INTO "icon_tags" VALUES('bot','chatbot');
+INSERT INTO "icon_tags" VALUES('bot','intelligent-assistant');
+INSERT INTO "icon_tags" VALUES('bot','machine-learning');
 INSERT INTO "icon_tags" VALUES('bot','robot');
+INSERT INTO "icon_tags" VALUES('bot-check','$extends:bot');
+INSERT INTO "icon_tags" VALUES('bot-check','$group:check');
+INSERT INTO "icon_tags" VALUES('bot-check','connected');
 INSERT INTO "icon_tags" VALUES('bot-message-square','$extends:bot');
+INSERT INTO "icon_tags" VALUES('bot-minus','$extends:bot');
+INSERT INTO "icon_tags" VALUES('bot-minus','$group:minus');
+INSERT INTO "icon_tags" VALUES('bot-minus','deactivate');
+INSERT INTO "icon_tags" VALUES('bot-minus','integration');
 INSERT INTO "icon_tags" VALUES('bot-off','$extends:bot');
 INSERT INTO "icon_tags" VALUES('bot-off','$group:off');
+INSERT INTO "icon_tags" VALUES('bot-plus','$extends:bot');
+INSERT INTO "icon_tags" VALUES('bot-plus','$group:plus');
+INSERT INTO "icon_tags" VALUES('bot-x','$extends:bot');
+INSERT INTO "icon_tags" VALUES('bot-x','$group:x');
+INSERT INTO "icon_tags" VALUES('bot-x','disconnected');
+INSERT INTO "icon_tags" VALUES('bot-x','integration');
+INSERT INTO "icon_tags" VALUES('bot-x','offline');
 INSERT INTO "icon_tags" VALUES('bottle-wine','alcohol');
 INSERT INTO "icon_tags" VALUES('bottle-wine','bar');
 INSERT INTO "icon_tags" VALUES('bottle-wine','chalice');
@@ -5453,6 +5804,40 @@ INSERT INTO "icon_tags" VALUES('bow-arrow','archery');
 INSERT INTO "icon_tags" VALUES('bow-arrow','game');
 INSERT INTO "icon_tags" VALUES('bow-arrow','war');
 INSERT INTO "icon_tags" VALUES('bow-arrow','weapon');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','$extends:soup');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','asian');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','asian food');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','broth');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','brunch');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','chinese');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','cuisine');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','culinary');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','dining');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','dinner');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','eastern');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','japanese');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','lunch');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','miso');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','noodle bowl');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','noodle soup');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','noodles');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','oriental');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','pho');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','poke');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','ramen');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','soba');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','soup');
+INSERT INTO "icon_tags" VALUES('bowl-chopsticks','udon');
+INSERT INTO "icon_tags" VALUES('bowling','10 pin');
+INSERT INTO "icon_tags" VALUES('bowling','alley');
+INSERT INTO "icon_tags" VALUES('bowling','ball');
+INSERT INTO "icon_tags" VALUES('bowling','indoor');
+INSERT INTO "icon_tags" VALUES('bowling','lane');
+INSERT INTO "icon_tags" VALUES('bowling','pins');
+INSERT INTO "icon_tags" VALUES('bowling','score');
+INSERT INTO "icon_tags" VALUES('bowling','spare');
+INSERT INTO "icon_tags" VALUES('bowling','strike');
+INSERT INTO "icon_tags" VALUES('bowling','ten-pin');
 INSERT INTO "icon_tags" VALUES('box','3d');
 INSERT INTO "icon_tags" VALUES('box','container');
 INSERT INTO "icon_tags" VALUES('box','cube');
@@ -5460,6 +5845,26 @@ INSERT INTO "icon_tags" VALUES('box','geometry');
 INSERT INTO "icon_tags" VALUES('box','isometric');
 INSERT INTO "icon_tags" VALUES('box','package');
 INSERT INTO "icon_tags" VALUES('box','storage');
+INSERT INTO "icon_tags" VALUES('box-dashed','$extends:box');
+INSERT INTO "icon_tags" VALUES('box-dashed','$group:dashed');
+INSERT INTO "icon_tags" VALUES('box-dashed','3d scanning');
+INSERT INTO "icon_tags" VALUES('box-dashed','ar');
+INSERT INTO "icon_tags" VALUES('box-dashed','augmented reality');
+INSERT INTO "icon_tags" VALUES('box-dashed','bounding box');
+INSERT INTO "icon_tags" VALUES('box-dashed','bounding volume');
+INSERT INTO "icon_tags" VALUES('box-dashed','bounds');
+INSERT INTO "icon_tags" VALUES('box-dashed','collision');
+INSERT INTO "icon_tags" VALUES('box-dashed','collision detection');
+INSERT INTO "icon_tags" VALUES('box-dashed','hitbox');
+INSERT INTO "icon_tags" VALUES('box-dashed','mesh');
+INSERT INTO "icon_tags" VALUES('box-dashed','placeholder');
+INSERT INTO "icon_tags" VALUES('box-dashed','selection boundary');
+INSERT INTO "icon_tags" VALUES('box-dashed','selection volume');
+INSERT INTO "icon_tags" VALUES('box-dashed','spatial boundary');
+INSERT INTO "icon_tags" VALUES('box-dashed','spatial mapping');
+INSERT INTO "icon_tags" VALUES('box-dashed','unrendered');
+INSERT INTO "icon_tags" VALUES('box-dashed','volume');
+INSERT INTO "icon_tags" VALUES('box-dashed','wireframe');
 INSERT INTO "icon_tags" VALUES('boxes','cluster');
 INSERT INTO "icon_tags" VALUES('boxes','collection');
 INSERT INTO "icon_tags" VALUES('boxes','cubes');
@@ -5487,6 +5892,24 @@ INSERT INTO "icon_tags" VALUES('boxes-linked','package');
 INSERT INTO "icon_tags" VALUES('boxes-linked','relationship');
 INSERT INTO "icon_tags" VALUES('boxes-linked','supply chain');
 INSERT INTO "icon_tags" VALUES('boxes-linked','system architecture');
+INSERT INTO "icon_tags" VALUES('boxing-glove','athlete');
+INSERT INTO "icon_tags" VALUES('boxing-glove','championship');
+INSERT INTO "icon_tags" VALUES('boxing-glove','combat');
+INSERT INTO "icon_tags" VALUES('boxing-glove','competition');
+INSERT INTO "icon_tags" VALUES('boxing-glove','equipment');
+INSERT INTO "icon_tags" VALUES('boxing-glove','fight');
+INSERT INTO "icon_tags" VALUES('boxing-glove','fighting');
+INSERT INTO "icon_tags" VALUES('boxing-glove','fist');
+INSERT INTO "icon_tags" VALUES('boxing-glove','hand');
+INSERT INTO "icon_tags" VALUES('boxing-glove','jab');
+INSERT INTO "icon_tags" VALUES('boxing-glove','martial arts');
+INSERT INTO "icon_tags" VALUES('boxing-glove','mma');
+INSERT INTO "icon_tags" VALUES('boxing-glove','padding');
+INSERT INTO "icon_tags" VALUES('boxing-glove','protection');
+INSERT INTO "icon_tags" VALUES('boxing-glove','punch');
+INSERT INTO "icon_tags" VALUES('boxing-glove','sports');
+INSERT INTO "icon_tags" VALUES('boxing-glove','training');
+INSERT INTO "icon_tags" VALUES('boxing-glove','ultimate');
 INSERT INTO "icon_tags" VALUES('braces','code');
 INSERT INTO "icon_tags" VALUES('braces','curly braces');
 INSERT INTO "icon_tags" VALUES('braces','curly brackets');
@@ -5495,6 +5918,18 @@ INSERT INTO "icon_tags" VALUES('braces','json');
 INSERT INTO "icon_tags" VALUES('braces','token');
 INSERT INTO "icon_tags" VALUES('braces','{');
 INSERT INTO "icon_tags" VALUES('braces','}');
+INSERT INTO "icon_tags" VALUES('braces-sigma','$group:letter');
+INSERT INTO "icon_tags" VALUES('braces-sigma','curly braces');
+INSERT INTO "icon_tags" VALUES('braces-sigma','equation editor');
+INSERT INTO "icon_tags" VALUES('braces-sigma','expression');
+INSERT INTO "icon_tags" VALUES('braces-sigma','formula');
+INSERT INTO "icon_tags" VALUES('braces-sigma','latex');
+INSERT INTO "icon_tags" VALUES('braces-sigma','math');
+INSERT INTO "icon_tags" VALUES('braces-sigma','parse tree');
+INSERT INTO "icon_tags" VALUES('braces-sigma','structure');
+INSERT INTO "icon_tags" VALUES('braces-sigma','sum');
+INSERT INTO "icon_tags" VALUES('braces-sigma','summation notation');
+INSERT INTO "icon_tags" VALUES('braces-sigma','syntax tree');
 INSERT INTO "icon_tags" VALUES('brackets','[');
 INSERT INTO "icon_tags" VALUES('brackets',']');
 INSERT INTO "icon_tags" VALUES('brackets','array');
@@ -6023,6 +6458,7 @@ INSERT INTO "icon_tags" VALUES('cap','sports');
 INSERT INTO "icon_tags" VALUES('cap','store');
 INSERT INTO "icon_tags" VALUES('cap','trucker hat');
 INSERT INTO "icon_tags" VALUES('cap','visor');
+INSERT INTO "icon_tags" VALUES('captions','$group:text');
 INSERT INTO "icon_tags" VALUES('captions','accessibility');
 INSERT INTO "icon_tags" VALUES('captions','closed captions');
 INSERT INTO "icon_tags" VALUES('captions','dialogue');
@@ -6080,6 +6516,40 @@ INSERT INTO "icon_tags" VALUES('card-sim','service');
 INSERT INTO "icon_tags" VALUES('card-sim','signal');
 INSERT INTO "icon_tags" VALUES('card-sim','smartphone');
 INSERT INTO "icon_tags" VALUES('card-sim','storage');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-dashed-horizontal','$group:dashed');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-dashed-horizontal','$group:expand');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-dashed-horizontal','$group:reflect');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-dashed-horizontal','alignment');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-dashed-horizontal','triangle');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-dashed-vertical','$group:dashed');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-dashed-vertical','$group:expand');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-dashed-vertical','$group:reflect');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-dashed-vertical','alignment');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-dashed-vertical','triangle');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-horizontal','$group:expand');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-horizontal','$group:reflect');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-horizontal','alignment');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-horizontal','triangle');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-vertical','$group:expand');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-vertical','$group:reflect');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-vertical','alignment');
+INSERT INTO "icon_tags" VALUES('carets-from-axis-vertical','triangle');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-dashed-horizontal','$group:collapse');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-dashed-horizontal','$group:dashed');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-dashed-horizontal','$group:reflect');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-dashed-horizontal','alignment');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-dashed-vertical','$group:collapse');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-dashed-vertical','$group:dashed');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-dashed-vertical','$group:reflect');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-dashed-vertical','alignment');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-horizontal','$group:collapse');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-horizontal','$group:reflect');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-horizontal','alignment');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-horizontal','triangle');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-vertical','$group:collapse');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-vertical','$group:reflect');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-vertical','alignment');
+INSERT INTO "icon_tags" VALUES('carets-to-axis-vertical','triangle');
 INSERT INTO "icon_tags" VALUES('carrot','eat');
 INSERT INTO "icon_tags" VALUES('carrot','food');
 INSERT INTO "icon_tags" VALUES('carrot','fresh');
@@ -6435,18 +6905,40 @@ INSERT INTO "icon_tags" VALUES('chevrons-down','$group:navigation-last');
 INSERT INTO "icon_tags" VALUES('chevrons-down','backwards');
 INSERT INTO "icon_tags" VALUES('chevrons-down','reverse');
 INSERT INTO "icon_tags" VALUES('chevrons-down','slower');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up','$group:collapse');
 INSERT INTO "icon_tags" VALUES('chevrons-down-up','$group:direction-down');
 INSERT INTO "icon_tags" VALUES('chevrons-down-up','$group:direction-up');
-INSERT INTO "icon_tags" VALUES('chevrons-down-up','collapse');
-INSERT INTO "icon_tags" VALUES('chevrons-down-up','fold');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','$group:direction-down');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','$group:direction-up');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','2-way');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','balance');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','bidirectional');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','fluctuations');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','input');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','io');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','offset');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','output');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','remote');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','stream');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','streaming');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','swap');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','switch');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','transfer');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','two-way');
+INSERT INTO "icon_tags" VALUES('chevrons-down-up-offset','ups and downs');
+INSERT INTO "icon_tags" VALUES('chevrons-from-axis-dashed-horizontal','$group:dashed');
+INSERT INTO "icon_tags" VALUES('chevrons-from-axis-dashed-horizontal','$group:expand');
+INSERT INTO "icon_tags" VALUES('chevrons-from-axis-dashed-vertical','$group:dashed');
+INSERT INTO "icon_tags" VALUES('chevrons-from-axis-dashed-vertical','$group:expand');
+INSERT INTO "icon_tags" VALUES('chevrons-from-axis-horizontal','$group:expand');
+INSERT INTO "icon_tags" VALUES('chevrons-from-axis-vertical','$group:expand');
 INSERT INTO "icon_tags" VALUES('chevrons-left','$group:direction-left');
 INSERT INTO "icon_tags" VALUES('chevrons-left','$group:navigation-first');
 INSERT INTO "icon_tags" VALUES('chevrons-left','corner');
 INSERT INTO "icon_tags" VALUES('chevrons-left','turn');
 INSERT INTO "icon_tags" VALUES('chevrons-left-right','$group:direction-left');
 INSERT INTO "icon_tags" VALUES('chevrons-left-right','$group:direction-right');
-INSERT INTO "icon_tags" VALUES('chevrons-left-right','expand');
-INSERT INTO "icon_tags" VALUES('chevrons-left-right','unfold');
+INSERT INTO "icon_tags" VALUES('chevrons-left-right','$group:expand');
 INSERT INTO "icon_tags" VALUES('chevrons-left-right-ellipsis','$group:direction-left');
 INSERT INTO "icon_tags" VALUES('chevrons-left-right-ellipsis','$group:direction-right');
 INSERT INTO "icon_tags" VALUES('chevrons-left-right-ellipsis','cable');
@@ -6478,10 +6970,30 @@ INSERT INTO "icon_tags" VALUES('chevrons-right','$group:direction-right');
 INSERT INTO "icon_tags" VALUES('chevrons-right','$group:navigation-last');
 INSERT INTO "icon_tags" VALUES('chevrons-right','corner');
 INSERT INTO "icon_tags" VALUES('chevrons-right','turn');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left','$group:collapse');
 INSERT INTO "icon_tags" VALUES('chevrons-right-left','$group:direction-left');
 INSERT INTO "icon_tags" VALUES('chevrons-right-left','$group:direction-right');
-INSERT INTO "icon_tags" VALUES('chevrons-right-left','collapse');
-INSERT INTO "icon_tags" VALUES('chevrons-right-left','fold');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','$group:direction-left');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','$group:direction-right');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','2-way');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','bidirectional');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','code editor');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','connection');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','offset');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','programming');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','remote');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','session');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','ssh');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','swap');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','switch');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','terminal');
+INSERT INTO "icon_tags" VALUES('chevrons-right-left-offset','two-way');
+INSERT INTO "icon_tags" VALUES('chevrons-to-axis-dashed-horizontal','$group:collapse');
+INSERT INTO "icon_tags" VALUES('chevrons-to-axis-dashed-horizontal','$group:dashed');
+INSERT INTO "icon_tags" VALUES('chevrons-to-axis-dashed-vertical','$group:collapse');
+INSERT INTO "icon_tags" VALUES('chevrons-to-axis-dashed-vertical','$group:dashed');
+INSERT INTO "icon_tags" VALUES('chevrons-to-axis-horizontal','$group:collapse');
+INSERT INTO "icon_tags" VALUES('chevrons-to-axis-vertical','$group:collapse');
 INSERT INTO "icon_tags" VALUES('chevrons-up','$group:direction-up');
 INSERT INTO "icon_tags" VALUES('chevrons-up','$group:navigation-first');
 INSERT INTO "icon_tags" VALUES('chevrons-up','ahead');
@@ -6491,14 +7003,37 @@ INSERT INTO "icon_tags" VALUES('chevrons-up','forward');
 INSERT INTO "icon_tags" VALUES('chevrons-up','speed');
 INSERT INTO "icon_tags" VALUES('chevrons-up-down','$group:direction-down');
 INSERT INTO "icon_tags" VALUES('chevrons-up-down','$group:direction-up');
-INSERT INTO "icon_tags" VALUES('chevrons-up-down','expand');
-INSERT INTO "icon_tags" VALUES('chevrons-up-down','unfold');
+INSERT INTO "icon_tags" VALUES('chevrons-up-down','$group:expand');
+INSERT INTO "icon_tags" VALUES('chocolate-bar','candy');
+INSERT INTO "icon_tags" VALUES('chocolate-bar','cocoa');
+INSERT INTO "icon_tags" VALUES('chocolate-bar','confectionery');
+INSERT INTO "icon_tags" VALUES('chocolate-bar','dessert');
+INSERT INTO "icon_tags" VALUES('chocolate-bar','munch');
+INSERT INTO "icon_tags" VALUES('chocolate-bar','nibble');
+INSERT INTO "icon_tags" VALUES('chocolate-bar','snack');
+INSERT INTO "icon_tags" VALUES('chocolate-bar','sugar');
+INSERT INTO "icon_tags" VALUES('chocolate-bar','sweet');
+INSERT INTO "icon_tags" VALUES('chocolate-bar','treat');
 INSERT INTO "icon_tags" VALUES('church','building');
 INSERT INTO "icon_tags" VALUES('church','temple');
 INSERT INTO "icon_tags" VALUES('cigarette','smoking');
 INSERT INTO "icon_tags" VALUES('cigarette-off','$extends:cigarette');
 INSERT INTO "icon_tags" VALUES('cigarette-off','$group:off');
 INSERT INTO "icon_tags" VALUES('cigarette-off','no-smoking');
+INSERT INTO "icon_tags" VALUES('cinema','auditorium');
+INSERT INTO "icon_tags" VALUES('cinema','entertainment');
+INSERT INTO "icon_tags" VALUES('cinema','film');
+INSERT INTO "icon_tags" VALUES('cinema','movie');
+INSERT INTO "icon_tags" VALUES('cinema','projector');
+INSERT INTO "icon_tags" VALUES('cinema','screen');
+INSERT INTO "icon_tags" VALUES('cinema','seats');
+INSERT INTO "icon_tags" VALUES('cinema','show times');
+INSERT INTO "icon_tags" VALUES('cinema','streaming');
+INSERT INTO "icon_tags" VALUES('cinema','theater');
+INSERT INTO "icon_tags" VALUES('cinema','theatre');
+INSERT INTO "icon_tags" VALUES('cinema','tickets');
+INSERT INTO "icon_tags" VALUES('cinema','venue');
+INSERT INTO "icon_tags" VALUES('cinema','watching');
 INSERT INTO "icon_tags" VALUES('circle','off');
 INSERT INTO "icon_tags" VALUES('circle','record');
 INSERT INTO "icon_tags" VALUES('circle','shape');
@@ -6539,6 +7074,19 @@ INSERT INTO "icon_tags" VALUES('circle-arrow-up-left-exit','escape');
 INSERT INTO "icon_tags" VALUES('circle-arrow-up-left-exit','keyboard');
 INSERT INTO "icon_tags" VALUES('circle-arrow-up-right-exit','$group:direction-up-right');
 INSERT INTO "icon_tags" VALUES('circle-arrow-up-right-exit','$group:exit');
+INSERT INTO "icon_tags" VALUES('circle-bounce','analytics');
+INSERT INTO "icon_tags" VALUES('circle-bounce','animation');
+INSERT INTO "icon_tags" VALUES('circle-bounce','arc');
+INSERT INTO "icon_tags" VALUES('circle-bounce','ball');
+INSERT INTO "icon_tags" VALUES('circle-bounce','collision');
+INSERT INTO "icon_tags" VALUES('circle-bounce','curve');
+INSERT INTO "icon_tags" VALUES('circle-bounce','easing');
+INSERT INTO "icon_tags" VALUES('circle-bounce','impact');
+INSERT INTO "icon_tags" VALUES('circle-bounce','kinematics');
+INSERT INTO "icon_tags" VALUES('circle-bounce','motion');
+INSERT INTO "icon_tags" VALUES('circle-bounce','physics');
+INSERT INTO "icon_tags" VALUES('circle-bounce','rebound');
+INSERT INTO "icon_tags" VALUES('circle-bounce','trajectory');
 INSERT INTO "icon_tags" VALUES('circle-check','$group:check');
 INSERT INTO "icon_tags" VALUES('circle-check-big','$extends:circle-check');
 INSERT INTO "icon_tags" VALUES('circle-chevron-down','$group:direction-down');
@@ -7053,6 +7601,15 @@ INSERT INTO "icon_tags" VALUES('circle-percent','$group:percent');
 INSERT INTO "icon_tags" VALUES('circle-percent','sticker');
 INSERT INTO "icon_tags" VALUES('circle-percent','unverified');
 INSERT INTO "icon_tags" VALUES('circle-percent','verified');
+INSERT INTO "icon_tags" VALUES('circle-person-arms-spread','accessibility');
+INSERT INTO "icon_tags" VALUES('circle-person-arms-spread','dda');
+INSERT INTO "icon_tags" VALUES('circle-person-arms-spread','disability');
+INSERT INTO "icon_tags" VALUES('circle-person-arms-spread','disabled');
+INSERT INTO "icon_tags" VALUES('circle-person-arms-spread','human');
+INSERT INTO "icon_tags" VALUES('circle-person-arms-spread','inclusive');
+INSERT INTO "icon_tags" VALUES('circle-person-arms-spread','people');
+INSERT INTO "icon_tags" VALUES('circle-person-arms-spread','universal');
+INSERT INTO "icon_tags" VALUES('circle-person-arms-spread','universal access');
 INSERT INTO "icon_tags" VALUES('circle-pile','$extends:circle');
 INSERT INTO "icon_tags" VALUES('circle-pile','circle');
 INSERT INTO "icon_tags" VALUES('circle-pile','circle-pile');
@@ -7144,6 +7701,20 @@ INSERT INTO "icon_tags" VALUES('circle-small','bullet');
 INSERT INTO "icon_tags" VALUES('circle-small','gender');
 INSERT INTO "icon_tags" VALUES('circle-small','genderless');
 INSERT INTO "icon_tags" VALUES('circle-small','shape');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','acceleration');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','animation');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','express');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','fast');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','momentum');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','motion');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','motion blur');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','movement');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','moving');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','quick');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','racing');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','rapid');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','swift');
+INSERT INTO "icon_tags" VALUES('circle-speed-lines','velocity');
 INSERT INTO "icon_tags" VALUES('circle-star','$group:star');
 INSERT INTO "icon_tags" VALUES('circle-star','badge');
 INSERT INTO "icon_tags" VALUES('circle-star','bronze');
@@ -7164,7 +7735,6 @@ INSERT INTO "icon_tags" VALUES('circle-stop','music');
 INSERT INTO "icon_tags" VALUES('circle-user','$group:user');
 INSERT INTO "icon_tags" VALUES('circle-user-round','$extends:circle-user');
 INSERT INTO "icon_tags" VALUES('circle-x','$group:x');
-INSERT INTO "icon_tags" VALUES('circle-x','error');
 INSERT INTO "icon_tags" VALUES('circle-x','failure');
 INSERT INTO "icon_tags" VALUES('circle-x','incorrect');
 INSERT INTO "icon_tags" VALUES('circle-x','linter');
@@ -7247,6 +7817,7 @@ INSERT INTO "icon_tags" VALUES('clipboard-clock','time tracking');
 INSERT INTO "icon_tags" VALUES('clipboard-clock','timesheets');
 INSERT INTO "icon_tags" VALUES('clipboard-copy','$extends:clipboard');
 INSERT INTO "icon_tags" VALUES('clipboard-list','$extends:clipboard');
+INSERT INTO "icon_tags" VALUES('clipboard-list','$group:text');
 INSERT INTO "icon_tags" VALUES('clipboard-list','checklist');
 INSERT INTO "icon_tags" VALUES('clipboard-list','tasks');
 INSERT INTO "icon_tags" VALUES('clipboard-minus','$extends:clipboard');
@@ -7449,6 +8020,26 @@ INSERT INTO "icon_tags" VALUES('columns-2','sidebar');
 INSERT INTO "icon_tags" VALUES('columns-2','split');
 INSERT INTO "icon_tags" VALUES('columns-2','typography');
 INSERT INTO "icon_tags" VALUES('columns-2','vertical');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-left','$extends:columns-2');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-left','$group:plus');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-left','$group:position-left');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-left','adjust');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-left','configuration');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-left','customize');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-left','grid');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-left','layout');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-left','settings');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-left','table');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-right','$extends:columns-2');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-right','$group:plus');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-right','$group:position-right');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-right','adjust');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-right','configuration');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-right','customize');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-right','grid');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-right','layout');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-right','settings');
+INSERT INTO "icon_tags" VALUES('columns-2-plus-right','table');
 INSERT INTO "icon_tags" VALUES('columns-3','alignment');
 INSERT INTO "icon_tags" VALUES('columns-3','center');
 INSERT INTO "icon_tags" VALUES('columns-3','drawers');
@@ -7695,84 +8286,65 @@ INSERT INTO "icon_tags" VALUES('cpu-ai','training');
 INSERT INTO "icon_tags" VALUES('creative-commons','$group:letter');
 INSERT INTO "icon_tags" VALUES('creative-commons','licence');
 INSERT INTO "icon_tags" VALUES('creative-commons','license');
+INSERT INTO "icon_tags" VALUES('credit-card','account');
+INSERT INTO "icon_tags" VALUES('credit-card','atm');
 INSERT INTO "icon_tags" VALUES('credit-card','bank');
+INSERT INTO "icon_tags" VALUES('credit-card','banking');
+INSERT INTO "icon_tags" VALUES('credit-card','billing');
+INSERT INTO "icon_tags" VALUES('credit-card','budget');
+INSERT INTO "icon_tags" VALUES('credit-card','cardholder');
+INSERT INTO "icon_tags" VALUES('credit-card','cash machine');
+INSERT INTO "icon_tags" VALUES('credit-card','cash point');
+INSERT INTO "icon_tags" VALUES('credit-card','cashback');
 INSERT INTO "icon_tags" VALUES('credit-card','cashier');
 INSERT INTO "icon_tags" VALUES('credit-card','cc');
+INSERT INTO "icon_tags" VALUES('credit-card','checkout');
+INSERT INTO "icon_tags" VALUES('credit-card','chip');
+INSERT INTO "icon_tags" VALUES('credit-card','consumer');
+INSERT INTO "icon_tags" VALUES('credit-card','contactless');
+INSERT INTO "icon_tags" VALUES('credit-card','debit');
+INSERT INTO "icon_tags" VALUES('credit-card','finance');
+INSERT INTO "icon_tags" VALUES('credit-card','financial');
+INSERT INTO "icon_tags" VALUES('credit-card','loyalty');
+INSERT INTO "icon_tags" VALUES('credit-card','mall');
 INSERT INTO "icon_tags" VALUES('credit-card','merchant');
 INSERT INTO "icon_tags" VALUES('credit-card','payment');
+INSERT INTO "icon_tags" VALUES('credit-card','points');
 INSERT INTO "icon_tags" VALUES('credit-card','purchase');
+INSERT INTO "icon_tags" VALUES('credit-card','retail');
+INSERT INTO "icon_tags" VALUES('credit-card','shopping');
+INSERT INTO "icon_tags" VALUES('credit-card','spending');
+INSERT INTO "icon_tags" VALUES('credit-card','store');
+INSERT INTO "icon_tags" VALUES('credit-card','swipe');
+INSERT INTO "icon_tags" VALUES('credit-card','tap');
+INSERT INTO "icon_tags" VALUES('credit-card','transaction');
+INSERT INTO "icon_tags" VALUES('credit-card','wallet');
+INSERT INTO "icon_tags" VALUES('credit-card','withdrawal');
 INSERT INTO "icon_tags" VALUES('credit-card-check','$extends:credit-card');
 INSERT INTO "icon_tags" VALUES('credit-card-check','$group:check');
-INSERT INTO "icon_tags" VALUES('credit-card-check','account');
 INSERT INTO "icon_tags" VALUES('credit-card-check','authorized');
-INSERT INTO "icon_tags" VALUES('credit-card-check','banking');
-INSERT INTO "icon_tags" VALUES('credit-card-check','billing');
-INSERT INTO "icon_tags" VALUES('credit-card-check','cardholder');
-INSERT INTO "icon_tags" VALUES('credit-card-check','checkout');
-INSERT INTO "icon_tags" VALUES('credit-card-check','debit');
-INSERT INTO "icon_tags" VALUES('credit-card-check','finance');
-INSERT INTO "icon_tags" VALUES('credit-card-check','transaction');
-INSERT INTO "icon_tags" VALUES('credit-card-check','wallet');
 INSERT INTO "icon_tags" VALUES('credit-card-minus','$extends:credit-card');
 INSERT INTO "icon_tags" VALUES('credit-card-minus','$group:minus');
-INSERT INTO "icon_tags" VALUES('credit-card-minus','account');
-INSERT INTO "icon_tags" VALUES('credit-card-minus','banking');
-INSERT INTO "icon_tags" VALUES('credit-card-minus','billing');
 INSERT INTO "icon_tags" VALUES('credit-card-minus','canceled');
-INSERT INTO "icon_tags" VALUES('credit-card-minus','checkout');
-INSERT INTO "icon_tags" VALUES('credit-card-minus','debit');
 INSERT INTO "icon_tags" VALUES('credit-card-minus','decline');
-INSERT INTO "icon_tags" VALUES('credit-card-minus','finance');
 INSERT INTO "icon_tags" VALUES('credit-card-minus','revoke');
-INSERT INTO "icon_tags" VALUES('credit-card-minus','transaction');
 INSERT INTO "icon_tags" VALUES('credit-card-minus','unlink');
-INSERT INTO "icon_tags" VALUES('credit-card-minus','wallet');
 INSERT INTO "icon_tags" VALUES('credit-card-plus','$extends:credit-card');
 INSERT INTO "icon_tags" VALUES('credit-card-plus','$group:plus');
-INSERT INTO "icon_tags" VALUES('credit-card-plus','account');
-INSERT INTO "icon_tags" VALUES('credit-card-plus','banking');
-INSERT INTO "icon_tags" VALUES('credit-card-plus','billing');
-INSERT INTO "icon_tags" VALUES('credit-card-plus','cardholder');
-INSERT INTO "icon_tags" VALUES('credit-card-plus','checkout');
-INSERT INTO "icon_tags" VALUES('credit-card-plus','debit');
-INSERT INTO "icon_tags" VALUES('credit-card-plus','finance');
 INSERT INTO "icon_tags" VALUES('credit-card-plus','link');
 INSERT INTO "icon_tags" VALUES('credit-card-plus','method');
 INSERT INTO "icon_tags" VALUES('credit-card-plus','plastic');
 INSERT INTO "icon_tags" VALUES('credit-card-plus','save');
-INSERT INTO "icon_tags" VALUES('credit-card-plus','transaction');
-INSERT INTO "icon_tags" VALUES('credit-card-plus','wallet');
 INSERT INTO "icon_tags" VALUES('credit-card-reader','$extends:credit-card');
-INSERT INTO "icon_tags" VALUES('credit-card-reader','atm');
-INSERT INTO "icon_tags" VALUES('credit-card-reader','banking');
-INSERT INTO "icon_tags" VALUES('credit-card-reader','checkout');
-INSERT INTO "icon_tags" VALUES('credit-card-reader','chip');
-INSERT INTO "icon_tags" VALUES('credit-card-reader','contactless');
-INSERT INTO "icon_tags" VALUES('credit-card-reader','finance');
 INSERT INTO "icon_tags" VALUES('credit-card-reader','kiosk');
 INSERT INTO "icon_tags" VALUES('credit-card-reader','point of sale');
 INSERT INTO "icon_tags" VALUES('credit-card-reader','pos');
-INSERT INTO "icon_tags" VALUES('credit-card-reader','retail');
-INSERT INTO "icon_tags" VALUES('credit-card-reader','swipe');
-INSERT INTO "icon_tags" VALUES('credit-card-reader','tap');
 INSERT INTO "icon_tags" VALUES('credit-card-reader','terminal');
-INSERT INTO "icon_tags" VALUES('credit-card-reader','transaction');
 INSERT INTO "icon_tags" VALUES('credit-card-x','$extends:credit-card');
 INSERT INTO "icon_tags" VALUES('credit-card-x','$group:x');
-INSERT INTO "icon_tags" VALUES('credit-card-x','account');
-INSERT INTO "icon_tags" VALUES('credit-card-x','banking');
-INSERT INTO "icon_tags" VALUES('credit-card-x','billing');
-INSERT INTO "icon_tags" VALUES('credit-card-x','cardholder');
-INSERT INTO "icon_tags" VALUES('credit-card-x','checkout');
-INSERT INTO "icon_tags" VALUES('credit-card-x','debit');
 INSERT INTO "icon_tags" VALUES('credit-card-x','declined');
-INSERT INTO "icon_tags" VALUES('credit-card-x','error');
-INSERT INTO "icon_tags" VALUES('credit-card-x','failed');
-INSERT INTO "icon_tags" VALUES('credit-card-x','finance');
 INSERT INTO "icon_tags" VALUES('credit-card-x','invalid');
 INSERT INTO "icon_tags" VALUES('credit-card-x','rejected');
-INSERT INTO "icon_tags" VALUES('credit-card-x','transaction');
-INSERT INTO "icon_tags" VALUES('credit-card-x','wallet');
 INSERT INTO "icon_tags" VALUES('croissant','bakery');
 INSERT INTO "icon_tags" VALUES('croissant','cooking');
 INSERT INTO "icon_tags" VALUES('croissant','food');
@@ -7915,8 +8487,6 @@ INSERT INTO "icon_tags" VALUES('database-x','$extends:database');
 INSERT INTO "icon_tags" VALUES('database-x','$group:x');
 INSERT INTO "icon_tags" VALUES('database-x','denied');
 INSERT INTO "icon_tags" VALUES('database-x','disconnect');
-INSERT INTO "icon_tags" VALUES('database-x','error');
-INSERT INTO "icon_tags" VALUES('database-x','failed');
 INSERT INTO "icon_tags" VALUES('database-x','invalid');
 INSERT INTO "icon_tags" VALUES('database-x','rejected');
 INSERT INTO "icon_tags" VALUES('database-zap','$extends:database');
@@ -7990,6 +8560,25 @@ INSERT INTO "icon_tags" VALUES('diagram-flow-vertical','process');
 INSERT INTO "icon_tags" VALUES('diagram-flow-vertical','sequence');
 INSERT INTO "icon_tags" VALUES('diagram-flow-vertical','tree');
 INSERT INTO "icon_tags" VALUES('diagram-flow-vertical','workflow');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','allocation');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','budget');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','change');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','chart');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','conversion');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','dataflow');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','diagram');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','distribution');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','energy');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','flow');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','intersection');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','links');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','movement');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','resources');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','road');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','sankey');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','streams');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','throughput');
+INSERT INTO "icon_tags" VALUES('diagram-sankey','transfer');
 INSERT INTO "icon_tags" VALUES('diameter','calculate');
 INSERT INTO "icon_tags" VALUES('diameter','circle');
 INSERT INTO "icon_tags" VALUES('diameter','geometry');
@@ -8146,6 +8735,12 @@ INSERT INTO "icon_tags" VALUES('dog','canine');
 INSERT INTO "icon_tags" VALUES('dog','hound');
 INSERT INTO "icon_tags" VALUES('dog','pet');
 INSERT INTO "icon_tags" VALUES('dog','puppy');
+INSERT INTO "icon_tags" VALUES('doghouse','backyard');
+INSERT INTO "icon_tags" VALUES('doghouse','canine');
+INSERT INTO "icon_tags" VALUES('doghouse','kennel');
+INSERT INTO "icon_tags" VALUES('doghouse','pet');
+INSERT INTO "icon_tags" VALUES('doghouse','puppy');
+INSERT INTO "icon_tags" VALUES('doghouse','shelter');
 INSERT INTO "icon_tags" VALUES('dollar-sign','$group:currency');
 INSERT INTO "icon_tags" VALUES('dome','architecture');
 INSERT INTO "icon_tags" VALUES('dome','basilica');
@@ -8453,6 +9048,15 @@ INSERT INTO "icon_tags" VALUES('eject','storage');
 INSERT INTO "icon_tags" VALUES('eject','tray');
 INSERT INTO "icon_tags" VALUES('eject','unmount');
 INSERT INTO "icon_tags" VALUES('eject','usb');
+INSERT INTO "icon_tags" VALUES('elevator','$group:direction-down');
+INSERT INTO "icon_tags" VALUES('elevator','$group:direction-up');
+INSERT INTO "icon_tags" VALUES('elevator','building');
+INSERT INTO "icon_tags" VALUES('elevator','doors');
+INSERT INTO "icon_tags" VALUES('elevator','floor');
+INSERT INTO "icon_tags" VALUES('elevator','lift');
+INSERT INTO "icon_tags" VALUES('elevator','lobby');
+INSERT INTO "icon_tags" VALUES('elevator','shaft');
+INSERT INTO "icon_tags" VALUES('elevator','transportation');
 INSERT INTO "icon_tags" VALUES('ellipse','boundary');
 INSERT INTO "icon_tags" VALUES('ellipse','curve');
 INSERT INTO "icon_tags" VALUES('ellipse','ellipse');
@@ -8595,6 +9199,7 @@ INSERT INTO "icon_tags" VALUES('exclamation-mark','factorial');
 INSERT INTO "icon_tags" VALUES('exclamation-mark','interjection');
 INSERT INTO "icon_tags" VALUES('exclamation-mark','negation');
 INSERT INTO "icon_tags" VALUES('exclamation-mark','surprise');
+INSERT INTO "icon_tags" VALUES('expand','$group:expand');
 INSERT INTO "icon_tags" VALUES('expand','contract');
 INSERT INTO "icon_tags" VALUES('expand','fullscreen');
 INSERT INTO "icon_tags" VALUES('expand','maximize');
@@ -8930,6 +9535,7 @@ INSERT INTO "icon_tags" VALUES('file-terminal','executable');
 INSERT INTO "icon_tags" VALUES('file-terminal','script');
 INSERT INTO "icon_tags" VALUES('file-terminal','terminal');
 INSERT INTO "icon_tags" VALUES('file-text','$extends:file');
+INSERT INTO "icon_tags" VALUES('file-text','$group:text');
 INSERT INTO "icon_tags" VALUES('file-text','data');
 INSERT INTO "icon_tags" VALUES('file-text','doc');
 INSERT INTO "icon_tags" VALUES('file-text','docs');
@@ -8937,6 +9543,10 @@ INSERT INTO "icon_tags" VALUES('file-text','docx');
 INSERT INTO "icon_tags" VALUES('file-text','pdf');
 INSERT INTO "icon_tags" VALUES('file-text','txt');
 INSERT INTO "icon_tags" VALUES('file-text','word');
+INSERT INTO "icon_tags" VALUES('file-text-sparkles','$extends:file-text');
+INSERT INTO "icon_tags" VALUES('file-text-sparkles','$group:sparkles');
+INSERT INTO "icon_tags" VALUES('file-text-sparkles','enhance');
+INSERT INTO "icon_tags" VALUES('file-text-sparkles','summarize');
 INSERT INTO "icon_tags" VALUES('file-type','$extends:file');
 INSERT INTO "icon_tags" VALUES('file-type','$group:letter');
 INSERT INTO "icon_tags" VALUES('file-type','type');
@@ -9122,16 +9732,6 @@ INSERT INTO "icon_tags" VALUES('focus','camera');
 INSERT INTO "icon_tags" VALUES('focus','dashed');
 INSERT INTO "icon_tags" VALUES('focus','lens');
 INSERT INTO "icon_tags" VALUES('focus','photo');
-INSERT INTO "icon_tags" VALUES('fold-horizontal','arrow');
-INSERT INTO "icon_tags" VALUES('fold-horizontal','collapse');
-INSERT INTO "icon_tags" VALUES('fold-horizontal','dashed');
-INSERT INTO "icon_tags" VALUES('fold-horizontal','fold');
-INSERT INTO "icon_tags" VALUES('fold-horizontal','vertical');
-INSERT INTO "icon_tags" VALUES('fold-vertical','arrow');
-INSERT INTO "icon_tags" VALUES('fold-vertical','collapse');
-INSERT INTO "icon_tags" VALUES('fold-vertical','dashed');
-INSERT INTO "icon_tags" VALUES('fold-vertical','fold');
-INSERT INTO "icon_tags" VALUES('fold-vertical','vertical');
 INSERT INTO "icon_tags" VALUES('folder','directory');
 INSERT INTO "icon_tags" VALUES('folder-archive','$extends:folder');
 INSERT INTO "icon_tags" VALUES('folder-archive','archive');
@@ -9219,6 +9819,21 @@ INSERT INTO "icon_tags" VALUES('folder-lock','$extends:folder');
 INSERT INTO "icon_tags" VALUES('folder-lock','$group:lock');
 INSERT INTO "icon_tags" VALUES('folder-minus','$extends:folder');
 INSERT INTO "icon_tags" VALUES('folder-minus','$group:minus');
+INSERT INTO "icon_tags" VALUES('folder-network','$extends:folder');
+INSERT INTO "icon_tags" VALUES('folder-network','file sharing');
+INSERT INTO "icon_tags" VALUES('folder-network','file transfer');
+INSERT INTO "icon_tags" VALUES('folder-network','file transfer protocol');
+INSERT INTO "icon_tags" VALUES('folder-network','ftp');
+INSERT INTO "icon_tags" VALUES('folder-network','nas');
+INSERT INTO "icon_tags" VALUES('folder-network','network');
+INSERT INTO "icon_tags" VALUES('folder-network','network drive');
+INSERT INTO "icon_tags" VALUES('folder-network','network storage');
+INSERT INTO "icon_tags" VALUES('folder-network','nfs');
+INSERT INTO "icon_tags" VALUES('folder-network','remote');
+INSERT INTO "icon_tags" VALUES('folder-network','server');
+INSERT INTO "icon_tags" VALUES('folder-network','sftp');
+INSERT INTO "icon_tags" VALUES('folder-network','shared folder');
+INSERT INTO "icon_tags" VALUES('folder-network','smb');
 INSERT INTO "icon_tags" VALUES('folder-open','$extends:folder');
 INSERT INTO "icon_tags" VALUES('folder-open-dot','$extends:folder-open');
 INSERT INTO "icon_tags" VALUES('folder-open-dot','$group:dot');
@@ -9232,6 +9847,8 @@ INSERT INTO "icon_tags" VALUES('folder-pen','$extends:folder');
 INSERT INTO "icon_tags" VALUES('folder-pen','$group:pen');
 INSERT INTO "icon_tags" VALUES('folder-plus','$extends:folder');
 INSERT INTO "icon_tags" VALUES('folder-plus','$group:plus');
+INSERT INTO "icon_tags" VALUES('folder-plus-corner','$extends:folder');
+INSERT INTO "icon_tags" VALUES('folder-plus-corner','$group:plus');
 INSERT INTO "icon_tags" VALUES('folder-root','$extends:folder');
 INSERT INTO "icon_tags" VALUES('folder-root','git');
 INSERT INTO "icon_tags" VALUES('folder-root','project');
@@ -9280,6 +9897,23 @@ INSERT INTO "icon_tags" VALUES('folder-x','$group:x');
 INSERT INTO "icon_tags" VALUES('folders','copy');
 INSERT INTO "icon_tags" VALUES('folders','directories');
 INSERT INTO "icon_tags" VALUES('folders','multiple');
+INSERT INTO "icon_tags" VALUES('football','bounce');
+INSERT INTO "icon_tags" VALUES('football','futbol');
+INSERT INTO "icon_tags" VALUES('football','goal');
+INSERT INTO "icon_tags" VALUES('football','kick');
+INSERT INTO "icon_tags" VALUES('football','pitch');
+INSERT INTO "icon_tags" VALUES('football','score');
+INSERT INTO "icon_tags" VALUES('football','soccer');
+INSERT INTO "icon_tags" VALUES('football-helmet','american');
+INSERT INTO "icon_tags" VALUES('football-helmet','concussion');
+INSERT INTO "icon_tags" VALUES('football-helmet','gridiron');
+INSERT INTO "icon_tags" VALUES('football-helmet','headgear');
+INSERT INTO "icon_tags" VALUES('football-helmet','nfl');
+INSERT INTO "icon_tags" VALUES('football-helmet','padding');
+INSERT INTO "icon_tags" VALUES('football-helmet','protection');
+INSERT INTO "icon_tags" VALUES('football-helmet','protective equipment');
+INSERT INTO "icon_tags" VALUES('football-helmet','safety');
+INSERT INTO "icon_tags" VALUES('football-helmet','team');
 INSERT INTO "icon_tags" VALUES('footprints','feet');
 INSERT INTO "icon_tags" VALUES('footprints','foot');
 INSERT INTO "icon_tags" VALUES('footprints','shoe');
@@ -9320,8 +9954,8 @@ INSERT INTO "icon_tags" VALUES('fuel','filling-station');
 INSERT INTO "icon_tags" VALUES('fuel','gas');
 INSERT INTO "icon_tags" VALUES('fuel','petrol');
 INSERT INTO "icon_tags" VALUES('fuel','tank');
+INSERT INTO "icon_tags" VALUES('fullscreen','$group:expand');
 INSERT INTO "icon_tags" VALUES('fullscreen','camera');
-INSERT INTO "icon_tags" VALUES('fullscreen','expand');
 INSERT INTO "icon_tags" VALUES('fullscreen','focus');
 INSERT INTO "icon_tags" VALUES('fullscreen','image');
 INSERT INTO "icon_tags" VALUES('fullscreen','lens');
@@ -9484,6 +10118,9 @@ INSERT INTO "icon_tags" VALUES('germ','virus');
 INSERT INTO "icon_tags" VALUES('germ-off','$extends:germ');
 INSERT INTO "icon_tags" VALUES('germ-off','$group:off');
 INSERT INTO "icon_tags" VALUES('ghost','apparition');
+INSERT INTO "icon_tags" VALUES('ghost','arcade');
+INSERT INTO "icon_tags" VALUES('ghost','classic');
+INSERT INTO "icon_tags" VALUES('ghost','costume');
 INSERT INTO "icon_tags" VALUES('ghost','dead');
 INSERT INTO "icon_tags" VALUES('ghost','empty');
 INSERT INTO "icon_tags" VALUES('ghost','entity');
@@ -9496,8 +10133,10 @@ INSERT INTO "icon_tags" VALUES('ghost','obsolete');
 INSERT INTO "icon_tags" VALUES('ghost','outdated');
 INSERT INTO "icon_tags" VALUES('ghost','pac-man');
 INSERT INTO "icon_tags" VALUES('ghost','phantom');
+INSERT INTO "icon_tags" VALUES('ghost','retro');
 INSERT INTO "icon_tags" VALUES('ghost','shade');
 INSERT INTO "icon_tags" VALUES('ghost','shadow');
+INSERT INTO "icon_tags" VALUES('ghost','sheet');
 INSERT INTO "icon_tags" VALUES('ghost','silhouette');
 INSERT INTO "icon_tags" VALUES('ghost','specter');
 INSERT INTO "icon_tags" VALUES('ghost','spirit');
@@ -9605,6 +10244,14 @@ INSERT INTO "icon_tags" VALUES('globe-check','available');
 INSERT INTO "icon_tags" VALUES('globe-check','online');
 INSERT INTO "icon_tags" VALUES('globe-check','status');
 INSERT INTO "icon_tags" VALUES('globe-check','web');
+INSERT INTO "icon_tags" VALUES('globe-clock','$extends:globe');
+INSERT INTO "icon_tags" VALUES('globe-clock','$group:clock');
+INSERT INTO "icon_tags" VALUES('globe-clock','international time');
+INSERT INTO "icon_tags" VALUES('globe-clock','local time');
+INSERT INTO "icon_tags" VALUES('globe-clock','time conversion');
+INSERT INTO "icon_tags" VALUES('globe-clock','time difference');
+INSERT INTO "icon_tags" VALUES('globe-clock','timezone');
+INSERT INTO "icon_tags" VALUES('globe-clock','world clock');
 INSERT INTO "icon_tags" VALUES('globe-code','$extends:globe');
 INSERT INTO "icon_tags" VALUES('globe-code','$group:code');
 INSERT INTO "icon_tags" VALUES('globe-code','access');
@@ -9638,6 +10285,20 @@ INSERT INTO "icon_tags" VALUES('goal','objective');
 INSERT INTO "icon_tags" VALUES('goal','okr');
 INSERT INTO "icon_tags" VALUES('goal','outcome');
 INSERT INTO "icon_tags" VALUES('goal','result');
+INSERT INTO "icon_tags" VALUES('golf-ball','club');
+INSERT INTO "icon_tags" VALUES('golf-ball','course');
+INSERT INTO "icon_tags" VALUES('golf-ball','fairway');
+INSERT INTO "icon_tags" VALUES('golf-ball','golfer');
+INSERT INTO "icon_tags" VALUES('golf-ball','green');
+INSERT INTO "icon_tags" VALUES('golf-ball','hole');
+INSERT INTO "icon_tags" VALUES('golf-ball','leisure');
+INSERT INTO "icon_tags" VALUES('golf-ball','outdoor');
+INSERT INTO "icon_tags" VALUES('golf-ball','putt');
+INSERT INTO "icon_tags" VALUES('golf-ball','putting');
+INSERT INTO "icon_tags" VALUES('golf-ball','recreation');
+INSERT INTO "icon_tags" VALUES('golf-ball','score');
+INSERT INTO "icon_tags" VALUES('golf-ball','tee');
+INSERT INTO "icon_tags" VALUES('golf-ball','tournament');
 INSERT INTO "icon_tags" VALUES('gpu','chip');
 INSERT INTO "icon_tags" VALUES('gpu','circuit');
 INSERT INTO "icon_tags" VALUES('gpu','computer');
@@ -9684,6 +10345,23 @@ INSERT INTO "icon_tags" VALUES('graph-hub','orchestration');
 INSERT INTO "icon_tags" VALUES('graph-hub','parallel');
 INSERT INTO "icon_tags" VALUES('graph-hub','routing');
 INSERT INTO "icon_tags" VALUES('graph-hub','traffic');
+INSERT INTO "icon_tags" VALUES('graph-path','$group:graph');
+INSERT INTO "icon_tags" VALUES('graph-path','analysis');
+INSERT INTO "icon_tags" VALUES('graph-path','analytics');
+INSERT INTO "icon_tags" VALUES('graph-path','branch');
+INSERT INTO "icon_tags" VALUES('graph-path','branching');
+INSERT INTO "icon_tags" VALUES('graph-path','converging');
+INSERT INTO "icon_tags" VALUES('graph-path','dot');
+INSERT INTO "icon_tags" VALUES('graph-path','line');
+INSERT INTO "icon_tags" VALUES('graph-path','merging');
+INSERT INTO "icon_tags" VALUES('graph-path','milestone');
+INSERT INTO "icon_tags" VALUES('graph-path','route');
+INSERT INTO "icon_tags" VALUES('graph-path','sequence');
+INSERT INTO "icon_tags" VALUES('graph-path','timeline');
+INSERT INTO "icon_tags" VALUES('graph-path','tracking');
+INSERT INTO "icon_tags" VALUES('graph-path','trail');
+INSERT INTO "icon_tags" VALUES('graph-path','trend');
+INSERT INTO "icon_tags" VALUES('graph-path','waypoint');
 INSERT INTO "icon_tags" VALUES('graph-ring','$group:graph');
 INSERT INTO "icon_tags" VALUES('graph-ring','circular network');
 INSERT INTO "icon_tags" VALUES('graph-ring','cluster');
@@ -9925,6 +10603,29 @@ INSERT INTO "icon_tags" VALUES('hand-platter','served');
 INSERT INTO "icon_tags" VALUES('hand-platter','table service');
 INSERT INTO "icon_tags" VALUES('hand-platter','waiter');
 INSERT INTO "icon_tags" VALUES('hand-platter','waitress');
+INSERT INTO "icon_tags" VALUES('hand-truck','barrow');
+INSERT INTO "icon_tags" VALUES('hand-truck','box');
+INSERT INTO "icon_tags" VALUES('hand-truck','cargo');
+INSERT INTO "icon_tags" VALUES('hand-truck','cart');
+INSERT INTO "icon_tags" VALUES('hand-truck','delivery');
+INSERT INTO "icon_tags" VALUES('hand-truck','dolly');
+INSERT INTO "icon_tags" VALUES('hand-truck','freight');
+INSERT INTO "icon_tags" VALUES('hand-truck','hauling');
+INSERT INTO "icon_tags" VALUES('hand-truck','inventory');
+INSERT INTO "icon_tags" VALUES('hand-truck','loading');
+INSERT INTO "icon_tags" VALUES('hand-truck','logistics');
+INSERT INTO "icon_tags" VALUES('hand-truck','moving');
+INSERT INTO "icon_tags" VALUES('hand-truck','order');
+INSERT INTO "icon_tags" VALUES('hand-truck','package');
+INSERT INTO "icon_tags" VALUES('hand-truck','packed');
+INSERT INTO "icon_tags" VALUES('hand-truck','product');
+INSERT INTO "icon_tags" VALUES('hand-truck','shipping');
+INSERT INTO "icon_tags" VALUES('hand-truck','storage');
+INSERT INTO "icon_tags" VALUES('hand-truck','tracking');
+INSERT INTO "icon_tags" VALUES('hand-truck','transport');
+INSERT INTO "icon_tags" VALUES('hand-truck','trolley');
+INSERT INTO "icon_tags" VALUES('hand-truck','unloading');
+INSERT INTO "icon_tags" VALUES('hand-truck','warehouse');
 INSERT INTO "icon_tags" VALUES('handbag','bag');
 INSERT INTO "icon_tags" VALUES('handbag','baggage');
 INSERT INTO "icon_tags" VALUES('handbag','carry');
@@ -10152,6 +10853,21 @@ INSERT INTO "icon_tags" VALUES('hockey-stick','puck');
 INSERT INTO "icon_tags" VALUES('hockey-stick','sport');
 INSERT INTO "icon_tags" VALUES('hockey-stick','sports');
 INSERT INTO "icon_tags" VALUES('hockey-stick','stick');
+INSERT INTO "icon_tags" VALUES('hole','3d');
+INSERT INTO "icon_tags" VALUES('hole','aperture');
+INSERT INTO "icon_tags" VALUES('hole','bore');
+INSERT INTO "icon_tags" VALUES('hole','cad');
+INSERT INTO "icon_tags" VALUES('hole','cavity');
+INSERT INTO "icon_tags" VALUES('hole','cutout');
+INSERT INTO "icon_tags" VALUES('hole','drilling');
+INSERT INTO "icon_tags" VALUES('hole','hazard');
+INSERT INTO "icon_tags" VALUES('hole','opening');
+INSERT INTO "icon_tags" VALUES('hole','pit');
+INSERT INTO "icon_tags" VALUES('hole','portal');
+INSERT INTO "icon_tags" VALUES('hole','pothole');
+INSERT INTO "icon_tags" VALUES('hole','terrain');
+INSERT INTO "icon_tags" VALUES('hole','tunnel');
+INSERT INTO "icon_tags" VALUES('hole','void');
 INSERT INTO "icon_tags" VALUES('hop','beer');
 INSERT INTO "icon_tags" VALUES('hop','brewery');
 INSERT INTO "icon_tags" VALUES('hop','drink');
@@ -10198,6 +10914,46 @@ INSERT INTO "icon_tags" VALUES('house','home');
 INSERT INTO "icon_tags" VALUES('house','homepage');
 INSERT INTO "icon_tags" VALUES('house','living');
 INSERT INTO "icon_tags" VALUES('house','residence');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','$extends:house');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','$group:direction-left');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','access');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','arrival');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','arriving');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','automation');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','check in');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','check-in');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','enter');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','entry');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','geofencing');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','ingress');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','iot');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','login');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','presence');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','presence detection');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','sign in');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','sign-in');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','signin');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','smart home');
+INSERT INTO "icon_tags" VALUES('house-arrow-left','welcome');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','$extends:house');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','$group:direction-right');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','automation');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','away mode');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','booking');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','checkout');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','departure');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','egress');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','exit');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','guest');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','logout');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','move-out');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','presence detection');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','property management');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','rental');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','security');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','sign out');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','tenant');
+INSERT INTO "icon_tags" VALUES('house-arrow-right','vacating');
 INSERT INTO "icon_tags" VALUES('house-cog','$extends:house');
 INSERT INTO "icon_tags" VALUES('house-cog','$group:cog');
 INSERT INTO "icon_tags" VALUES('house-cog','automation');
@@ -10240,6 +10996,14 @@ INSERT INTO "icon_tags" VALUES('ice-cream-bowl','meal');
 INSERT INTO "icon_tags" VALUES('ice-cream-bowl','restaurant');
 INSERT INTO "icon_tags" VALUES('ice-cream-cone','food');
 INSERT INTO "icon_tags" VALUES('ice-cream-cone','gelato');
+INSERT INTO "icon_tags" VALUES('ice-skate','boots');
+INSERT INTO "icon_tags" VALUES('ice-skate','figure skating');
+INSERT INTO "icon_tags" VALUES('ice-skate','footwear');
+INSERT INTO "icon_tags" VALUES('ice-skate','ice rink');
+INSERT INTO "icon_tags" VALUES('ice-skate','shoes');
+INSERT INTO "icon_tags" VALUES('ice-skate','skates');
+INSERT INTO "icon_tags" VALUES('ice-skate','speed skating');
+INSERT INTO "icon_tags" VALUES('ice-skate','winter');
 INSERT INTO "icon_tags" VALUES('id-card','authentication');
 INSERT INTO "icon_tags" VALUES('id-card','badge');
 INSERT INTO "icon_tags" VALUES('id-card','card');
@@ -10271,6 +11035,9 @@ INSERT INTO "icon_tags" VALUES('image-play','$group:play');
 INSERT INTO "icon_tags" VALUES('image-play','gif');
 INSERT INTO "icon_tags" VALUES('image-plus','$extends:image');
 INSERT INTO "icon_tags" VALUES('image-plus','$group:plus');
+INSERT INTO "icon_tags" VALUES('image-sparkles','$extends:image');
+INSERT INTO "icon_tags" VALUES('image-sparkles','$group:sparkles');
+INSERT INTO "icon_tags" VALUES('image-sparkles','enhance');
 INSERT INTO "icon_tags" VALUES('image-up','$extends:image');
 INSERT INTO "icon_tags" VALUES('image-up','$group:direction-up');
 INSERT INTO "icon_tags" VALUES('image-up','import');
@@ -10344,6 +11111,26 @@ INSERT INTO "icon_tags" VALUES('iv-bag','supplement');
 INSERT INTO "icon_tags" VALUES('iv-bag','therapy');
 INSERT INTO "icon_tags" VALUES('iv-bag','treatment');
 INSERT INTO "icon_tags" VALUES('iv-bag','vitamin');
+INSERT INTO "icon_tags" VALUES('jacket','apparel');
+INSERT INTO "icon_tags" VALUES('jacket','attire');
+INSERT INTO "icon_tags" VALUES('jacket','blazer');
+INSERT INTO "icon_tags" VALUES('jacket','clothes');
+INSERT INTO "icon_tags" VALUES('jacket','clothing');
+INSERT INTO "icon_tags" VALUES('jacket','coat');
+INSERT INTO "icon_tags" VALUES('jacket','cold');
+INSERT INTO "icon_tags" VALUES('jacket','fashion');
+INSERT INTO "icon_tags" VALUES('jacket','outdoors');
+INSERT INTO "icon_tags" VALUES('jacket','outerwear');
+INSERT INTO "icon_tags" VALUES('jacket','outfit');
+INSERT INTO "icon_tags" VALUES('jacket','shopping');
+INSERT INTO "icon_tags" VALUES('jacket','styled');
+INSERT INTO "icon_tags" VALUES('jacket','tailor');
+INSERT INTO "icon_tags" VALUES('jacket','tuxedo');
+INSERT INTO "icon_tags" VALUES('jacket','uniform');
+INSERT INTO "icon_tags" VALUES('jacket','warm');
+INSERT INTO "icon_tags" VALUES('jacket','warmth');
+INSERT INTO "icon_tags" VALUES('jacket','wear');
+INSERT INTO "icon_tags" VALUES('jacket','winter');
 INSERT INTO "icon_tags" VALUES('japanese-yen','$group:currency');
 INSERT INTO "icon_tags" VALUES('joystick','console');
 INSERT INTO "icon_tags" VALUES('joystick','control stick');
@@ -10659,6 +11446,7 @@ INSERT INTO "icon_tags" VALUES('layout-grid-plus','section');
 INSERT INTO "icon_tags" VALUES('layout-grid-plus','structure');
 INSERT INTO "icon_tags" VALUES('layout-grid-plus','tile');
 INSERT INTO "icon_tags" VALUES('layout-grid-plus','widget');
+INSERT INTO "icon_tags" VALUES('layout-list','$group:text');
 INSERT INTO "icon_tags" VALUES('layout-list','image');
 INSERT INTO "icon_tags" VALUES('layout-list','items');
 INSERT INTO "icon_tags" VALUES('layout-list','pending');
@@ -11158,48 +11946,48 @@ INSERT INTO "icon_tags" VALUES('link-2','$extends:link');
 INSERT INTO "icon_tags" VALUES('link-2-off','$extends:link-2');
 INSERT INTO "icon_tags" VALUES('link-2-off','$group:off');
 INSERT INTO "icon_tags" VALUES('link-2-off','unchain');
+INSERT INTO "icon_tags" VALUES('list','$group:text');
 INSERT INTO "icon_tags" VALUES('list','options');
 INSERT INTO "icon_tags" VALUES('list-check','$group:check');
+INSERT INTO "icon_tags" VALUES('list-check','$group:text');
 INSERT INTO "icon_tags" VALUES('list-check','bom');
 INSERT INTO "icon_tags" VALUES('list-check','checklist');
 INSERT INTO "icon_tags" VALUES('list-check','list');
 INSERT INTO "icon_tags" VALUES('list-checks','$group:check');
+INSERT INTO "icon_tags" VALUES('list-checks','$group:text');
 INSERT INTO "icon_tags" VALUES('list-checks','checklist');
 INSERT INTO "icon_tags" VALUES('list-checks','items');
 INSERT INTO "icon_tags" VALUES('list-checks','pending');
 INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','$extends:list');
+INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','$group:collapse');
 INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','$group:direction-down');
 INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','$group:direction-up');
+INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','$group:expand');
 INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','accordion');
-INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','collapse');
 INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','details');
 INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','disclosure');
-INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','expand');
-INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','fold');
 INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','hide');
 INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','items');
 INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','less');
 INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','more');
 INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','show');
 INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','toggle');
-INSERT INTO "icon_tags" VALUES('list-chevrons-down-up','unfold');
 INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','$extends:list');
+INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','$group:collapse');
 INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','$group:direction-down');
 INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','$group:direction-up');
+INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','$group:expand');
 INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','accordion');
-INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','collapse');
 INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','details');
 INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','disclosure');
-INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','expand');
-INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','fold');
 INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','hide');
 INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','items');
 INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','less');
 INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','more');
 INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','show');
 INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','toggle');
-INSERT INTO "icon_tags" VALUES('list-chevrons-up-down','unfold');
 INSERT INTO "icon_tags" VALUES('list-clock','$group:clock');
+INSERT INTO "icon_tags" VALUES('list-clock','$group:text');
 INSERT INTO "icon_tags" VALUES('list-clock','activity');
 INSERT INTO "icon_tags" VALUES('list-clock','audit');
 INSERT INTO "icon_tags" VALUES('list-clock','list');
@@ -11207,19 +11995,19 @@ INSERT INTO "icon_tags" VALUES('list-clock','log');
 INSERT INTO "icon_tags" VALUES('list-clock','recent');
 INSERT INTO "icon_tags" VALUES('list-clock','revision');
 INSERT INTO "icon_tags" VALUES('list-clock','updated');
+INSERT INTO "icon_tags" VALUES('list-collapse','$group:collapse');
+INSERT INTO "icon_tags" VALUES('list-collapse','$group:expand');
+INSERT INTO "icon_tags" VALUES('list-collapse','$group:text');
 INSERT INTO "icon_tags" VALUES('list-collapse','accordion');
-INSERT INTO "icon_tags" VALUES('list-collapse','collapse');
 INSERT INTO "icon_tags" VALUES('list-collapse','details');
 INSERT INTO "icon_tags" VALUES('list-collapse','disclosure');
-INSERT INTO "icon_tags" VALUES('list-collapse','expand');
-INSERT INTO "icon_tags" VALUES('list-collapse','fold');
 INSERT INTO "icon_tags" VALUES('list-collapse','hide');
 INSERT INTO "icon_tags" VALUES('list-collapse','items');
 INSERT INTO "icon_tags" VALUES('list-collapse','less');
 INSERT INTO "icon_tags" VALUES('list-collapse','more');
 INSERT INTO "icon_tags" VALUES('list-collapse','show');
 INSERT INTO "icon_tags" VALUES('list-collapse','toggle');
-INSERT INTO "icon_tags" VALUES('list-collapse','unfold');
+INSERT INTO "icon_tags" VALUES('list-end','$group:text');
 INSERT INTO "icon_tags" VALUES('list-end','bottom');
 INSERT INTO "icon_tags" VALUES('list-end','end');
 INSERT INTO "icon_tags" VALUES('list-end','playlist');
@@ -11228,46 +12016,55 @@ INSERT INTO "icon_tags" VALUES('list-filter','$extends:list');
 INSERT INTO "icon_tags" VALUES('list-filter-plus','$extends:list-filter');
 INSERT INTO "icon_tags" VALUES('list-filter-plus','$group:plus');
 INSERT INTO "icon_tags" VALUES('list-filter-plus','filter');
+INSERT INTO "icon_tags" VALUES('list-indent-decrease','$group:text');
 INSERT INTO "icon_tags" VALUES('list-indent-decrease','tab');
-INSERT INTO "icon_tags" VALUES('list-indent-decrease','text');
+INSERT INTO "icon_tags" VALUES('list-indent-increase','$group:text');
 INSERT INTO "icon_tags" VALUES('list-indent-increase','tab');
-INSERT INTO "icon_tags" VALUES('list-indent-increase','text');
 INSERT INTO "icon_tags" VALUES('list-minus','$group:minus');
+INSERT INTO "icon_tags" VALUES('list-minus','$group:text');
 INSERT INTO "icon_tags" VALUES('list-minus','playlist');
 INSERT INTO "icon_tags" VALUES('list-minus','song');
 INSERT INTO "icon_tags" VALUES('list-minus','unqueue');
+INSERT INTO "icon_tags" VALUES('list-music','$group:text');
 INSERT INTO "icon_tags" VALUES('list-music','audio');
 INSERT INTO "icon_tags" VALUES('list-music','music');
 INSERT INTO "icon_tags" VALUES('list-music','playback');
 INSERT INTO "icon_tags" VALUES('list-music','playlist');
 INSERT INTO "icon_tags" VALUES('list-music','queue');
 INSERT INTO "icon_tags" VALUES('list-ordered','$group:digit');
+INSERT INTO "icon_tags" VALUES('list-ordered','$group:text');
 INSERT INTO "icon_tags" VALUES('list-ordered','order');
 INSERT INTO "icon_tags" VALUES('list-ordered','queue');
 INSERT INTO "icon_tags" VALUES('list-plus','$group:plus');
+INSERT INTO "icon_tags" VALUES('list-plus','$group:text');
 INSERT INTO "icon_tags" VALUES('list-plus','playlist');
 INSERT INTO "icon_tags" VALUES('list-plus','song');
 INSERT INTO "icon_tags" VALUES('list-plus','track');
+INSERT INTO "icon_tags" VALUES('list-restart','$group:text');
 INSERT INTO "icon_tags" VALUES('list-restart','playlist');
 INSERT INTO "icon_tags" VALUES('list-restart','refresh');
 INSERT INTO "icon_tags" VALUES('list-restart','reload');
 INSERT INTO "icon_tags" VALUES('list-restart','replay');
 INSERT INTO "icon_tags" VALUES('list-restart','reset');
 INSERT INTO "icon_tags" VALUES('list-sort-ascending','$group:sort');
+INSERT INTO "icon_tags" VALUES('list-sort-ascending','$group:text');
 INSERT INTO "icon_tags" VALUES('list-sort-ascending','categories');
 INSERT INTO "icon_tags" VALUES('list-sort-ascending','list');
 INSERT INTO "icon_tags" VALUES('list-sort-ascending','organization');
 INSERT INTO "icon_tags" VALUES('list-sort-ascending','presentation');
 INSERT INTO "icon_tags" VALUES('list-sort-descending','$group:sort');
+INSERT INTO "icon_tags" VALUES('list-sort-descending','$group:text');
 INSERT INTO "icon_tags" VALUES('list-sort-descending','categories');
 INSERT INTO "icon_tags" VALUES('list-sort-descending','list');
 INSERT INTO "icon_tags" VALUES('list-sort-descending','organization');
 INSERT INTO "icon_tags" VALUES('list-sort-descending','presentation');
+INSERT INTO "icon_tags" VALUES('list-start','$group:text');
 INSERT INTO "icon_tags" VALUES('list-start','next');
 INSERT INTO "icon_tags" VALUES('list-start','playlist');
 INSERT INTO "icon_tags" VALUES('list-start','queue');
 INSERT INTO "icon_tags" VALUES('list-start','start');
 INSERT INTO "icon_tags" VALUES('list-start','top');
+INSERT INTO "icon_tags" VALUES('list-todo','$group:text');
 INSERT INTO "icon_tags" VALUES('list-todo','check');
 INSERT INTO "icon_tags" VALUES('list-todo','checklist');
 INSERT INTO "icon_tags" VALUES('list-todo','complete');
@@ -11277,15 +12074,30 @@ INSERT INTO "icon_tags" VALUES('list-todo','pending');
 INSERT INTO "icon_tags" VALUES('list-todo','tasks');
 INSERT INTO "icon_tags" VALUES('list-todo','tick');
 INSERT INTO "icon_tags" VALUES('list-todo','todo');
+INSERT INTO "icon_tags" VALUES('list-tree','$group:text');
 INSERT INTO "icon_tags" VALUES('list-tree','browser');
 INSERT INTO "icon_tags" VALUES('list-tree','tree');
+INSERT INTO "icon_tags" VALUES('list-video','$group:text');
 INSERT INTO "icon_tags" VALUES('list-video','playback');
 INSERT INTO "icon_tags" VALUES('list-video','playlist');
 INSERT INTO "icon_tags" VALUES('list-video','video');
+INSERT INTO "icon_tags" VALUES('list-x','$group:text');
 INSERT INTO "icon_tags" VALUES('list-x','$group:x');
 INSERT INTO "icon_tags" VALUES('list-x','playlist');
 INSERT INTO "icon_tags" VALUES('list-x','subtract');
 INSERT INTO "icon_tags" VALUES('list-x','unqueue');
+INSERT INTO "icon_tags" VALUES('list-x-corner','$extends:list-x');
+INSERT INTO "icon_tags" VALUES('list-x-corner','$group:x');
+INSERT INTO "icon_tags" VALUES('list-x-corner','bottom');
+INSERT INTO "icon_tags" VALUES('list-x-corner','checklist');
+INSERT INTO "icon_tags" VALUES('list-x-corner','entry');
+INSERT INTO "icon_tags" VALUES('list-x-corner','item');
+INSERT INTO "icon_tags" VALUES('list-x-corner','mark');
+INSERT INTO "icon_tags" VALUES('list-x-corner','options');
+INSERT INTO "icon_tags" VALUES('list-x-corner','queue');
+INSERT INTO "icon_tags" VALUES('list-x-corner','sharp');
+INSERT INTO "icon_tags" VALUES('list-x-corner','task');
+INSERT INTO "icon_tags" VALUES('list-x-corner','to-do');
 INSERT INTO "icon_tags" VALUES('loader','busy');
 INSERT INTO "icon_tags" VALUES('loader','loading');
 INSERT INTO "icon_tags" VALUES('loader','progress');
@@ -11320,6 +12132,7 @@ INSERT INTO "icon_tags" VALUES('log-out','auth');
 INSERT INTO "icon_tags" VALUES('log-out','exit');
 INSERT INTO "icon_tags" VALUES('log-out','quit');
 INSERT INTO "icon_tags" VALUES('log-out','sign out');
+INSERT INTO "icon_tags" VALUES('logs','$group:text');
 INSERT INTO "icon_tags" VALUES('logs','list');
 INSERT INTO "icon_tags" VALUES('logs','logs');
 INSERT INTO "icon_tags" VALUES('logs','menu');
@@ -11398,6 +12211,17 @@ INSERT INTO "icon_tags" VALUES('mail-question-mark','delivery');
 INSERT INTO "icon_tags" VALUES('mail-question-mark','undelivered');
 INSERT INTO "icon_tags" VALUES('mail-search','$extends:mail');
 INSERT INTO "icon_tags" VALUES('mail-search','$group:search');
+INSERT INTO "icon_tags" VALUES('mail-send','$extends:mail');
+INSERT INTO "icon_tags" VALUES('mail-send','delivery');
+INSERT INTO "icon_tags" VALUES('mail-send','dispatch');
+INSERT INTO "icon_tags" VALUES('mail-send','invitation');
+INSERT INTO "icon_tags" VALUES('mail-send','invite');
+INSERT INTO "icon_tags" VALUES('mail-send','outbox');
+INSERT INTO "icon_tags" VALUES('mail-send','outgoing');
+INSERT INTO "icon_tags" VALUES('mail-send','resend');
+INSERT INTO "icon_tags" VALUES('mail-send','retry');
+INSERT INTO "icon_tags" VALUES('mail-send','send');
+INSERT INTO "icon_tags" VALUES('mail-send','submit');
 INSERT INTO "icon_tags" VALUES('mail-x','$extends:mail');
 INSERT INTO "icon_tags" VALUES('mail-x','$group:x');
 INSERT INTO "icon_tags" VALUES('mailbox','emails');
@@ -11527,8 +12351,8 @@ INSERT INTO "icon_tags" VALUES('martini','glass');
 INSERT INTO "icon_tags" VALUES('martini','mixer');
 INSERT INTO "icon_tags" VALUES('martini','party');
 INSERT INTO "icon_tags" VALUES('martini','spirit');
+INSERT INTO "icon_tags" VALUES('maximize','$group:expand');
 INSERT INTO "icon_tags" VALUES('maximize','dashed');
-INSERT INTO "icon_tags" VALUES('maximize','expand');
 INSERT INTO "icon_tags" VALUES('maximize','fullscreen');
 INSERT INTO "icon_tags" VALUES('maximize-2','$extends:maximize');
 INSERT INTO "icon_tags" VALUES('maximize-2','arrows');
@@ -11626,11 +12450,11 @@ INSERT INTO "icon_tags" VALUES('message-circle-reply','$extends:message-circle')
 INSERT INTO "icon_tags" VALUES('message-circle-reply','reply');
 INSERT INTO "icon_tags" VALUES('message-circle-reply','response');
 INSERT INTO "icon_tags" VALUES('message-circle-text','$extends:message-circle');
+INSERT INTO "icon_tags" VALUES('message-circle-text','$group:text');
 INSERT INTO "icon_tags" VALUES('message-circle-text','bubble');
 INSERT INTO "icon_tags" VALUES('message-circle-text','chatbot');
 INSERT INTO "icon_tags" VALUES('message-circle-text','discussion');
 INSERT INTO "icon_tags" VALUES('message-circle-text','dm');
-INSERT INTO "icon_tags" VALUES('message-circle-text','lines');
 INSERT INTO "icon_tags" VALUES('message-circle-text','messaging');
 INSERT INTO "icon_tags" VALUES('message-circle-text','sms');
 INSERT INTO "icon_tags" VALUES('message-circle-text','speech');
@@ -11638,7 +12462,6 @@ INSERT INTO "icon_tags" VALUES('message-circle-text','support');
 INSERT INTO "icon_tags" VALUES('message-circle-text','texting');
 INSERT INTO "icon_tags" VALUES('message-circle-text','thread');
 INSERT INTO "icon_tags" VALUES('message-circle-text','transcript');
-INSERT INTO "icon_tags" VALUES('message-circle-text','writing');
 INSERT INTO "icon_tags" VALUES('message-circle-text','written');
 INSERT INTO "icon_tags" VALUES('message-circle-x','$extends:message-circle');
 INSERT INTO "icon_tags" VALUES('message-circle-x','$group:x');
@@ -11722,6 +12545,7 @@ INSERT INTO "icon_tags" VALUES('message-square-share','$extends:message-square')
 INSERT INTO "icon_tags" VALUES('message-square-share','forward');
 INSERT INTO "icon_tags" VALUES('message-square-share','network');
 INSERT INTO "icon_tags" VALUES('message-square-text','$extends:message-square');
+INSERT INTO "icon_tags" VALUES('message-square-text','$group:text');
 INSERT INTO "icon_tags" VALUES('message-square-x','$extends:message-square');
 INSERT INTO "icon_tags" VALUES('message-square-x','$group:x');
 INSERT INTO "icon_tags" VALUES('message-square-x','moderate');
@@ -11872,6 +12696,7 @@ INSERT INTO "icon_tags" VALUES('milk-off','$group:off');
 INSERT INTO "icon_tags" VALUES('milk-off','allergy');
 INSERT INTO "icon_tags" VALUES('milk-off','intolerance');
 INSERT INTO "icon_tags" VALUES('milk-off','lactose free');
+INSERT INTO "icon_tags" VALUES('minimize','$group:collapse');
 INSERT INTO "icon_tags" VALUES('minimize','close');
 INSERT INTO "icon_tags" VALUES('minimize','exit fullscreen');
 INSERT INTO "icon_tags" VALUES('minimize','shrink');
@@ -12028,8 +12853,6 @@ INSERT INTO "icon_tags" VALUES('monitor-up','upload');
 INSERT INTO "icon_tags" VALUES('monitor-x','$extends:monitor');
 INSERT INTO "icon_tags" VALUES('monitor-x','$group:x');
 INSERT INTO "icon_tags" VALUES('monitor-x','disconnected');
-INSERT INTO "icon_tags" VALUES('monitor-x','error');
-INSERT INTO "icon_tags" VALUES('monitor-x','failed');
 INSERT INTO "icon_tags" VALUES('monitor-x','stop');
 INSERT INTO "icon_tags" VALUES('monitor-x','suspend');
 INSERT INTO "icon_tags" VALUES('moon','dark');
@@ -12240,6 +13063,7 @@ INSERT INTO "icon_tags" VALUES('nepali-rupee','npr');
 INSERT INTO "icon_tags" VALUES('nepali-rupee','rupee');
 INSERT INTO "icon_tags" VALUES('network','$group:graph');
 INSERT INTO "icon_tags" VALUES('network','tree');
+INSERT INTO "icon_tags" VALUES('newspaper','$group:text');
 INSERT INTO "icon_tags" VALUES('newspaper','article');
 INSERT INTO "icon_tags" VALUES('newspaper','feed');
 INSERT INTO "icon_tags" VALUES('newspaper','headline');
@@ -12249,6 +13073,10 @@ INSERT INTO "icon_tags" VALUES('newspaper','news');
 INSERT INTO "icon_tags" VALUES('nfc','contactless');
 INSERT INTO "icon_tags" VALUES('nfc','near-field communication');
 INSERT INTO "icon_tags" VALUES('nfc','payment');
+INSERT INTO "icon_tags" VALUES('nigerian-naira','$group:currency');
+INSERT INTO "icon_tags" VALUES('nigerian-naira','ngn');
+INSERT INTO "icon_tags" VALUES('nigerian-naira','nigeria');
+INSERT INTO "icon_tags" VALUES('nigerian-naira','nigerian');
 INSERT INTO "icon_tags" VALUES('non-binary','enby');
 INSERT INTO "icon_tags" VALUES('non-binary','gender');
 INSERT INTO "icon_tags" VALUES('non-binary','nonbinary');
@@ -12308,21 +13136,21 @@ INSERT INTO "icon_tags" VALUES('notebook-tabs','networking');
 INSERT INTO "icon_tags" VALUES('notebook-tabs','people');
 INSERT INTO "icon_tags" VALUES('notebook-tabs','phone numbers');
 INSERT INTO "icon_tags" VALUES('notebook-text','$extends:notebook');
+INSERT INTO "icon_tags" VALUES('notebook-text','$group:text');
 INSERT INTO "icon_tags" VALUES('notebook-text','docs');
 INSERT INTO "icon_tags" VALUES('notebook-text','knowledge base');
-INSERT INTO "icon_tags" VALUES('notebook-text','lines');
 INSERT INTO "icon_tags" VALUES('notebook-text','opened');
 INSERT INTO "icon_tags" VALUES('notebook-text','pages');
 INSERT INTO "icon_tags" VALUES('notebook-text','paper');
 INSERT INTO "icon_tags" VALUES('notebook-text','wiki');
 INSERT INTO "icon_tags" VALUES('notebook-text','write');
+INSERT INTO "icon_tags" VALUES('notepad-text','$group:text');
 INSERT INTO "icon_tags" VALUES('notepad-text','academy');
 INSERT INTO "icon_tags" VALUES('notepad-text','college');
 INSERT INTO "icon_tags" VALUES('notepad-text','diary');
 INSERT INTO "icon_tags" VALUES('notepad-text','high school');
 INSERT INTO "icon_tags" VALUES('notepad-text','homework');
 INSERT INTO "icon_tags" VALUES('notepad-text','journal');
-INSERT INTO "icon_tags" VALUES('notepad-text','lines');
 INSERT INTO "icon_tags" VALUES('notepad-text','notebook');
 INSERT INTO "icon_tags" VALUES('notepad-text','notes');
 INSERT INTO "icon_tags" VALUES('notepad-text','opened');
@@ -12339,7 +13167,6 @@ INSERT INTO "icon_tags" VALUES('notepad-text','student');
 INSERT INTO "icon_tags" VALUES('notepad-text','study');
 INSERT INTO "icon_tags" VALUES('notepad-text','university');
 INSERT INTO "icon_tags" VALUES('notepad-text','write');
-INSERT INTO "icon_tags" VALUES('notepad-text','writing');
 INSERT INTO "icon_tags" VALUES('notepad-text','written');
 INSERT INTO "icon_tags" VALUES('notepad-text-dashed','$extends:notepad-text');
 INSERT INTO "icon_tags" VALUES('notepad-text-dashed','$group:dashed');
@@ -12437,6 +13264,27 @@ INSERT INTO "icon_tags" VALUES('package','undelivered');
 INSERT INTO "icon_tags" VALUES('package','unopened');
 INSERT INTO "icon_tags" VALUES('package','zip');
 INSERT INTO "icon_tags" VALUES('package-2','$extends:package');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','$extends:package');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','$group:direction-left');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','$group:direction-up-left');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','back');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','exchange');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','framed');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','move');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','parcel');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','refund');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','restocking');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','return');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','return merchandise authorization');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','return shipping');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','returned');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','reverse');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','reverse logistics');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','revert');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','rma');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','send back');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','shipment');
+INSERT INTO "icon_tags" VALUES('package-arrow-bend-up-left','undo');
 INSERT INTO "icon_tags" VALUES('package-check','$extends:package');
 INSERT INTO "icon_tags" VALUES('package-check','$group:check');
 INSERT INTO "icon_tags" VALUES('package-check','delivered');
@@ -12473,6 +13321,24 @@ INSERT INTO "icon_tags" VALUES('paint-bucket','color');
 INSERT INTO "icon_tags" VALUES('paint-bucket','colour');
 INSERT INTO "icon_tags" VALUES('paint-bucket','fill');
 INSERT INTO "icon_tags" VALUES('paint-bucket','paint');
+INSERT INTO "icon_tags" VALUES('paint-gun','aerosol');
+INSERT INTO "icon_tags" VALUES('paint-gun','airbrush');
+INSERT INTO "icon_tags" VALUES('paint-gun','automotive');
+INSERT INTO "icon_tags" VALUES('paint-gun','coating');
+INSERT INTO "icon_tags" VALUES('paint-gun','color');
+INSERT INTO "icon_tags" VALUES('paint-gun','colour');
+INSERT INTO "icon_tags" VALUES('paint-gun','diy');
+INSERT INTO "icon_tags" VALUES('paint-gun','enamel');
+INSERT INTO "icon_tags" VALUES('paint-gun','finishing');
+INSERT INTO "icon_tags" VALUES('paint-gun','lacquer');
+INSERT INTO "icon_tags" VALUES('paint-gun','painter');
+INSERT INTO "icon_tags" VALUES('paint-gun','painting');
+INSERT INTO "icon_tags" VALUES('paint-gun','pneumatic');
+INSERT INTO "icon_tags" VALUES('paint-gun','spray');
+INSERT INTO "icon_tags" VALUES('paint-gun','sprayer');
+INSERT INTO "icon_tags" VALUES('paint-gun','spraying');
+INSERT INTO "icon_tags" VALUES('paint-gun','tool');
+INSERT INTO "icon_tags" VALUES('paint-gun','varnish');
 INSERT INTO "icon_tags" VALUES('paint-roller','brush');
 INSERT INTO "icon_tags" VALUES('paint-roller','color');
 INSERT INTO "icon_tags" VALUES('paint-roller','colour');
@@ -12950,6 +13816,7 @@ INSERT INTO "icon_tags" VALUES('plane','trip');
 INSERT INTO "icon_tags" VALUES('plane-landing','$extends:plane');
 INSERT INTO "icon_tags" VALUES('plane-landing','arrival');
 INSERT INTO "icon_tags" VALUES('plane-landing','landing');
+INSERT INTO "icon_tags" VALUES('plane-off','$extends:plane');
 INSERT INTO "icon_tags" VALUES('plane-takeoff','$extends:plane');
 INSERT INTO "icon_tags" VALUES('plane-takeoff','departure');
 INSERT INTO "icon_tags" VALUES('plane-takeoff','takeoff');
@@ -13152,7 +14019,6 @@ INSERT INTO "icon_tags" VALUES('printer-check','$group:check');
 INSERT INTO "icon_tags" VALUES('printer-check','printed');
 INSERT INTO "icon_tags" VALUES('printer-x','$extends:printer');
 INSERT INTO "icon_tags" VALUES('printer-x','$group:x');
-INSERT INTO "icon_tags" VALUES('printer-x','error');
 INSERT INTO "icon_tags" VALUES('projector','cinema');
 INSERT INTO "icon_tags" VALUES('projector','film');
 INSERT INTO "icon_tags" VALUES('projector','home video');
@@ -13320,6 +14186,7 @@ INSERT INTO "icon_tags" VALUES('receipt-swiss-franc','$extends:receipt');
 INSERT INTO "icon_tags" VALUES('receipt-swiss-franc','chf');
 INSERT INTO "icon_tags" VALUES('receipt-swiss-franc','₣');
 INSERT INTO "icon_tags" VALUES('receipt-text','$extends:receipt');
+INSERT INTO "icon_tags" VALUES('receipt-text','$group:text');
 INSERT INTO "icon_tags" VALUES('receipt-text','conditions');
 INSERT INTO "icon_tags" VALUES('receipt-text','contract');
 INSERT INTO "icon_tags" VALUES('receipt-text','details');
@@ -13366,10 +14233,27 @@ INSERT INTO "icon_tags" VALUES('rectangle-goggles','reality');
 INSERT INTO "icon_tags" VALUES('rectangle-goggles','virtual');
 INSERT INTO "icon_tags" VALUES('rectangle-goggles','vr');
 INSERT INTO "icon_tags" VALUES('rectangle-horizontal','16:9');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal','artboard');
 INSERT INTO "icon_tags" VALUES('rectangle-horizontal','aspect ratio');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal','banner');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal','block');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal','card');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal','frame');
 INSERT INTO "icon_tags" VALUES('rectangle-horizontal','horizontal');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal','landscape');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal','panel');
 INSERT INTO "icon_tags" VALUES('rectangle-horizontal','rectangle');
 INSERT INTO "icon_tags" VALUES('rectangle-horizontal','shape');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal','slide');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal','widget');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal-play','movie');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal-play','music');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal-play','start');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal-play','video');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal-plus','$extends:rectangle-horizontal');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal-plus','$group:plus');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal-plus','button');
+INSERT INTO "icon_tags" VALUES('rectangle-horizontal-plus','positive');
 INSERT INTO "icon_tags" VALUES('rectangle-vertical','9:16');
 INSERT INTO "icon_tags" VALUES('rectangle-vertical','aspect ratio');
 INSERT INTO "icon_tags" VALUES('rectangle-vertical','rectangle');
@@ -13644,6 +14528,12 @@ INSERT INTO "icon_tags" VALUES('rows-2','queue');
 INSERT INTO "icon_tags" VALUES('rows-2','series');
 INSERT INTO "icon_tags" VALUES('rows-2','split');
 INSERT INTO "icon_tags" VALUES('rows-2','vertical');
+INSERT INTO "icon_tags" VALUES('rows-2-plus-bottom','$extends:rows-2');
+INSERT INTO "icon_tags" VALUES('rows-2-plus-bottom','$group:plus');
+INSERT INTO "icon_tags" VALUES('rows-2-plus-bottom','$group:position-bottom');
+INSERT INTO "icon_tags" VALUES('rows-2-plus-top','$extends:rows-2');
+INSERT INTO "icon_tags" VALUES('rows-2-plus-top','$group:plus');
+INSERT INTO "icon_tags" VALUES('rows-2-plus-top','$group:position-top');
 INSERT INTO "icon_tags" VALUES('rows-3','center');
 INSERT INTO "icon_tags" VALUES('rows-3','drawers');
 INSERT INTO "icon_tags" VALUES('rows-3','even');
@@ -13696,11 +14586,22 @@ INSERT INTO "icon_tags" VALUES('rss','subscribe');
 INSERT INTO "icon_tags" VALUES('rss','syndication');
 INSERT INTO "icon_tags" VALUES('rss','updates');
 INSERT INTO "icon_tags" VALUES('rss','weblog');
-INSERT INTO "icon_tags" VALUES('rugby-ball','ball');
-INSERT INTO "icon_tags" VALUES('rugby-ball','football');
+INSERT INTO "icon_tags" VALUES('rugby-ball','american');
+INSERT INTO "icon_tags" VALUES('rugby-ball','american football');
+INSERT INTO "icon_tags" VALUES('rugby-ball','bounce');
 INSERT INTO "icon_tags" VALUES('rugby-ball','goal');
+INSERT INTO "icon_tags" VALUES('rugby-ball','gridiron');
+INSERT INTO "icon_tags" VALUES('rugby-ball','kick');
+INSERT INTO "icon_tags" VALUES('rugby-ball','nfl');
+INSERT INTO "icon_tags" VALUES('rugby-ball','pigskin');
+INSERT INTO "icon_tags" VALUES('rugby-ball','pitch');
+INSERT INTO "icon_tags" VALUES('rugby-ball','quarterback');
 INSERT INTO "icon_tags" VALUES('rugby-ball','rugby');
+INSERT INTO "icon_tags" VALUES('rugby-ball','score');
 INSERT INTO "icon_tags" VALUES('rugby-ball','sport');
+INSERT INTO "icon_tags" VALUES('rugby-ball','super bowl');
+INSERT INTO "icon_tags" VALUES('rugby-ball','team');
+INSERT INTO "icon_tags" VALUES('rugby-ball','touchdown');
 INSERT INTO "icon_tags" VALUES('ruler','breadth');
 INSERT INTO "icon_tags" VALUES('ruler','centimeters');
 INSERT INTO "icon_tags" VALUES('ruler','cm');
@@ -13904,8 +14805,8 @@ INSERT INTO "icon_tags" VALUES('scan-square','scanner');
 INSERT INTO "icon_tags" VALUES('scan-square','shape');
 INSERT INTO "icon_tags" VALUES('scan-square','viewfinder');
 INSERT INTO "icon_tags" VALUES('scan-text','$extends:scan');
+INSERT INTO "icon_tags" VALUES('scan-text','$group:text');
 INSERT INTO "icon_tags" VALUES('scan-text','copy');
-INSERT INTO "icon_tags" VALUES('scan-text','lines');
 INSERT INTO "icon_tags" VALUES('scan-text','read');
 INSERT INTO "icon_tags" VALUES('scan-text','recognition');
 INSERT INTO "icon_tags" VALUES('scan-text','translate');
@@ -13981,6 +14882,22 @@ INSERT INTO "icon_tags" VALUES('screw','flathead');
 INSERT INTO "icon_tags" VALUES('screw','hardware');
 INSERT INTO "icon_tags" VALUES('screw','repair');
 INSERT INTO "icon_tags" VALUES('screw','screwdriver');
+INSERT INTO "icon_tags" VALUES('screwdriver','assembly');
+INSERT INTO "icon_tags" VALUES('screwdriver','construction');
+INSERT INTO "icon_tags" VALUES('screwdriver','diy');
+INSERT INTO "icon_tags" VALUES('screwdriver','fastener');
+INSERT INTO "icon_tags" VALUES('screwdriver','fastening');
+INSERT INTO "icon_tags" VALUES('screwdriver','fix');
+INSERT INTO "icon_tags" VALUES('screwdriver','flathead');
+INSERT INTO "icon_tags" VALUES('screwdriver','furniture');
+INSERT INTO "icon_tags" VALUES('screwdriver','hardware');
+INSERT INTO "icon_tags" VALUES('screwdriver','maintenance');
+INSERT INTO "icon_tags" VALUES('screwdriver','mechanic');
+INSERT INTO "icon_tags" VALUES('screwdriver','phillips');
+INSERT INTO "icon_tags" VALUES('screwdriver','repair');
+INSERT INTO "icon_tags" VALUES('screwdriver','screw');
+INSERT INTO "icon_tags" VALUES('screwdriver','tool');
+INSERT INTO "icon_tags" VALUES('screwdriver','workshop');
 INSERT INTO "icon_tags" VALUES('scroll','code');
 INSERT INTO "icon_tags" VALUES('scroll','coding');
 INSERT INTO "icon_tags" VALUES('scroll','document');
@@ -13994,6 +14911,7 @@ INSERT INTO "icon_tags" VALUES('scroll','script');
 INSERT INTO "icon_tags" VALUES('scroll','scripture');
 INSERT INTO "icon_tags" VALUES('scroll','story');
 INSERT INTO "icon_tags" VALUES('scroll-text','$extends:scroll');
+INSERT INTO "icon_tags" VALUES('scroll-text','$group:text');
 INSERT INTO "icon_tags" VALUES('scroll-text','changelog');
 INSERT INTO "icon_tags" VALUES('scroll-text','release notes');
 INSERT INTO "icon_tags" VALUES('search','$group:search');
@@ -14227,7 +15145,6 @@ INSERT INTO "icon_tags" VALUES('shield-check','cleaned');
 INSERT INTO "icon_tags" VALUES('shield-check','cleared');
 INSERT INTO "icon_tags" VALUES('shield-check','defended');
 INSERT INTO "icon_tags" VALUES('shield-check','disinfected');
-INSERT INTO "icon_tags" VALUES('shield-check','enabled');
 INSERT INTO "icon_tags" VALUES('shield-check','found');
 INSERT INTO "icon_tags" VALUES('shield-check','guarantee');
 INSERT INTO "icon_tags" VALUES('shield-check','guarded');
@@ -14449,7 +15366,6 @@ INSERT INTO "icon_tags" VALUES('shield-x','defenceless');
 INSERT INTO "icon_tags" VALUES('shield-x','defenseless');
 INSERT INTO "icon_tags" VALUES('shield-x','detected');
 INSERT INTO "icon_tags" VALUES('shield-x','eliminated');
-INSERT INTO "icon_tags" VALUES('shield-x','error');
 INSERT INTO "icon_tags" VALUES('shield-x','expired');
 INSERT INTO "icon_tags" VALUES('shield-x','exploit');
 INSERT INTO "icon_tags" VALUES('shield-x','exterminated');
@@ -14597,6 +15513,7 @@ INSERT INTO "icon_tags" VALUES('shrimp-off','$group:off');
 INSERT INTO "icon_tags" VALUES('shrimp-off','allergy');
 INSERT INTO "icon_tags" VALUES('shrimp-off','diet');
 INSERT INTO "icon_tags" VALUES('shrimp-off','intolerance');
+INSERT INTO "icon_tags" VALUES('shrink','$group:collapse');
 INSERT INTO "icon_tags" VALUES('shrink','fullscreen');
 INSERT INTO "icon_tags" VALUES('shrink','scale');
 INSERT INTO "icon_tags" VALUES('shrub','forest');
@@ -14606,6 +15523,14 @@ INSERT INTO "icon_tags" VALUES('shrub','undergrowth');
 INSERT INTO "icon_tags" VALUES('shuffle','music');
 INSERT INTO "icon_tags" VALUES('shuffle','random');
 INSERT INTO "icon_tags" VALUES('shuffle','reorder');
+INSERT INTO "icon_tags" VALUES('shuttlecock','badminton');
+INSERT INTO "icon_tags" VALUES('shuttlecock','birdie');
+INSERT INTO "icon_tags" VALUES('shuttlecock','equipment');
+INSERT INTO "icon_tags" VALUES('shuttlecock','feather');
+INSERT INTO "icon_tags" VALUES('shuttlecock','net');
+INSERT INTO "icon_tags" VALUES('shuttlecock','racket');
+INSERT INTO "icon_tags" VALUES('shuttlecock','racquet');
+INSERT INTO "icon_tags" VALUES('shuttlecock','sports');
 INSERT INTO "icon_tags" VALUES('sigma','$group:letter');
 INSERT INTO "icon_tags" VALUES('sigma','calculate');
 INSERT INTO "icon_tags" VALUES('sigma','enumerate');
@@ -14933,21 +15858,21 @@ INSERT INTO "icon_tags" VALUES('square-arrow-down-enter','press');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-enter','split');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-exit','$group:direction-down');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-exit','$group:exit');
+INSERT INTO "icon_tags" VALUES('square-arrow-down-exit','$group:expand');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-exit','$group:layout-resize');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-exit','cell');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-exit','empty');
-INSERT INTO "icon_tags" VALUES('square-arrow-down-exit','expand');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-exit','pour');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-left','$group:direction-down-left');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-left','button');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-left','keyboard');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-left','sign');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-left','turn');
+INSERT INTO "icon_tags" VALUES('square-arrow-down-left-enter','$group:collapse');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-left-enter','$group:direction-down-left');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-left-enter','$group:enter');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-left-enter','$group:layout-resize');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-left-enter','close');
-INSERT INTO "icon_tags" VALUES('square-arrow-down-left-enter','collapse');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-left-enter','dock');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-left-enter','exit');
 INSERT INTO "icon_tags" VALUES('square-arrow-down-left-enter','return');
@@ -14970,22 +15895,22 @@ INSERT INTO "icon_tags" VALUES('square-arrow-left','button');
 INSERT INTO "icon_tags" VALUES('square-arrow-left','keyboard');
 INSERT INTO "icon_tags" VALUES('square-arrow-left','previous');
 INSERT INTO "icon_tags" VALUES('square-arrow-left','sign');
+INSERT INTO "icon_tags" VALUES('square-arrow-left-enter','$group:collapse');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-enter','$group:direction-left');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-enter','$group:enter');
+INSERT INTO "icon_tags" VALUES('square-arrow-left-enter','$group:expand');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-enter','$group:layout-resize');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-enter','<-');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-enter','back');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-enter','cell');
-INSERT INTO "icon_tags" VALUES('square-arrow-left-enter','collapse');
-INSERT INTO "icon_tags" VALUES('square-arrow-left-enter','expand');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-enter','reverse');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-enter','split');
+INSERT INTO "icon_tags" VALUES('square-arrow-left-exit','$group:collapse');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-exit','$group:direction-left');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-exit','$group:exit');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-exit','$group:layout-resize');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-exit','<-');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-exit','back');
-INSERT INTO "icon_tags" VALUES('square-arrow-left-exit','collapse');
 INSERT INTO "icon_tags" VALUES('square-arrow-left-exit','reverse');
 INSERT INTO "icon_tags" VALUES('square-arrow-right','$group:direction-right');
 INSERT INTO "icon_tags" VALUES('square-arrow-right','$group:navigation-next');
@@ -14997,11 +15922,11 @@ INSERT INTO "icon_tags" VALUES('square-arrow-right','sign');
 INSERT INTO "icon_tags" VALUES('square-arrow-right','west');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-enter','$group:direction-right');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-enter','$group:enter');
+INSERT INTO "icon_tags" VALUES('square-arrow-right-enter','$group:expand');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-enter','$group:layout-resize');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-enter','->');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-enter','auth');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-enter','data flow');
-INSERT INTO "icon_tags" VALUES('square-arrow-right-enter','expand');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-enter','join');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-enter','left');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-enter','log in');
@@ -15013,12 +15938,12 @@ INSERT INTO "icon_tags" VALUES('square-arrow-right-enter','sign in');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-enter','source');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-exit','$group:direction-right');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-exit','$group:exit');
+INSERT INTO "icon_tags" VALUES('square-arrow-right-exit','$group:expand');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-exit','$group:layout-resize');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-exit','->');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-exit','auth');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-exit','cell');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-exit','data flow');
-INSERT INTO "icon_tags" VALUES('square-arrow-right-exit','expand');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-exit','log out');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-exit','logout');
 INSERT INTO "icon_tags" VALUES('square-arrow-right-exit','node editor');
@@ -15033,10 +15958,10 @@ INSERT INTO "icon_tags" VALUES('square-arrow-up','keyboard');
 INSERT INTO "icon_tags" VALUES('square-arrow-up','sign');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-enter','$group:direction-up');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-enter','$group:enter');
+INSERT INTO "icon_tags" VALUES('square-arrow-up-enter','$group:expand');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-enter','$group:layout-resize');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-enter','cast');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-enter','cell');
-INSERT INTO "icon_tags" VALUES('square-arrow-up-enter','expand');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-enter','presentation');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-enter','project');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-enter','projection');
@@ -15063,11 +15988,12 @@ INSERT INTO "icon_tags" VALUES('square-arrow-up-right','button');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-right','keyboard');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-right','share');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-right','sign');
+INSERT INTO "icon_tags" VALUES('square-arrow-up-right-enter','$group:collapse');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-right-enter','$group:direction-up-right');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-right-enter','$group:enter');
+INSERT INTO "icon_tags" VALUES('square-arrow-up-right-enter','$group:expand');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-right-enter','$group:layout-resize');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-right-enter','contract');
-INSERT INTO "icon_tags" VALUES('square-arrow-up-right-enter','expand');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-right-exit','$group:direction-up-right');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-right-exit','$group:exit');
 INSERT INTO "icon_tags" VALUES('square-arrow-up-right-exit','external');
@@ -15086,6 +16012,20 @@ INSERT INTO "icon_tags" VALUES('square-asterisk','password');
 INSERT INTO "icon_tags" VALUES('square-asterisk','required');
 INSERT INTO "icon_tags" VALUES('square-asterisk','secret');
 INSERT INTO "icon_tags" VALUES('square-asterisk','wildcard');
+INSERT INTO "icon_tags" VALUES('square-axis-dashed-horizontal','$group:dashed');
+INSERT INTO "icon_tags" VALUES('square-axis-dashed-horizontal','$group:reflect');
+INSERT INTO "icon_tags" VALUES('square-axis-dashed-horizontal','alignment');
+INSERT INTO "icon_tags" VALUES('square-axis-dashed-horizontal','centerline');
+INSERT INTO "icon_tags" VALUES('square-axis-dashed-vertical','$group:dashed');
+INSERT INTO "icon_tags" VALUES('square-axis-dashed-vertical','$group:reflect');
+INSERT INTO "icon_tags" VALUES('square-axis-dashed-vertical','alignment');
+INSERT INTO "icon_tags" VALUES('square-axis-dashed-vertical','centerline');
+INSERT INTO "icon_tags" VALUES('square-axis-horizontal','$group:reflect');
+INSERT INTO "icon_tags" VALUES('square-axis-horizontal','alignment');
+INSERT INTO "icon_tags" VALUES('square-axis-horizontal','centerline');
+INSERT INTO "icon_tags" VALUES('square-axis-vertical','$group:reflect');
+INSERT INTO "icon_tags" VALUES('square-axis-vertical','alignment');
+INSERT INTO "icon_tags" VALUES('square-axis-vertical','centerline');
 INSERT INTO "icon_tags" VALUES('square-bookmark','book');
 INSERT INTO "icon_tags" VALUES('square-bookmark','photo');
 INSERT INTO "icon_tags" VALUES('square-bottom-dashed-scissors','$group:dashed');
@@ -15094,14 +16034,6 @@ INSERT INTO "icon_tags" VALUES('square-bottom-dashed-scissors','crafts');
 INSERT INTO "icon_tags" VALUES('square-bottom-dashed-scissors','cut');
 INSERT INTO "icon_tags" VALUES('square-bottom-dashed-scissors','snippet');
 INSERT INTO "icon_tags" VALUES('square-bottom-dashed-scissors','stationery');
-INSERT INTO "icon_tags" VALUES('square-centerline-dashed-horizontal','$group:dashed');
-INSERT INTO "icon_tags" VALUES('square-centerline-dashed-horizontal','alignment');
-INSERT INTO "icon_tags" VALUES('square-centerline-dashed-horizontal','mirror');
-INSERT INTO "icon_tags" VALUES('square-centerline-dashed-horizontal','reflect');
-INSERT INTO "icon_tags" VALUES('square-centerline-dashed-vertical','$group:dashed');
-INSERT INTO "icon_tags" VALUES('square-centerline-dashed-vertical','alignment');
-INSERT INTO "icon_tags" VALUES('square-centerline-dashed-vertical','mirror');
-INSERT INTO "icon_tags" VALUES('square-centerline-dashed-vertical','reflect');
 INSERT INTO "icon_tags" VALUES('square-chart-gantt','$extends:chart-gantt');
 INSERT INTO "icon_tags" VALUES('square-chart-gantt','button');
 INSERT INTO "icon_tags" VALUES('square-chart-gantt','code');
@@ -15336,6 +16268,7 @@ INSERT INTO "icon_tags" VALUES('square-dashed-plus','select');
 INSERT INTO "icon_tags" VALUES('square-dashed-search','$extends:square-dashed');
 INSERT INTO "icon_tags" VALUES('square-dashed-search','$group:search');
 INSERT INTO "icon_tags" VALUES('square-dashed-text','$group:dashed');
+INSERT INTO "icon_tags" VALUES('square-dashed-text','$group:text');
 INSERT INTO "icon_tags" VALUES('square-dashed-text','find');
 INSERT INTO "icon_tags" VALUES('square-dashed-text','search');
 INSERT INTO "icon_tags" VALUES('square-dashed-text','selection');
@@ -15842,6 +16775,7 @@ INSERT INTO "icon_tags" VALUES('square-plus','operator');
 INSERT INTO "icon_tags" VALUES('square-plus','positive');
 INSERT INTO "icon_tags" VALUES('square-plus','toolbar');
 INSERT INTO "icon_tags" VALUES('square-plus','upgrade');
+INSERT INTO "icon_tags" VALUES('square-plus-corner','$extends:square-plus');
 INSERT INTO "icon_tags" VALUES('square-power','binary');
 INSERT INTO "icon_tags" VALUES('square-power','boolean');
 INSERT INTO "icon_tags" VALUES('square-power','button');
@@ -15898,7 +16832,7 @@ INSERT INTO "icon_tags" VALUES('square-split-horizontal','divide');
 INSERT INTO "icon_tags" VALUES('square-split-horizontal','split');
 INSERT INTO "icon_tags" VALUES('square-split-vertical','divide');
 INSERT INTO "icon_tags" VALUES('square-split-vertical','split');
-INSERT INTO "icon_tags" VALUES('square-square','center');
+INSERT INTO "icon_tags" VALUES('square-square','$group:position-center');
 INSERT INTO "icon_tags" VALUES('square-square','float');
 INSERT INTO "icon_tags" VALUES('square-square','rectangle');
 INSERT INTO "icon_tags" VALUES('square-stack','backup');
@@ -15932,6 +16866,7 @@ INSERT INTO "icon_tags" VALUES('square-terminal','code');
 INSERT INTO "icon_tags" VALUES('square-terminal','command line');
 INSERT INTO "icon_tags" VALUES('square-terminal','prompt');
 INSERT INTO "icon_tags" VALUES('square-terminal','shell');
+INSERT INTO "icon_tags" VALUES('square-text','$group:text');
 INSERT INTO "icon_tags" VALUES('square-text','article');
 INSERT INTO "icon_tags" VALUES('square-text','block');
 INSERT INTO "icon_tags" VALUES('square-text','body');
@@ -15947,12 +16882,63 @@ INSERT INTO "icon_tags" VALUES('square-text','log');
 INSERT INTO "icon_tags" VALUES('square-text','note');
 INSERT INTO "icon_tags" VALUES('square-text','page');
 INSERT INTO "icon_tags" VALUES('square-text','paper');
-INSERT INTO "icon_tags" VALUES('square-text','paragraph');
 INSERT INTO "icon_tags" VALUES('square-text','placeholder');
 INSERT INTO "icon_tags" VALUES('square-text','script');
 INSERT INTO "icon_tags" VALUES('square-text','sheet');
 INSERT INTO "icon_tags" VALUES('square-text','square');
-INSERT INTO "icon_tags" VALUES('square-text','text');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-center','$group:position-bottom');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-center','$group:position-center');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-center','$group:text');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-center','alignment');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-center','table cell');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-center','text box');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-left','$group:position-bottom');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-left','$group:position-left');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-left','$group:text');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-left','alignment');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-left','table cell');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-left','text box');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-right','$group:position-bottom');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-right','$group:position-right');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-right','$group:text');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-right','alignment');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-right','table cell');
+INSERT INTO "icon_tags" VALUES('square-text-align-bottom-right','text box');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-center','$group:position-center');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-center','$group:text');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-center','alignment');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-center','table cell');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-center','text box');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-left','$group:position-center');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-left','$group:position-left');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-left','$group:text');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-left','alignment');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-left','table cell');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-left','text box');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-right','$group:position-center');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-right','$group:position-right');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-right','$group:text');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-right','alignment');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-right','table cell');
+INSERT INTO "icon_tags" VALUES('square-text-align-middle-right','text box');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-center','$group:position-center');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-center','$group:position-top');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-center','$group:text');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-center','alignment');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-center','table cell');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-center','text box');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-left','$group:position-left');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-left','$group:position-top');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-left','$group:text');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-left','alignment');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-left','table cell');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-left','text box');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-right','$group:position-right');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-right','$group:position-top');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-right','$group:text');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-right','alignment');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-right','table cell');
+INSERT INTO "icon_tags" VALUES('square-text-align-top-right','text box');
 INSERT INTO "icon_tags" VALUES('square-user','$group:user');
 INSERT INTO "icon_tags" VALUES('square-user-round','$extends:square-user');
 INSERT INTO "icon_tags" VALUES('square-x','$group:x');
@@ -16010,6 +16996,36 @@ INSERT INTO "icon_tags" VALUES('squirrel','rodent');
 INSERT INTO "icon_tags" VALUES('squirrel','stash');
 INSERT INTO "icon_tags" VALUES('squirrel','storage');
 INSERT INTO "icon_tags" VALUES('squirrel','updates');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','descending');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','descent');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','diagonal');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','direction');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','downstairs');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','egress');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','emergency exit');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','floor');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','level');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','route');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','signage');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','staircase');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','stairwell');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','steps');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-down-left','wayfinding');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','access');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','ascending');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','diagonal');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','direction');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','floor');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','level');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','route');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','signage');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','staircase');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','stairwell');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','steps');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','transition');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','upstairs');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','vertical');
+INSERT INTO "icon_tags" VALUES('stairs-arrow-up-right','wayfinding');
 INSERT INTO "icon_tags" VALUES('stamp','clone');
 INSERT INTO "icon_tags" VALUES('stamp','library');
 INSERT INTO "icon_tags" VALUES('stamp','loyalty');
@@ -16039,6 +17055,22 @@ INSERT INTO "icon_tags" VALUES('star-x','mark');
 INSERT INTO "icon_tags" VALUES('star-x','shape');
 INSERT INTO "icon_tags" VALUES('star-x','symbol');
 INSERT INTO "icon_tags" VALUES('star-x','vector');
+INSERT INTO "icon_tags" VALUES('steering-wheel','automotive');
+INSERT INTO "icon_tags" VALUES('steering-wheel','car');
+INSERT INTO "icon_tags" VALUES('steering-wheel','cockpit');
+INSERT INTO "icon_tags" VALUES('steering-wheel','direction');
+INSERT INTO "icon_tags" VALUES('steering-wheel','driver');
+INSERT INTO "icon_tags" VALUES('steering-wheel','driving');
+INSERT INTO "icon_tags" VALUES('steering-wheel','f1');
+INSERT INTO "icon_tags" VALUES('steering-wheel','formula 1');
+INSERT INTO "icon_tags" VALUES('steering-wheel','formula one');
+INSERT INTO "icon_tags" VALUES('steering-wheel','helm');
+INSERT INTO "icon_tags" VALUES('steering-wheel','motor sport');
+INSERT INTO "icon_tags" VALUES('steering-wheel','racer');
+INSERT INTO "icon_tags" VALUES('steering-wheel','racing');
+INSERT INTO "icon_tags" VALUES('steering-wheel','steering');
+INSERT INTO "icon_tags" VALUES('steering-wheel','vehicle');
+INSERT INTO "icon_tags" VALUES('steering-wheel','wheel');
 INSERT INTO "icon_tags" VALUES('step-back','arrow');
 INSERT INTO "icon_tags" VALUES('step-back','left');
 INSERT INTO "icon_tags" VALUES('step-back','music');
@@ -16171,8 +17203,19 @@ INSERT INTO "icon_tags" VALUES('stroke-line-join-round','circular');
 INSERT INTO "icon_tags" VALUES('stroke-line-join-round','edge');
 INSERT INTO "icon_tags" VALUES('stroke-line-join-round','intersection');
 INSERT INTO "icon_tags" VALUES('stroke-line-join-round','smooth');
+INSERT INTO "icon_tags" VALUES('stroke-width','$group:line');
+INSERT INTO "icon_tags" VALUES('stroke-width','brush size');
+INSERT INTO "icon_tags" VALUES('stroke-width','drawing');
+INSERT INTO "icon_tags" VALUES('stroke-width','editor');
+INSERT INTO "icon_tags" VALUES('stroke-width','line');
+INSERT INTO "icon_tags" VALUES('stroke-width','outline');
+INSERT INTO "icon_tags" VALUES('stroke-width','pen size');
+INSERT INTO "icon_tags" VALUES('stroke-width','thickness');
+INSERT INTO "icon_tags" VALUES('stroke-width','vector graphics');
+INSERT INTO "icon_tags" VALUES('stroke-width','weight');
 INSERT INTO "icon_tags" VALUES('subscript','$group:digit');
 INSERT INTO "icon_tags" VALUES('subscript','$group:letter');
+INSERT INTO "icon_tags" VALUES('summary','$group:text');
 INSERT INTO "icon_tags" VALUES('summary','abstract');
 INSERT INTO "icon_tags" VALUES('summary','ai');
 INSERT INTO "icon_tags" VALUES('summary','brief');
@@ -16184,7 +17227,6 @@ INSERT INTO "icon_tags" VALUES('summary','recap');
 INSERT INTO "icon_tags" VALUES('summary','report');
 INSERT INTO "icon_tags" VALUES('summary','summary');
 INSERT INTO "icon_tags" VALUES('summary','synopsis');
-INSERT INTO "icon_tags" VALUES('summary','text');
 INSERT INTO "icon_tags" VALUES('sun','brightness');
 INSERT INTO "icon_tags" VALUES('sun','light');
 INSERT INTO "icon_tags" VALUES('sun','summer');
@@ -16297,6 +17339,7 @@ INSERT INTO "icon_tags" VALUES('table-columns-split','cut');
 INSERT INTO "icon_tags" VALUES('table-columns-split','divide');
 INSERT INTO "icon_tags" VALUES('table-columns-split','segment');
 INSERT INTO "icon_tags" VALUES('table-columns-split','separate');
+INSERT INTO "icon_tags" VALUES('table-of-contents','$group:text');
 INSERT INTO "icon_tags" VALUES('table-of-contents','chapters');
 INSERT INTO "icon_tags" VALUES('table-of-contents','content');
 INSERT INTO "icon_tags" VALUES('table-of-contents','document structure');
@@ -16322,6 +17365,14 @@ INSERT INTO "icon_tags" VALUES('table-rows-split','cut');
 INSERT INTO "icon_tags" VALUES('table-rows-split','divide');
 INSERT INTO "icon_tags" VALUES('table-rows-split','segment');
 INSERT INTO "icon_tags" VALUES('table-rows-split','separate');
+INSERT INTO "icon_tags" VALUES('table-tennis','bat');
+INSERT INTO "icon_tags" VALUES('table-tennis','bounce');
+INSERT INTO "icon_tags" VALUES('table-tennis','net');
+INSERT INTO "icon_tags" VALUES('table-tennis','paddle');
+INSERT INTO "icon_tags" VALUES('table-tennis','ping-pong');
+INSERT INTO "icon_tags" VALUES('table-tennis','racket');
+INSERT INTO "icon_tags" VALUES('table-tennis','racquet');
+INSERT INTO "icon_tags" VALUES('table-tennis','score');
 INSERT INTO "icon_tags" VALUES('tablet','device');
 INSERT INTO "icon_tags" VALUES('tablet','display');
 INSERT INTO "icon_tags" VALUES('tablet','mobile');
@@ -16446,6 +17497,13 @@ INSERT INTO "icon_tags" VALUES('telescope','space');
 INSERT INTO "icon_tags" VALUES('telescope','stargazing');
 INSERT INTO "icon_tags" VALUES('telescope','view');
 INSERT INTO "icon_tags" VALUES('telescope','vision');
+INSERT INTO "icon_tags" VALUES('tennis-ball','bounce');
+INSERT INTO "icon_tags" VALUES('tennis-ball','court');
+INSERT INTO "icon_tags" VALUES('tennis-ball','deuce');
+INSERT INTO "icon_tags" VALUES('tennis-ball','love');
+INSERT INTO "icon_tags" VALUES('tennis-ball','net');
+INSERT INTO "icon_tags" VALUES('tennis-ball','racket');
+INSERT INTO "icon_tags" VALUES('tennis-ball','racquet');
 INSERT INTO "icon_tags" VALUES('tent','camping');
 INSERT INTO "icon_tags" VALUES('tent','campsite');
 INSERT INTO "icon_tags" VALUES('tent','holiday');
@@ -16486,45 +17544,41 @@ INSERT INTO "icon_tags" VALUES('test-tubes','phials');
 INSERT INTO "icon_tags" VALUES('test-tubes','test');
 INSERT INTO "icon_tags" VALUES('test-tubes','tubes');
 INSERT INTO "icon_tags" VALUES('test-tubes','vials');
+INSERT INTO "icon_tags" VALUES('text-align-center','$group:position-center');
+INSERT INTO "icon_tags" VALUES('text-align-center','$group:text');
 INSERT INTO "icon_tags" VALUES('text-align-center','alignment');
-INSERT INTO "icon_tags" VALUES('text-align-center','center');
-INSERT INTO "icon_tags" VALUES('text-align-center','text');
 INSERT INTO "icon_tags" VALUES('text-align-end','$group:position-right');
+INSERT INTO "icon_tags" VALUES('text-align-end','$group:text');
 INSERT INTO "icon_tags" VALUES('text-align-end','alignment');
-INSERT INTO "icon_tags" VALUES('text-align-end','text');
+INSERT INTO "icon_tags" VALUES('text-align-justify','$group:text');
 INSERT INTO "icon_tags" VALUES('text-align-justify','alignment');
 INSERT INTO "icon_tags" VALUES('text-align-justify','justified');
 INSERT INTO "icon_tags" VALUES('text-align-justify','list');
 INSERT INTO "icon_tags" VALUES('text-align-justify','menu');
-INSERT INTO "icon_tags" VALUES('text-align-justify','text');
+INSERT INTO "icon_tags" VALUES('text-align-justify-center','$group:position-center');
+INSERT INTO "icon_tags" VALUES('text-align-justify-center','$group:text');
 INSERT INTO "icon_tags" VALUES('text-align-justify-center','alignment');
-INSERT INTO "icon_tags" VALUES('text-align-justify-center','center');
 INSERT INTO "icon_tags" VALUES('text-align-justify-center','document');
 INSERT INTO "icon_tags" VALUES('text-align-justify-center','editor');
 INSERT INTO "icon_tags" VALUES('text-align-justify-center','justified');
-INSERT INTO "icon_tags" VALUES('text-align-justify-center','middle');
-INSERT INTO "icon_tags" VALUES('text-align-justify-center','paragraph');
-INSERT INTO "icon_tags" VALUES('text-align-justify-center','typography');
 INSERT INTO "icon_tags" VALUES('text-align-justify-end','$group:position-right');
+INSERT INTO "icon_tags" VALUES('text-align-justify-end','$group:text');
 INSERT INTO "icon_tags" VALUES('text-align-justify-end','alignment');
 INSERT INTO "icon_tags" VALUES('text-align-justify-end','document');
 INSERT INTO "icon_tags" VALUES('text-align-justify-end','editor');
 INSERT INTO "icon_tags" VALUES('text-align-justify-end','end');
 INSERT INTO "icon_tags" VALUES('text-align-justify-end','justified');
-INSERT INTO "icon_tags" VALUES('text-align-justify-end','paragraph');
-INSERT INTO "icon_tags" VALUES('text-align-justify-end','typography');
 INSERT INTO "icon_tags" VALUES('text-align-justify-start','$group:position-left');
+INSERT INTO "icon_tags" VALUES('text-align-justify-start','$group:text');
 INSERT INTO "icon_tags" VALUES('text-align-justify-start','alignment');
 INSERT INTO "icon_tags" VALUES('text-align-justify-start','document');
 INSERT INTO "icon_tags" VALUES('text-align-justify-start','editor');
 INSERT INTO "icon_tags" VALUES('text-align-justify-start','justified');
-INSERT INTO "icon_tags" VALUES('text-align-justify-start','paragraph');
 INSERT INTO "icon_tags" VALUES('text-align-justify-start','start');
-INSERT INTO "icon_tags" VALUES('text-align-justify-start','typography');
 INSERT INTO "icon_tags" VALUES('text-align-start','$group:position-left');
+INSERT INTO "icon_tags" VALUES('text-align-start','$group:text');
 INSERT INTO "icon_tags" VALUES('text-align-start','alignment');
 INSERT INTO "icon_tags" VALUES('text-align-start','list');
-INSERT INTO "icon_tags" VALUES('text-align-start','text');
 INSERT INTO "icon_tags" VALUES('text-cursor','caret');
 INSERT INTO "icon_tags" VALUES('text-cursor','edit');
 INSERT INTO "icon_tags" VALUES('text-cursor','input');
@@ -16537,16 +17591,19 @@ INSERT INTO "icon_tags" VALUES('text-cursor','write');
 INSERT INTO "icon_tags" VALUES('text-cursor','writing');
 INSERT INTO "icon_tags" VALUES('text-cursor-input','select');
 INSERT INTO "icon_tags" VALUES('text-initial','$group:letter');
+INSERT INTO "icon_tags" VALUES('text-initial','$group:text');
 INSERT INTO "icon_tags" VALUES('text-initial','drop cap');
 INSERT INTO "icon_tags" VALUES('text-initial','font size');
 INSERT INTO "icon_tags" VALUES('text-initial','format');
 INSERT INTO "icon_tags" VALUES('text-initial','letter');
 INSERT INTO "icon_tags" VALUES('text-pen','$group:pen');
+INSERT INTO "icon_tags" VALUES('text-pen','$group:text');
 INSERT INTO "icon_tags" VALUES('text-pen','authoring');
 INSERT INTO "icon_tags" VALUES('text-pen','autosave');
 INSERT INTO "icon_tags" VALUES('text-pen','prompt');
 INSERT INTO "icon_tags" VALUES('text-pen','quick');
 INSERT INTO "icon_tags" VALUES('text-pen','scratch');
+INSERT INTO "icon_tags" VALUES('text-quote','$group:text');
 INSERT INTO "icon_tags" VALUES('text-quote','blockquote');
 INSERT INTO "icon_tags" VALUES('text-quote','indent');
 INSERT INTO "icon_tags" VALUES('text-quote','quotation');
@@ -16558,9 +17615,8 @@ INSERT INTO "icon_tags" VALUES('text-search','data');
 INSERT INTO "icon_tags" VALUES('text-search','document');
 INSERT INTO "icon_tags" VALUES('text-search','pdf');
 INSERT INTO "icon_tags" VALUES('text-search','txt');
+INSERT INTO "icon_tags" VALUES('text-wrap','$group:text');
 INSERT INTO "icon_tags" VALUES('text-wrap','break');
-INSERT INTO "icon_tags" VALUES('text-wrap','lines');
-INSERT INTO "icon_tags" VALUES('text-wrap','paragraph');
 INSERT INTO "icon_tags" VALUES('text-wrap','words');
 INSERT INTO "icon_tags" VALUES('theater','entertainment');
 INSERT INTO "icon_tags" VALUES('theater','musical');
@@ -16647,7 +17703,6 @@ INSERT INTO "icon_tags" VALUES('ticket-x','$group:x');
 INSERT INTO "icon_tags" VALUES('ticket-x','banned');
 INSERT INTO "icon_tags" VALUES('ticket-x','barred');
 INSERT INTO "icon_tags" VALUES('ticket-x','denied');
-INSERT INTO "icon_tags" VALUES('ticket-x','error');
 INSERT INTO "icon_tags" VALUES('ticket-x','forbidden');
 INSERT INTO "icon_tags" VALUES('ticket-x','invalidated');
 INSERT INTO "icon_tags" VALUES('ticket-x','prohibited');
@@ -16830,16 +17885,25 @@ INSERT INTO "icon_tags" VALUES('trailer','shipping');
 INSERT INTO "icon_tags" VALUES('trailer','tow');
 INSERT INTO "icon_tags" VALUES('trailer','vehicle');
 INSERT INTO "icon_tags" VALUES('train-front','bullet');
+INSERT INTO "icon_tags" VALUES('train-front','commute');
 INSERT INTO "icon_tags" VALUES('train-front','fast');
 INSERT INTO "icon_tags" VALUES('train-front','high-speed');
 INSERT INTO "icon_tags" VALUES('train-front','line');
+INSERT INTO "icon_tags" VALUES('train-front','liner');
 INSERT INTO "icon_tags" VALUES('train-front','metro');
+INSERT INTO "icon_tags" VALUES('train-front','passenger');
+INSERT INTO "icon_tags" VALUES('train-front','rail');
 INSERT INTO "icon_tags" VALUES('train-front','railway');
+INSERT INTO "icon_tags" VALUES('train-front','station');
 INSERT INTO "icon_tags" VALUES('train-front','subway');
 INSERT INTO "icon_tags" VALUES('train-front','track');
+INSERT INTO "icon_tags" VALUES('train-front','transportation');
+INSERT INTO "icon_tags" VALUES('train-front','travel');
 INSERT INTO "icon_tags" VALUES('train-front','underground');
+INSERT INTO "icon_tags" VALUES('train-front','vehicle');
 INSERT INTO "icon_tags" VALUES('train-front-tunnel','$extends:train-front');
 INSERT INTO "icon_tags" VALUES('train-front-tunnel','speed');
+INSERT INTO "icon_tags" VALUES('train-high-speed','$extends:train-front');
 INSERT INTO "icon_tags" VALUES('train-track','line');
 INSERT INTO "icon_tags" VALUES('train-track','railway');
 INSERT INTO "icon_tags" VALUES('tram-front','line');
@@ -16862,6 +17926,18 @@ INSERT INTO "icon_tags" VALUES('trash','junk');
 INSERT INTO "icon_tags" VALUES('trash','recycle');
 INSERT INTO "icon_tags" VALUES('trash','rubbish');
 INSERT INTO "icon_tags" VALUES('trash','waste');
+INSERT INTO "icon_tags" VALUES('trash-leaf','$extends:trash');
+INSERT INTO "icon_tags" VALUES('trash-leaf','biodegradable');
+INSERT INTO "icon_tags" VALUES('trash-leaf','compost');
+INSERT INTO "icon_tags" VALUES('trash-leaf','composting');
+INSERT INTO "icon_tags" VALUES('trash-leaf','eco');
+INSERT INTO "icon_tags" VALUES('trash-leaf','environment');
+INSERT INTO "icon_tags" VALUES('trash-leaf','food waste');
+INSERT INTO "icon_tags" VALUES('trash-leaf','garden waste');
+INSERT INTO "icon_tags" VALUES('trash-leaf','green');
+INSERT INTO "icon_tags" VALUES('trash-leaf','organic');
+INSERT INTO "icon_tags" VALUES('trash-leaf','sustainability');
+INSERT INTO "icon_tags" VALUES('trash-leaf','yard waste');
 INSERT INTO "icon_tags" VALUES('trash-off','$extends:trash');
 INSERT INTO "icon_tags" VALUES('trash-off','$group:minus');
 INSERT INTO "icon_tags" VALUES('trash-off','$group:off');
@@ -16922,14 +17998,6 @@ INSERT INTO "icon_tags" VALUES('triangle-right','ramp');
 INSERT INTO "icon_tags" VALUES('triangle-right','slope');
 INSERT INTO "icon_tags" VALUES('triangle-right','tv remote');
 INSERT INTO "icon_tags" VALUES('triangle-right','volume');
-INSERT INTO "icon_tags" VALUES('triangles-centerline-dashed-horizontal','$group:dashed');
-INSERT INTO "icon_tags" VALUES('triangles-centerline-dashed-horizontal','alignment');
-INSERT INTO "icon_tags" VALUES('triangles-centerline-dashed-horizontal','mirror');
-INSERT INTO "icon_tags" VALUES('triangles-centerline-dashed-horizontal','reflect');
-INSERT INTO "icon_tags" VALUES('triangles-centerline-dashed-vertical','$group:dashed');
-INSERT INTO "icon_tags" VALUES('triangles-centerline-dashed-vertical','alignment');
-INSERT INTO "icon_tags" VALUES('triangles-centerline-dashed-vertical','mirror');
-INSERT INTO "icon_tags" VALUES('triangles-centerline-dashed-vertical','reflect');
 INSERT INTO "icon_tags" VALUES('trophy','achievement');
 INSERT INTO "icon_tags" VALUES('trophy','award');
 INSERT INTO "icon_tags" VALUES('trophy','celebration');
@@ -17061,15 +18129,6 @@ INSERT INTO "icon_tags" VALUES('undo-2','u-turn');
 INSERT INTO "icon_tags" VALUES('undo-dot','$extends:undo');
 INSERT INTO "icon_tags" VALUES('undo-dot','back');
 INSERT INTO "icon_tags" VALUES('undo-dot','step');
-INSERT INTO "icon_tags" VALUES('unfold-horizontal','arrow');
-INSERT INTO "icon_tags" VALUES('unfold-horizontal','collapse');
-INSERT INTO "icon_tags" VALUES('unfold-horizontal','dashed');
-INSERT INTO "icon_tags" VALUES('unfold-horizontal','fold');
-INSERT INTO "icon_tags" VALUES('unfold-horizontal','vertical');
-INSERT INTO "icon_tags" VALUES('unfold-vertical','arrow');
-INSERT INTO "icon_tags" VALUES('unfold-vertical','dashed');
-INSERT INTO "icon_tags" VALUES('unfold-vertical','expand');
-INSERT INTO "icon_tags" VALUES('unfold-vertical','vertical');
 INSERT INTO "icon_tags" VALUES('ungroup','cluster');
 INSERT INTO "icon_tags" VALUES('ungroup','collection');
 INSERT INTO "icon_tags" VALUES('ungroup','cubes');
@@ -17175,6 +18234,16 @@ INSERT INTO "icon_tags" VALUES('user-round-check','$extends:user-round');
 INSERT INTO "icon_tags" VALUES('user-round-check','$group:check');
 INSERT INTO "icon_tags" VALUES('user-round-check','followed');
 INSERT INTO "icon_tags" VALUES('user-round-check','subscribed');
+INSERT INTO "icon_tags" VALUES('user-round-clock','$extends:user-round');
+INSERT INTO "icon_tags" VALUES('user-round-clock','$group:clock');
+INSERT INTO "icon_tags" VALUES('user-round-clock','activity');
+INSERT INTO "icon_tags" VALUES('user-round-clock','audit');
+INSERT INTO "icon_tags" VALUES('user-round-clock','avatar');
+INSERT INTO "icon_tags" VALUES('user-round-clock','badge');
+INSERT INTO "icon_tags" VALUES('user-round-clock','log');
+INSERT INTO "icon_tags" VALUES('user-round-clock','recent');
+INSERT INTO "icon_tags" VALUES('user-round-clock','reminder');
+INSERT INTO "icon_tags" VALUES('user-round-clock','session');
 INSERT INTO "icon_tags" VALUES('user-round-cog','$extends:user-round');
 INSERT INTO "icon_tags" VALUES('user-round-cog','$group:cog');
 INSERT INTO "icon_tags" VALUES('user-round-exclamation-point','$extends:user-exclamation-point');
@@ -17233,7 +18302,6 @@ INSERT INTO "icon_tags" VALUES('user-round-star','moderator');
 INSERT INTO "icon_tags" VALUES('user-round-star','verified');
 INSERT INTO "icon_tags" VALUES('user-round-x','$extends:user-round');
 INSERT INTO "icon_tags" VALUES('user-round-x','$group:x');
-INSERT INTO "icon_tags" VALUES('user-round-x','unavailable');
 INSERT INTO "icon_tags" VALUES('user-round-x','unfollow');
 INSERT INTO "icon_tags" VALUES('user-round-x','unsubscribe');
 INSERT INTO "icon_tags" VALUES('user-search','$extends:user');
@@ -17247,7 +18315,6 @@ INSERT INTO "icon_tags" VALUES('user-star','$group:star');
 INSERT INTO "icon_tags" VALUES('user-star','admin');
 INSERT INTO "icon_tags" VALUES('user-x','$extends:user');
 INSERT INTO "icon_tags" VALUES('user-x','$group:x');
-INSERT INTO "icon_tags" VALUES('user-x','unavailable');
 INSERT INTO "icon_tags" VALUES('user-x','unfollow');
 INSERT INTO "icon_tags" VALUES('user-x','unsubscribe');
 INSERT INTO "icon_tags" VALUES('users','$group:user');
@@ -17527,6 +18594,16 @@ INSERT INTO "icon_tags" VALUES('warehouse','repository');
 INSERT INTO "icon_tags" VALUES('warehouse','stockroom');
 INSERT INTO "icon_tags" VALUES('warehouse','storage');
 INSERT INTO "icon_tags" VALUES('warehouse','storehouse');
+INSERT INTO "icon_tags" VALUES('warehouse-waves','$extends:warehouse');
+INSERT INTO "icon_tags" VALUES('warehouse-waves','analytics');
+INSERT INTO "icon_tags" VALUES('warehouse-waves','big data');
+INSERT INTO "icon_tags" VALUES('warehouse-waves','data lake');
+INSERT INTO "icon_tags" VALUES('warehouse-waves','data platform');
+INSERT INTO "icon_tags" VALUES('warehouse-waves','data warehouse');
+INSERT INTO "icon_tags" VALUES('warehouse-waves','lake');
+INSERT INTO "icon_tags" VALUES('warehouse-waves','lake warehouse');
+INSERT INTO "icon_tags" VALUES('warehouse-waves','lakehouse');
+INSERT INTO "icon_tags" VALUES('warehouse-waves','water');
 INSERT INTO "icon_tags" VALUES('washing-machine','amenities');
 INSERT INTO "icon_tags" VALUES('washing-machine','clothes');
 INSERT INTO "icon_tags" VALUES('washing-machine','cycle');
@@ -18731,6 +19808,78 @@ INSERT INTO "icons" VALUES('app-window-mac','<svg
   <path d="M14 8h.01" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('app-window-mac-minus','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 8h.01" />
+  <path d="M13.354 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7" />
+  <path d="M16 17h6" />
+  <path d="M6 8h.01" />
+</svg>
+');
+INSERT INTO "icons" VALUES('app-window-mac-plus','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 8h.01" />
+  <path d="M16 17h6" />
+  <path d="M19 14v6" />
+  <path d="M22 11V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9" />
+  <path d="M6 8h.01" />
+</svg>
+');
+INSERT INTO "icons" VALUES('app-window-minus','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 4v4" />
+  <path d="M13.354 20H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v7" />
+  <path d="M16 17h6" />
+  <path d="M22 8H2" />
+  <path d="M6 8V4" />
+</svg>
+');
+INSERT INTO "icons" VALUES('app-window-plus','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4v4" />
+  <path d="M16 17h6" />
+  <path d="M18 4v4" />
+  <path d="M19 14v6" />
+  <path d="M2 8h20" />
+  <path d="M22 11V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2h9" />
+</svg>
+');
 INSERT INTO "icons" VALUES('apple','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -18773,11 +19922,11 @@ INSERT INTO "icons" VALUES('archive-arrow-down','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <rect width="20" height="5" x="2" y="3" rx="1" />
-  <path d="M4 8v11a2 2 0 0 0 2 2h.343" />
-  <path d="M20 8v11a2 2 0 0 1-2 2h-.343" />
+  <path d="M12 13v8" />
+  <path d="M20 8v11a2 2 0 01-2 2h-.343" />
+  <path d="M4 8v11a2 2 0 002 2h.343" />
   <path d="m9 18 3 3 3-3" />
-  <path d="M12 12v9" />
+  <rect x="2" y="3" width="20" height="5" rx="1" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('archive-arrow-up','<svg
@@ -18791,11 +19940,11 @@ INSERT INTO "icons" VALUES('archive-arrow-up','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <rect width="20" height="5" x="2" y="3" rx="1" />
-  <path d="M4 8v11a2 2 0 0 0 2 2h2" />
-  <path d="M20 8v11a2 2 0 0 1-2 2h-2" />
-  <path d="m9 15 3-3 3 3" />
-  <path d="M12 12v9" />
+  <path d="M12 13v8" />
+  <path d="M20 8v11a2 2 0 01-2 2h-2" />
+  <path d="M4 8v11a2 2 0 002 2h2" />
+  <path d="m9 16 3-3 3 3" />
+  <rect x="2" y="3" width="20" height="5" rx="1" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('archive-x','<svg
@@ -19528,6 +20677,162 @@ INSERT INTO "icons" VALUES('arrow-up-z-a','<svg
   <path d="M20 18h-5" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('arrows-from-axis-dashed-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 12H8" />
+  <path d="M12 16v6" />
+  <path d="M12 2v6" />
+  <path d="M16 12h-2" />
+  <path d="M22 12h-2" />
+  <path d="M4 12H2" />
+  <path d="m9 19 3 3 3-3" />
+  <path d="m9 5 3-3 3 3" />
+</svg>
+');
+INSERT INTO "icons" VALUES('arrows-from-axis-dashed-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 10V8" />
+  <path d="M12 16v-2" />
+  <path d="M12 22v-2" />
+  <path d="M12 4V2" />
+  <path d="m19 15 3-3-3-3" />
+  <path d="M22 12h-6" />
+  <path d="m5 15-3-3 3-3" />
+  <path d="M8 12H2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('arrows-from-axis-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 16v6" />
+  <path d="M12 2v6" />
+  <path d="m15 19-3 3-3-3" />
+  <path d="m15 5-3-3-3 3" />
+  <path d="M22 12H2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('arrows-from-axis-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 22V2" />
+  <path d="m19 15 3-3-3-3" />
+  <path d="M22 12h-6" />
+  <path d="m5 15-3-3 3-3" />
+  <path d="M8 12H2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('arrows-to-axis-dashed-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 12H8" />
+  <path d="M12 22v-6" />
+  <path d="M12 8V2" />
+  <path d="m15 19-3-3-3 3" />
+  <path d="m15 5-3 3-3-3" />
+  <path d="M16 12h-2" />
+  <path d="M22 12h-2" />
+  <path d="M4 12H2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('arrows-to-axis-dashed-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 10V8" />
+  <path d="M12 16v-2" />
+  <path d="M12 22v-2" />
+  <path d="M12 4V2" />
+  <path d="M16 12h6" />
+  <path d="m19 15-3-3 3-3" />
+  <path d="M2 12h6" />
+  <path d="m5 15 3-3-3-3" />
+</svg>
+');
+INSERT INTO "icons" VALUES('arrows-to-axis-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 22v-6" />
+  <path d="M12 8V2" />
+  <path d="m15 19-3-3-3 3" />
+  <path d="m15 5-3 3-3-3" />
+  <path d="M22 12H2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('arrows-to-axis-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 22V2" />
+  <path d="M16 12h6" />
+  <path d="m19 15-3-3 3-3" />
+  <path d="M2 12h6" />
+  <path d="m5 15 3-3-3-3" />
+</svg>
+');
 INSERT INTO "icons" VALUES('arrows-up-from-line','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -20140,6 +21445,26 @@ INSERT INTO "icons" VALUES('baggage-claim','<svg
   <circle cx="9" cy="20" r="2" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('balcony','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 8v14" />
+  <path d="M16 15v7" />
+  <path d="M18 15V8A6 6 0 006 8h12" />
+  <path d="M20 15v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5" />
+  <path d="M3 15h18" />
+  <path d="M6 8v7" />
+  <path d="M8 15v7" />
+</svg>
+');
 INSERT INTO "icons" VALUES('ball-wave','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -20364,6 +21689,26 @@ INSERT INTO "icons" VALUES('barrel','<svg
   <path d="M6.23 3.06a19 19 0 000 17.88A2 2 0 008 22h8a2 2 0 001.77-1.06 19 19 0 000-17.88A2 2 0 0016 2H8a2 2 0 00-1.77 1.06" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('baseball','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M2 12A10 10 0 0012 2" />
+  <path d="M22 12a10 10 0 00-10 10" />
+  <path d="m11.5 8.5-2-2" />
+  <path d="m14.5 17.5-2-2" />
+  <path d="m17.5 14.5-2-2" />
+  <path d="m8.5 11.5-2-2" />
+</svg>
+');
 INSERT INTO "icons" VALUES('baseline','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -20378,6 +21723,24 @@ INSERT INTO "icons" VALUES('baseline','<svg
   <path d="M4 20h16" />
   <path d="m6 16 6-12 6 12" />
   <path d="M8 12h8" />
+</svg>
+');
+INSERT INTO "icons" VALUES('basketball','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 4.9 5 19.1" />
+  <path d="M2 12A10 10 0 0012 2" />
+  <path d="M22 12a10 10 0 00-10 10" />
+  <path d="m5 4.9 14 14.2" />
+  <circle cx="12" cy="12" r="10" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('bath','<svg
@@ -20515,6 +21878,21 @@ INSERT INTO "icons" VALUES('battery-plus','<svg
   <path d="M22 14v-4" />
   <path d="M7 12h6" />
   <path d="M7.606 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.606" />
+</svg>
+');
+INSERT INTO "icons" VALUES('beach-ball','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M19.07 4.93A10 4 135 004.93 19.07 10 4 135 0019.07 4.93" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('beaker','<svg
@@ -21803,6 +23181,25 @@ INSERT INTO "icons" VALUES('bot','<svg
   <path d="M9 13v2" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('bot-check','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 8V4H8" />
+  <path d="M15 13v2" />
+  <path d="m16 19 2 2 4-4" />
+  <path d="M2 14h2" />
+  <path d="M20 13.5V10a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h6" />
+  <path d="M9 13v2" />
+</svg>
+');
 INSERT INTO "icons" VALUES('bot-message-square','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -21820,6 +23217,25 @@ INSERT INTO "icons" VALUES('bot-message-square','<svg
   <path d="M20 12h2" />
   <path d="M20 16a2 2 0 0 1-2 2H8.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 4 20.286V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z" />
   <path d="M9 11v2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('bot-minus','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 8V4H8" />
+  <path d="M15 13v2" />
+  <path d="M2 14h2" />
+  <path d="M20 15v-5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h6" />
+  <path d="M22 19h-6" />
+  <path d="M9 13v2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('bot-off','<svg
@@ -21840,6 +23256,46 @@ INSERT INTO "icons" VALUES('bot-off','<svg
   <path d="M8 8H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 1.414-.586" />
   <path d="M9 13v2" />
   <path d="M9.67 4H12v2.33" />
+</svg>
+');
+INSERT INTO "icons" VALUES('bot-plus','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 8V4H8" />
+  <path d="M15 13v2" />
+  <path d="M19 16v6" />
+  <path d="M2 14h2" />
+  <path d="M20 12v-2a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h6" />
+  <path d="M22 19h-6" />
+  <path d="M9 13v2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('bot-x','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 8V4H8" />
+  <path d="M15 13v1.5" />
+  <path d="m18 17 4 4" />
+  <path d="M2 14h2" />
+  <path d="M20 13.5V10a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8" />
+  <path d="m22 17-4 4" />
+  <path d="M9 13v2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('bottle-wine','<svg
@@ -21875,6 +23331,43 @@ INSERT INTO "icons" VALUES('bow-arrow','<svg
   <path d="M9.707 14.293 21 3" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('bowl-chopsticks','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m14 12 4-9" />
+  <path d="m22 5-4 7" />
+  <path d="M4 12a1 1 0 00-.99 1.133A9 9 0 0012 21a9 9 0 008.99-7.867A1 1 0 0020 12z" />
+  <path d="M5 11.95a3.5 3.5 0 115 0" />
+  <path d="M7 21h10" />
+</svg>
+');
+INSERT INTO "icons" VALUES('bowling','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 14h.01" />
+  <path d="M11.09 6.07a8 8 0 10.32 15.81" />
+  <path d="M15 5c0 1.5 1 2 1 4s-2 4-2 7c0 3.057 1.11 4.945 1.633 5.666a.85.85 0 00.696.334h3.257a.85.85 0 00.68-.315C20.812 20.98 22 19.084 22 16c0-3-2-5-2-7s1-2.5 1-4a3 3 0 00-6 0" />
+  <path d="M16 9h4" />
+  <path d="M6 13h.01" />
+  <path d="M9 10h.01" />
+</svg>
+');
 INSERT INTO "icons" VALUES('box','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -21889,6 +23382,30 @@ INSERT INTO "icons" VALUES('box','<svg
   <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
   <path d="m3.3 7 8.7 5 8.7-5" />
   <path d="M12 22V12" />
+</svg>
+');
+INSERT INTO "icons" VALUES('box-dashed','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 12v3" />
+  <path d="M12 22v-3" />
+  <path d="m18.268 18.732 1.732-1a2 2 0 001-1.733V14" />
+  <path d="M20.7 7 18 8.552" />
+  <path d="M21 10V8a2 2 0 00-1-1.73l-1.732-1" />
+  <path d="M3 10V8a2 2 0 011-1.73l1.732-1" />
+  <path d="M3.3 7 6 8.552" />
+  <path d="m5.732 18.732-1.732-1A2 2 0 013 16v-2" />
+  <path d="m9.268 20.732 1.732 1a2 2 0 002-.002l1.732-.998" />
+  <path d="m9.268 3.27 1.732-1a2 2 0 012 0l1.732 1" />
+  <path d="m9.468 10.54 2.533 1.462 2.533-1.463" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('boxes','<svg
@@ -21936,6 +23453,22 @@ INSERT INTO "icons" VALUES('boxes-linked','<svg
   <path d="m6 6.4 3.79-2.198" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('boxing-glove','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 17h3" />
+  <path d="M5 7a2 2 0 00-2 2v2.5a5.5 5.5 0 004.1 5.32c.501.132.9.554.9 1.072V20a2 2 0 002 2h7a2 2 0 002-2v-2a1 1 0 01.293-.707C20.293 16.293 21 14 21 12V7a5 5 0 00-5-5h-4a5 5 0 00-5 5z" />
+  <path d="M7 7v4" />
+</svg>
+');
 INSERT INTO "icons" VALUES('braces','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -21949,6 +23482,22 @@ INSERT INTO "icons" VALUES('braces','<svg
 >
   <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
   <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
+</svg>
+');
+INSERT INTO "icons" VALUES('braces-sigma','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 9a1 1 0 00-.999-1H9.499a.5.5 0 00-.416.777l1.774 2.67a1 1 0 010 1.107l-1.774 2.67a.5.5 0 00.416.776h4.602a.9.9 0 00.9-.9" />
+  <path d="M17 21h1a2 2 0 002-2v-5a2 2 0 012-2 2 2 0 01-2-2V5a2 2 0 00-2-2h-1" />
+  <path d="M7 3H6a2 2 0 00-2 2v5a2 2 0 01-2 2 2 2 0 012 2v5a2 2 0 002 2h1" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('brackets','<svg
@@ -22680,10 +24229,10 @@ INSERT INTO "icons" VALUES('calendar-arrow-down','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="m14 17 4 4 4-4" />
+  <path d="m15 18 3 3v-6" />
   <path d="M16 2v3" />
-  <path d="M18 13v8" />
-  <path d="M21 10.354V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h7.343" />
+  <path d="m18 21 3-3" />
+  <path d="M21 12.343V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h7.37" />
   <path d="M3 9h18" />
   <path d="M8 2v3" />
 </svg>
@@ -22737,10 +24286,10 @@ INSERT INTO "icons" VALUES('calendar-arrow-up','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="m14 17 4-4 4 4" />
+  <path d="m15 18 3-3 3 3" />
   <path d="M16 2v3" />
-  <path d="M18 21v-8" />
-  <path d="M21 10.343V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h9" />
+  <path d="M18 21v-6" />
+  <path d="M21 12.343V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h7" />
   <path d="M3 9h18" />
   <path d="M8 2v3" />
 </svg>
@@ -22836,12 +24385,12 @@ INSERT INTO "icons" VALUES('calendar-clock','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M16 14v2.2l1.6 1" />
   <path d="M16 2v3" />
-  <path d="M21 7.338V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h2.338" />
-  <path d="M3 9h5.859" />
+  <path d="M17 15.5v1.7l1 .625" />
+  <path d="M21 8.936V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h3.935" />
+  <path d="M3 9h9.873" />
   <path d="M8 2v3" />
-  <circle cx="16" cy="16" r="6" />
+  <circle cx="17" cy="17" r="5" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('calendar-cog','<svg
@@ -23453,6 +25002,146 @@ INSERT INTO "icons" VALUES('card-sim','<svg
   <path d="M14.172 2a2 2 0 0 1 1.414.586l3.828 3.828A2 2 0 0 1 20 7.828V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
   <path d="M8 14h8" />
   <rect x="8" y="10" width="8" height="8" rx="2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('carets-from-axis-dashed-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 12H8" />
+  <path d="M16 12h-2" />
+  <path d="M22 12h-2" />
+  <path d="M4 12H2" />
+  <path d="M7.298 17.712A1 1 0 0 1 8 16h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z" />
+  <path d="M7.298 6.288A1 1 0 0 0 8 8h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z" />
+</svg>
+');
+INSERT INTO "icons" VALUES('carets-from-axis-dashed-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 14v2" />
+  <path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M12 8v2" />
+  <path d="M17.712 16.703A1 1 0 0 1 15.999 16V8a1 1 0 0 1 1.713-.703l3.99 3.991a1 1 0 0 1 .001 1.424z" />
+  <path d="M6.288 16.703A1 1 0 0 0 8.001 16V8a1 1 0 0 0-1.713-.703l-3.99 3.991a1 1 0 0 0-.001 1.424z" />
+</svg>
+');
+INSERT INTO "icons" VALUES('carets-from-axis-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16.703 6.288A1 1 0 0 1 16 8H8a1 1 0 0 1-.703-1.712l3.991-3.99a1 1 0 0 1 1.425-.001z" />
+  <path d="M22 12H2" />
+  <path d="M7.298 17.712A1 1 0 0 1 8 16h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z" />
+</svg>
+');
+INSERT INTO "icons" VALUES('carets-from-axis-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 2v20" />
+  <path d="M17.712 16.703A1 1 0 0 1 15.999 16V8a1 1 0 0 1 1.713-.703l3.99 3.991a1 1 0 0 1 .001 1.424z" />
+  <path d="M6.288 16.703A1 1 0 0 0 8.001 16V8a1 1 0 0 0-1.713-.703l-3.99 3.991a1 1 0 0 0-.001 1.424z" />
+</svg>
+');
+INSERT INTO "icons" VALUES('carets-to-axis-dashed-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 12H8" />
+  <path d="M16 12h-2" />
+  <path d="M22 12h-2" />
+  <path d="M4 12H2" />
+  <path d="M7.298 20.288A1 1 0 0 0 8 22h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z" />
+  <path d="M7.298 3.712A1 1 0 0 1 8 2h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z" />
+</svg>
+');
+INSERT INTO "icons" VALUES('carets-to-axis-dashed-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 14v2" />
+  <path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M12 8v2" />
+  <path d="M20.288 16.703A1 1 0 0 0 22 16V8a1 1 0 0 0-1.712-.703l-3.99 3.991a1 1 0 0 0-.001 1.424z" />
+  <path d="M3.712 16.703A1 1 0 0 1 2 16V8a1 1 0 0 1 1.712-.703l3.99 3.991a1 1 0 0 1 .001 1.424z" />
+</svg>
+');
+INSERT INTO "icons" VALUES('carets-to-axis-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12H2" />
+  <path d="M7.298 20.288A1 1 0 0 0 8 22h8a1 1 0 0 0 .703-1.712l-3.991-3.99a1 1 0 0 0-1.424-.001z" />
+  <path d="M7.298 3.712A1 1 0 0 1 8 2h8a1 1 0 0 1 .703 1.712l-3.991 3.99a1 1 0 0 1-1.424.001z" />
+</svg>
+');
+INSERT INTO "icons" VALUES('carets-to-axis-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 2v20" />
+  <path d="M20.288 16.703A1 1 0 0 0 22 16V8a1 1 0 0 0-1.712-.703l-3.99 3.991a1 1 0 0 0-.001 1.424z" />
+  <path d="M3.712 16.703A1 1 0 0 1 2 16V8a1 1 0 0 1 1.712-.703l3.99 3.991a1 1 0 0 1 .001 1.424z" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('carrot','<svg
@@ -24447,6 +26136,91 @@ INSERT INTO "icons" VALUES('chevrons-down-up','<svg
   <path d="m7 4 5 5 5-5" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('chevrons-down-up-offset','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m11 17 5-5 5 5" />
+  <path d="m3 7 5 5 5-5" />
+</svg>
+');
+INSERT INTO "icons" VALUES('chevrons-from-axis-dashed-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 12H8" />
+  <path d="M16 12h-2" />
+  <path d="M22 12h-2" />
+  <path d="M4 12H2" />
+  <path d="m8 17 4 4 4-4" />
+  <path d="m8 7 4-4 4 4" />
+</svg>
+');
+INSERT INTO "icons" VALUES('chevrons-from-axis-dashed-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 14v2" />
+  <path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M12 8v2" />
+  <path d="m17 8 4 4-4 4" />
+  <path d="m7 8-4 4 4 4" />
+</svg>
+');
+INSERT INTO "icons" VALUES('chevrons-from-axis-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12H2" />
+  <path d="m8 17 4 4 4-4" />
+  <path d="m8 7 4-4 4 4" />
+</svg>
+');
+INSERT INTO "icons" VALUES('chevrons-from-axis-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 2v20" />
+  <path d="m17 8 4 4-4 4" />
+  <path d="m7 8-4 4 4 4" />
+</svg>
+');
 INSERT INTO "icons" VALUES('chevrons-left','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -24525,6 +26299,91 @@ INSERT INTO "icons" VALUES('chevrons-right-left','<svg
   <path d="m4 17 5-5-5-5" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('chevrons-right-left-offset','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m17 13-5-5 5-5" />
+  <path d="m7 21 5-5-5-5" />
+</svg>
+');
+INSERT INTO "icons" VALUES('chevrons-to-axis-dashed-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 12H8" />
+  <path d="M16 12h-2" />
+  <path d="m16 21-4-4-4 4" />
+  <path d="m16 3-4 4-4-4" />
+  <path d="M22 12h-2" />
+  <path d="M4 12H2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('chevrons-to-axis-dashed-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 14v2" />
+  <path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M12 8v2" />
+  <path d="m21 8-4 4 4 4" />
+  <path d="m3 8 4 4-4 4" />
+</svg>
+');
+INSERT INTO "icons" VALUES('chevrons-to-axis-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m16 21-4-4-4 4" />
+  <path d="m16 3-4 4-4-4" />
+  <path d="M22 12H2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('chevrons-to-axis-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 2v20" />
+  <path d="m21 8-4 4 4 4" />
+  <path d="m3 8 4 4-4 4" />
+</svg>
+');
 INSERT INTO "icons" VALUES('chevrons-up','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -24553,6 +26412,24 @@ INSERT INTO "icons" VALUES('chevrons-up-down','<svg
 >
   <path d="m7 15 5 5 5-5" />
   <path d="m7 9 5-5 5 5" />
+</svg>
+');
+INSERT INTO "icons" VALUES('chocolate-bar','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 2v10" />
+  <path d="M17 12V4.4a.4.4 0 00-.4-.4A1.6 1.6 0 0115 2.4a.4.4 0 00-.4-.4H9a2 2 0 00-2 2v8" />
+  <path d="M5 14a2 2 0 012-2h10a2 2 0 012 2v2a1 1 0 01-1 1 2 2 0 01-.9-.203l-1.2-.594a2 2 0 00-1.8 0l-1.2.594a2 2 0 01-1.8 0l-1.2-.594a2 2 0 00-1.8 0l-1.2.594a2 2 0 01-.9.198A1 1 0 015 16z" />
+  <path d="M7 16.748V20a2 2 0 002 2h6a2 2 0 002-2v-3.252" />
+  <path d="M7 7h10" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('church','<svg
@@ -24608,6 +26485,23 @@ INSERT INTO "icons" VALUES('cigarette-off','<svg
   <path d="M21 12a1 1 0 0 1 1 1v2a1 1 0 0 1-.5.866" />
   <path d="M22 8c0-2.5-2-2.5-2-5" />
   <path d="M7 12v4" />
+</svg>
+');
+INSERT INTO "icons" VALUES('cinema','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 22a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2" />
+  <path d="M15.03 8.44a.65.65 0 0 1 0 1.12l-4.06 2.35a.64.64 0 0 1-.97-.56v-4.7a.647.647 0 0 1 .96-.56z" />
+  <path d="M2 22a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2" />
+  <rect x="2" y="2" width="20" height="14" rx="2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('circle','<svg
@@ -24750,6 +26644,21 @@ INSERT INTO "icons" VALUES('circle-arrow-up-right-exit','<svg
   <path d="M22 12A10 10 0 1 1 12 2" />
   <path d="M22 2 12 12" />
   <path d="M16 2h6v6" />
+</svg>
+');
+INSERT INTO "icons" VALUES('circle-bounce','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 13c2.5.5 5 4 5 8 0-2.16 1.813-7.536 6-11.293" />
+  <circle cx="19" cy="6" r="3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('circle-check','<svg
@@ -25662,6 +27571,24 @@ INSERT INTO "icons" VALUES('circle-percent','<svg
   <path d="M15 15h.01" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('circle-person-arms-spread','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 17-3-3" />
+  <path d="M8 10s2 1 4 1 4-1 4-1" />
+  <path d="m9 17 3-3v-3" />
+  <circle cx="12" cy="12" r="10" />
+  <circle cx="12" cy="7" r=".5" fill="currentColor" />
+</svg>
+');
 INSERT INTO "icons" VALUES('circle-pile','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -25803,6 +27730,23 @@ INSERT INTO "icons" VALUES('circle-small','<svg
   stroke-linejoin="round"
 >
   <circle cx="12" cy="12" r="6" />
+</svg>
+');
+INSERT INTO "icons" VALUES('circle-speed-lines','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 12H2" />
+  <path d="M7.338 17 L4 17" />
+  <path d="M7.338 7 L3.5 7" />
+  <circle cx="16" cy="12" r="6" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('circle-star','<svg
@@ -26024,10 +27968,10 @@ INSERT INTO "icons" VALUES('clipboard-clock','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M16 14v2.2l1.6 1" />
-  <path d="M16 4h2a2 2 0 0 1 2 2v.832" />
-  <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h2" />
-  <circle cx="16" cy="16" r="6" />
+  <path d="M16 4h2a2 2 0 012 2v2.512" />
+  <path d="M17 15.5v1.7l1 .625" />
+  <path d="M8 4H6a2 2 0 00-2 2v14a2 2 0 002 2h3.516" />
+  <circle cx="17" cy="17" r="5" />
   <rect x="8" y="2" width="8" height="4" rx="1" />
 </svg>
 ');
@@ -26042,11 +27986,11 @@ INSERT INTO "icons" VALUES('clipboard-copy','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
-  <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
-  <path d="M16 4h2a2 2 0 0 1 2 2v4" />
-  <path d="M21 14H11" />
-  <path d="m15 10-4 4 4 4" />
+  <path d="m15 11-3 3 3 3" />
+  <path d="M16 4h2a2 2 0 012 2v4" />
+  <path d="M20 14h-8" />
+  <path d="M8 4H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2v-2" />
+  <rect x="8" y="2" width="8" height="4" rx="1" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('clipboard-list','<svg
@@ -26095,10 +28039,10 @@ INSERT INTO "icons" VALUES('clipboard-paste','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M11 14h10" />
-  <path d="M16 4h2a2 2 0 0 1 2 2v1.344" />
-  <path d="m17 18 4-4-4-4" />
-  <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 1.793-1.113" />
+  <path d="M12 14h8" />
+  <path d="M16 4h2a2 2 0 012 2v2.37" />
+  <path d="m17 17 3-3-3-3" />
+  <path d="M8 4H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2v-.37" />
   <rect x="8" y="2" width="8" height="4" rx="1" />
 </svg>
 ');
@@ -26395,10 +28339,10 @@ INSERT INTO "icons" VALUES('clock-arrow-down','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M12 6v6l2 1" />
-  <path d="M12.337 21.994a10 10 0 1 1 9.588-8.767" />
-  <path d="m14 18 4 4 4-4" />
-  <path d="M18 14v8" />
+  <path d="M12 6v6l2.422 1.211" />
+  <path d="m18 21-3-3" />
+  <path d="m21 18-3 3v-6" />
+  <path d="M21.83 13.849a10 10 0 10-8.565 8.073" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('clock-arrow-left','<svg
@@ -26412,10 +28356,10 @@ INSERT INTO "icons" VALUES('clock-arrow-left','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M12 6v6l1.5.8" />
-  <path d="M12.338 21.994a10 10 0 1 1 9.587-8.767" />
-  <path d="M14 18h8" />
-  <path d="m18 22-4-4 4-4" />
+  <path d="M12 6v6l2.229 1.114" />
+  <path d="M13.265 21.92a10 10 0 118.565-8.073" />
+  <path d="M15 18h6" />
+  <path d="m18 15-3 3 3 3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('clock-arrow-right','<svg
@@ -26429,10 +28373,10 @@ INSERT INTO "icons" VALUES('clock-arrow-right','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M12 6v6l2 1" />
-  <path d="M13.5 21.885A10 10 0 1 1 22 12" />
-  <path d="M14 18h8" />
-  <path d="m18 22 4-4-4-4" />
+  <path d="M12 6v6l2.422 1.211" />
+  <path d="M13.85 21.83a10 10 0 118.07-8.566" />
+  <path d="m18 15 3 3-3 3" />
+  <path d="M21 18h-6" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('clock-arrow-up','<svg
@@ -26446,10 +28390,10 @@ INSERT INTO "icons" VALUES('clock-arrow-up','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M12 6v6l1.56.78" />
-  <path d="M13.227 21.925a10 10 0 1 1 8.767-9.588" />
-  <path d="m14 18 4-4 4 4" />
-  <path d="M18 22v-8" />
+  <path d="M12 6v6l2.229 1.114" />
+  <path d="M18 15v6" />
+  <path d="m21 18-3-3-3 3" />
+  <path d="M21.92 13.265a10 10 0 10-8.073 8.565" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('clock-check','<svg
@@ -26615,9 +28559,9 @@ INSERT INTO "icons" VALUES('cloud-download','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M12 13v8l-4-4" />
-  <path d="m12 21 4-4" />
-  <path d="M4.393 15.269A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.436 8.284" />
+  <path d="M12 21v-8" />
+  <path d="M5 16.748A7 7 0 1115.71 9h1.79a4.5 4.5 0 011.5 8.742" />
+  <path d="m9 18 3 3 3-3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('cloud-drizzle','<svg
@@ -26879,8 +28823,8 @@ INSERT INTO "icons" VALUES('cloud-upload','<svg
   stroke-linejoin="round"
 >
   <path d="M12 13v8" />
-  <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
-  <path d="m8 17 4-4 4 4" />
+  <path d="M5 16.75A7 7 0 1115.71 9h1.79a4.5 4.5 0 011.5 8.742" />
+  <path d="m9 16 3-3 3 3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('cloudy','<svg
@@ -27034,6 +28978,40 @@ INSERT INTO "icons" VALUES('columns-2','<svg
 >
   <rect width="18" height="18" x="3" y="3" rx="2" />
   <path d="M12 3v18" />
+</svg>
+');
+INSERT INTO "icons" VALUES('columns-2-plus-left','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3v18" />
+  <path d="M3 5.536V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-.535" />
+  <path d="M5 15V9" />
+  <path d="M8 12H2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('columns-2-plus-right','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3v18" />
+  <path d="M16 12h6" />
+  <path d="M19 15V9" />
+  <path d="M21 5.536V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-.535" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('columns-3','<svg
@@ -28245,6 +30223,22 @@ INSERT INTO "icons" VALUES('diagram-flow-vertical','<svg
   <rect x="9" y="2" width="6" height="6" rx="1" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('diagram-sankey','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 12c-2.534 0-4.058-.492-5.093-1.08-1.065-.606-1.823-1.425-2.736-2.52-.85-1.02-1.97-2.472-3.557-3.557C7.914 3.68 5.814 3 3 3a1 1 0 00-1 1v3a1 1 0 001 1c1.935 0 3.023.444 3.792.97.881.602 1.512 1.4 2.537 2.63.7.84 1.548 1.827 2.691 2.718" />
+  <path d="M3 16a1 1 0 00-1 1v3a1 1 0 001 1c10 0 10-4 18-4a1 1 0 001-1v-3a1 1 0 00-1-1c-8 0-8 4-18 4" />
+  <path d="M3 3h18a1 1 0 011 1v3a1 1 0 01-1 1h-8.036" />
+</svg>
+');
 INSERT INTO "icons" VALUES('diameter','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -28624,6 +30618,23 @@ INSERT INTO "icons" VALUES('dog','<svg
   <path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444a11.702 11.702 0 0 0-.493-3.309" />
   <path d="M8 14v.5" />
   <path d="M8.5 8.5c-.384 1.05-1.083 2.028-2.344 2.5-1.931.722-3.576-.297-3.656-1-.113-.994 1.177-6.53 4-7 1.923-.321 3.651.845 3.651 2.235A7.497 7.497 0 0 1 14 5.277c0-1.39 1.844-2.598 3.767-2.277 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5" />
+</svg>
+');
+INSERT INTO "icons" VALUES('doghouse','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m2 9.718 8.82-6.333a2 2 0 012.36 0L22 9.718" />
+  <path d="m20 8.282-1.007 10.902A2 2 0 0117 21H7a2 2 0 01-1.992-1.816L4 8.282" />
+  <path d="M8.5 9.938a7 7 0 017 0" />
+  <path d="M9 21v-5a3 3 0 016 0v5" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('dollar-sign','<svg
@@ -29201,6 +31212,24 @@ INSERT INTO "icons" VALUES('eject','<svg
 >
   <path d="M4 13a1 1 0 0 1-.72-1.695l7.257-7.668a2 2 0 0 1 2.926 0l7.256 7.668A1 1 0 0 1 20 13z" />
   <rect x="3" y="17" width="18" height="4" rx="1" />
+</svg>
+');
+INSERT INTO "icons" VALUES('elevator','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 10 2-2 2 2" />
+  <path d="m18 14 2 2 2-2" />
+  <path d="M2 19h14" />
+  <path d="M4 19V7a2 2 0 012-2h6a2 2 0 012 2v12" />
+  <path d="M9 5v14" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('ellipse','<svg
@@ -30016,10 +32045,10 @@ INSERT INTO "icons" VALUES('file-clock','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M16 22h2a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v2.85" />
-  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-  <path d="M8 14v2.2l1.6 1" />
-  <circle cx="8" cy="16" r="6" />
+  <path d="M14 2v5a1 1 0 001 1h5" />
+  <path d="M14.5 22H18a2 2 0 002-2V8a2.4 2.4 0 00-.706-1.706l-3.588-3.588A2.4 2.4 0 0014 2H6a2 2 0 00-2 2v4.512" />
+  <path d="M7 15.5v1.7l1 .625" />
+  <circle cx="7" cy="17" r="5" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('file-code','<svg
@@ -30227,9 +32256,9 @@ INSERT INTO "icons" VALUES('file-input','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M4 11V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1" />
-  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-  <path d="M2 15h10" />
+  <path d="M14 2v5a1 1 0 001 1h5" />
+  <path d="M4 11V4a2 2 0 012-2h8a2.4 2.4 0 011.706.706l3.588 3.588A2.4 2.4 0 0120 8v12a2 2 0 01-2 2H6a2 2 0 01-2-2v-1" />
+  <path d="M4 15h8" />
   <path d="m9 18 3-3-3-3" />
 </svg>
 ');
@@ -30328,10 +32357,10 @@ INSERT INTO "icons" VALUES('file-output','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M4.226 20.925A2 2 0 0 0 6 22h12a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v3.127" />
-  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
-  <path d="m5 11-3 3" />
-  <path d="m5 17-3-3h10" />
+  <path d="M14 2v5a1 1 0 001 1h5" />
+  <path d="M4 9.344V4a2 2 0 012-2h8a2.4 2.4 0 011.706.706l3.588 3.588A2.4 2.4 0 0120 8v12a2 2 0 01-2 2H6a2 2 0 01-1.821-1.172" />
+  <path d="m7 12-3 3" />
+  <path d="m7 18-3-3h8" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('file-pen','<svg
@@ -30607,6 +32636,29 @@ INSERT INTO "icons" VALUES('file-text','<svg
   <path d="M10 9H8" />
   <path d="M16 13H8" />
   <path d="M16 17H8" />
+</svg>
+');
+INSERT INTO "icons" VALUES('file-text-sparkles','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 9H8" />
+  <path d="M12.536 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8" />
+  <path d="M13.5 17H8" />
+  <path d="M15 8a1 1 0 0 1-1-1V2a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8z" />
+  <path d="M16 13H8" />
+  <path d="M18 22v-4" />
+  <path d="M20 20h-4" />
+  <path d="M20 8v1.127" />
+  <path d="M21 13v2" />
+  <path d="M22 14h-2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('file-type','<svg
@@ -31139,48 +33191,6 @@ INSERT INTO "icons" VALUES('focus','<svg
   <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
 </svg>
 ');
-INSERT INTO "icons" VALUES('fold-horizontal','<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M2 12h6" />
-  <path d="M22 12h-6" />
-  <path d="M12 2v2" />
-  <path d="M12 8v2" />
-  <path d="M12 14v2" />
-  <path d="M12 20v2" />
-  <path d="m19 9-3 3 3 3" />
-  <path d="m5 15 3-3-3-3" />
-</svg>
-');
-INSERT INTO "icons" VALUES('fold-vertical','<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 22v-6" />
-  <path d="M12 8V2" />
-  <path d="M4 12H2" />
-  <path d="M10 12H8" />
-  <path d="M16 12h-2" />
-  <path d="M22 12h-2" />
-  <path d="m15 19-3-3-3 3" />
-  <path d="m15 5-3 3-3-3" />
-</svg>
-');
 INSERT INTO "icons" VALUES('folder','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -31253,9 +33263,9 @@ INSERT INTO "icons" VALUES('folder-clock','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M16 14v2.2l1.6 1" />
-  <path d="M7 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2" />
-  <circle cx="16" cy="16" r="6" />
+  <path d="M17 15.5v1.7l1 .625" />
+  <path d="M8.512 20H4a2 2 0 01-2-2V5a2 2 0 012-2h3.9a2 2 0 011.69.9l.81 1.2a2 2 0 001.67.9H20a2 2 0 012 2v1.516" />
+  <circle cx="17" cy="17" r="5" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('folder-closed','<svg
@@ -31403,9 +33413,9 @@ INSERT INTO "icons" VALUES('folder-input','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1" />
-  <path d="M2 13h10" />
-  <path d="m9 16 3-3-3-3" />
+  <path d="M2 13h8" />
+  <path d="M2 9V5a2 2 0 012-2h3.9a2 2 0 011.69.9l.81 1.2a2 2 0 001.67.9H20a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2v-1" />
+  <path d="m7 16 3-3-3-3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('folder-kanban','<svg
@@ -31473,6 +33483,24 @@ INSERT INTO "icons" VALUES('folder-minus','<svg
   <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('folder-network','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 14v4" />
+  <path d="M17 4a2 2 0 012 2v6a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2h2.5a1.5 1.5 0 011.2.6l.6.8a1.5 1.5 0 001.2.6z" />
+  <path d="M21 20h-7" />
+  <path d="M3 20h7" />
+  <circle cx="12" cy="20" r="2" />
+</svg>
+');
 INSERT INTO "icons" VALUES('folder-open','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -31513,8 +33541,8 @@ INSERT INTO "icons" VALUES('folder-output','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M2 7.5V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-1.5" />
-  <path d="M2 13h10" />
+  <path d="M2 13h8" />
+  <path d="M2 7.37V5a2 2 0 012-2h3.9a2 2 0 011.69.9l.81 1.2a2 2 0 001.67.9H20a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-1.796-1" />
   <path d="m5 10-3 3 3 3" />
 </svg>
 ');
@@ -31547,6 +33575,22 @@ INSERT INTO "icons" VALUES('folder-plus','<svg
   <path d="M12 10v6" />
   <path d="M9 13h6" />
   <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+</svg>
+');
+INSERT INTO "icons" VALUES('folder-plus-corner','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 17h6" />
+  <path d="M19 14v6" />
+  <path d="M22 11.354V8a2 2 0 00-2-2h-7.9a2 2 0 01-1.69-.9L9.6 3.9A2 2 0 007.93 3H4a2 2 0 00-2 2v13a2 2 0 002 2h9.354" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('folder-root','<svg
@@ -31725,6 +33769,47 @@ INSERT INTO "icons" VALUES('folders','<svg
 >
   <path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z" />
   <path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1" />
+</svg>
+');
+INSERT INTO "icons" VALUES('football','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 7.055-4.703 3.417-2.905-.944" />
+  <path d="m15.651 21.312 1.051-2.84-1.795-2.471 1.797-5.53L12 7.056V4" />
+  <path d="m16.702 18.472 3.026-.122" />
+  <path d="m16.704 10.472 2.905-.944.819-2.915" />
+  <path d="m19.609 9.528 2.376 1.877" />
+  <path d="m3.573 6.612.819 2.916-2.376 1.877" />
+  <path d="M7.297 10.472 9.094 16h5.813" />
+  <path d="m8.35 21.312-1.052-2.84-3.026-.122" />
+  <path d="m9.094 16-1.796 2.472" />
+  <path d="M9.48 2.32 12 4l2.52-1.68" />
+  <circle cx="12" cy="12" r="10" />
+</svg>
+');
+INSERT INTO "icons" VALUES('football-helmet','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 13a3 3 0 013-3h6.577c.632 0 1.107-.582.906-1.181A10 10 0 104.797 18.936 3.63 3.63 0 0011 16.368z" />
+  <path d="M11 14h9a2 2 0 012 2v4a2 2 0 01-2 2 5 5 0 01-5-5v-3" />
+  <path d="M22 18H10.7" />
+  <path d="M7 14h.01" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('footprints','<svg
@@ -32617,6 +34702,24 @@ INSERT INTO "icons" VALUES('globe-check','<svg
   <path d="M2 12h20A10 10 0 1 1 12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 4-10" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('globe-clock','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.5 15.758A14.5 14.5 0 0 1 12.001 22 10 10 0 0 1 9.5 2.316" />
+  <path d="M17 5.5v1.7l1 .625" />
+  <path d="M2 12h7.5" />
+  <path d="M21.678 14.5a10 10 0 0 1-9.677 7.5 14.48 14.48 0 0 1-4.009-10 16 16 0 0 1 .307-3" />
+  <circle cx="17" cy="7" r="5" />
+</svg>
+');
 INSERT INTO "icons" VALUES('globe-code','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -32721,6 +34824,25 @@ INSERT INTO "icons" VALUES('goal','<svg
   <path d="M8.002 9.997a5 5 0 1 0 8.9 2.02" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('golf-ball','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M10 16h.01" />
+  <path d="M13 13h.01" />
+  <path d="M14 17h.01" />
+  <path d="M16 10h.01" />
+  <path d="M17 14h.01" />
+</svg>
+');
 INSERT INTO "icons" VALUES('gpu','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -32795,6 +34917,26 @@ INSERT INTO "icons" VALUES('graph-hub','<svg
   <path d="M8 7a4 4 0 0 0-4 4v6" />
   <path d="M12 11v6" />
   <path d="M16 7a4 4 0 0 1 4 4v6" />
+</svg>
+');
+INSERT INTO "icons" VALUES('graph-path','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m10.628 11.163 3.744 2.674" />
+  <path d="m16.895 13.21 2.21-4.42" />
+  <path d="m5.163 15.372 2.674-3.744" />
+  <circle cx="16" cy="15" r="2" />
+  <circle cx="20" cy="7" r="2" />
+  <circle cx="4" cy="17" r="2" />
+  <circle cx="9" cy="10" r="2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('graph-ring','<svg
@@ -33294,6 +35436,22 @@ INSERT INTO "icons" VALUES('hand-platter','<svg
   <path d="M5 14v6a1 1 0 0 1-1 1H2" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('hand-truck','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15.614 7.108-2.115-4.53a1 1 0 0 0-1.329-.484l-2.3 1.073a1 1 0 0 0-.484 1.33l4.783 10.247a1 1 0 0 0 1.329.483l5.925-2.765a1 1 0 0 0 .483-1.329l-2.245-4.81a1 1 0 0 0-1.329-.484l-6.831 3.188" />
+  <path d="M2 3.268a2 2 0 0 1 2.812.886l7 15a2 2 0 0 0 2.659.967L20 17.54" />
+  <circle cx="10" cy="20" r="2" />
+</svg>
+');
 INSERT INTO "icons" VALUES('handbag','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -33370,11 +35528,11 @@ INSERT INTO "icons" VALUES('hard-drive-download','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M12 2v8" />
-  <path d="m16 6-4 4-4-4" />
-  <rect width="20" height="8" x="2" y="14" rx="2" />
-  <path d="M6 18h.01" />
   <path d="M10 18h.01" />
+  <path d="M12 2v8" />
+  <path d="m15 7-3 3-3-3" />
+  <path d="M6 18h.01" />
+  <rect x="2" y="14" width="20" height="8" rx="2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('hard-drive-upload','<svg
@@ -33388,11 +35546,11 @@ INSERT INTO "icons" VALUES('hard-drive-upload','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="m16 6-4-4-4 4" />
-  <path d="M12 2v8" />
-  <rect width="20" height="8" x="2" y="14" rx="2" />
-  <path d="M6 18h.01" />
   <path d="M10 18h.01" />
+  <path d="M12 2v8" />
+  <rect x="2" y="14" width="20" height="8" rx="2" />
+  <path d="M6 18h.01" />
+  <path d="m15 5-3-3-3 3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('hard-hat','<svg
@@ -33883,6 +36041,21 @@ INSERT INTO "icons" VALUES('hockey-stick','<svg
   <ellipse cx="6.5" cy="4" rx="4.5" ry="2" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('hole','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.57 14a10 6 0 0 1 18.86 0" />
+  <ellipse cx="12" cy="12" rx="10" ry="6" />
+</svg>
+');
 INSERT INTO "icons" VALUES('hop','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -34041,6 +36214,40 @@ INSERT INTO "icons" VALUES('house','<svg
   <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('house-arrow-left','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.343 21H5a2 2 0 01-2-2v-9a2 2 0 01.709-1.527l7-6a2 2 0 012.582 0l7 6A2 2 0 0121 10.001v2.354" />
+  <path d="m18 15-3 3" />
+  <path d="M21 18h-6l3 3" />
+  <path d="M9 21v-8a1 1 0 011-.999h4a1 1 0 01.857.485" />
+</svg>
+');
+INSERT INTO "icons" VALUES('house-arrow-right','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.353 21H5a2 2 0 01-2-2v-9a2 2 0 01.709-1.528l7-6a2 2 0 012.582 0l7 6A2 2 0 0121 10v2.344" />
+  <path d="M14.87 12.508A1 1 0 0014 12h-4a1 1 0 00-1 1v8" />
+  <path d="m17.999 21 3-3h-6" />
+  <path d="m20.999 18-3-3" />
+</svg>
+');
 INSERT INTO "icons" VALUES('house-cog','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -34177,6 +36384,25 @@ INSERT INTO "icons" VALUES('ice-cream-cone','<svg
   <path d="m7 11 4.08 10.35a1 1 0 0 0 1.84 0L17 11" />
   <path d="M17 7A5 5 0 0 0 7 7" />
   <path d="M17 7a2 2 0 0 1 0 4H7a2 2 0 0 1 0-4" />
+</svg>
+');
+INSERT INTO "icons" VALUES('ice-skate','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3 6.45 4.585A2 2 0 005 6.51V16a2 2 0 002 2h10a2 2 0 002-2 3 3 0 00-1.8-2.8L12 11l-3 1" />
+  <path d="M12 2v9" />
+  <path d="M12 7 9 8" />
+  <path d="M16 18v4" />
+  <path d="M3 22h14c2.1 0 3.9-1.1 5-2.7" />
+  <path d="M8 18v4" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('id-card','<svg
@@ -34316,6 +36542,26 @@ INSERT INTO "icons" VALUES('image-plus','<svg
   <path d="M19 2v6" />
   <path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5" />
   <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('image-sparkles','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13 3h2" />
+  <path d="M14 2v2" />
+  <path d="M18 6h4" />
+  <path d="M20 4v4" />
+  <path d="M21 11.873V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+  <path d="m6 21 9.086-9.086a2 2 0 0 1 2.828 0L21 15" />
   <circle cx="9" cy="9" r="2" />
 </svg>
 ');
@@ -34529,6 +36775,25 @@ INSERT INTO "icons" VALUES('iv-bag','<svg
   <path d="M12 18v2a2 2 0 002 2h6" />
   <path d="M6 11c.72.5 1.44 1 3 1 3 0 3-2 6-2 1.56 0 2.28.5 3 1" />
   <path d="M9.293 3c.453 0 .887-.18 1.207-.5s.754-.5 1.207-.5h.586c.453 0 .887.18 1.207.5s.754.5 1.207.5H16a2 2 0 012 2v11a2 2 0 01-2 2H8a2 2 0 01-2-2V5a2 2 0 012-2z" />
+</svg>
+');
+INSERT INTO "icons" VALUES('jacket','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 2a3 3 0 00-3 3c0 2.6 4 4.4 4 7 0-2.6 4-4.4 4-7a3 3 0 00-3-3" />
+  <path d="M12 12v10" />
+  <path d="M18 10v10a2 2 0 01-2 2H8a2 2 0 01-2-2V10" />
+  <path d="M18 17h-2" />
+  <path d="M18 20h3a1 1 0 001-1V9a7 7 0 00-7-7H9a7 7 0 00-7 7v10a1 1 0 001 1h3" />
+  <path d="M6 17h2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('japanese-yen','<svg
@@ -36207,11 +38472,11 @@ INSERT INTO "icons" VALUES('list-clock','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M16 13v2.2l1.6 1" />
-  <path d="M3 12h3.458" />
-  <path d="M3 19h3.832" />
+  <path d="M17 13.5v1.7l1 .625" />
+  <path d="M3 12h5.341" />
+  <path d="M3 19h5.462" />
   <path d="M3 5h18" />
-  <circle cx="16" cy="15" r="6" />
+  <circle cx="17" cy="15" r="5" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('list-collapse','<svg
@@ -36529,6 +38794,24 @@ INSERT INTO "icons" VALUES('list-x','<svg
   <path d="m20.5 9.5-5 5" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('list-x-corner','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 16 5 5" />
+  <path d="M16 12H3" />
+  <path d="M16 5H3" />
+  <path d="m20 16-5 5" />
+  <path d="M3 19h8.5" />
+</svg>
+');
 INSERT INTO "icons" VALUES('loader','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -36575,9 +38858,9 @@ INSERT INTO "icons" VALUES('loader-pinwheel','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M22 12a1 1 0 0 1-10 0 1 1 0 0 0-10 0" />
-  <path d="M7 20.7a1 1 0 1 1 5-8.7 1 1 0 1 0 5-8.6" />
-  <path d="M7 3.3a1 1 0 1 1 5 8.6 1 1 0 1 0 5 8.6" />
+  <path d="M17 3.34A5 5 0 1112 12a5 5 0 10-5 8.66" />
+  <path d="M22 12a5 5 0 01-10 0 5 5 0 00-10 0" />
+  <path d="M7 3.34A5 5 0 1112 12a5 5 0 105 8.66" />
   <circle cx="12" cy="12" r="10" />
 </svg>
 ');
@@ -36863,11 +39146,11 @@ INSERT INTO "icons" VALUES('mail-clock','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M16 14v2.2l1.6 1" />
-  <path d="m22 7-.759.484" />
-  <path d="M6.835 20H4a2 2 0 01-2-2V6a2 2 0 012-2h16a2 2 0 012 2v2" />
-  <path d="M7.605 10.567 2 7" />
-  <circle cx="16" cy="16" r="6" />
+  <path d="M17 15.5v1.7l1 .625" />
+  <path d="m22 7-2.244 1.43" />
+  <path d="M22 9.516V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2h4.512" />
+  <path d="M9.62 11.848 2 7" />
+  <circle cx="17" cy="17" r="5" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('mail-dot','<svg
@@ -37000,6 +39283,22 @@ INSERT INTO "icons" VALUES('mail-search','<svg
   <path d="M18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
   <circle cx="18" cy="18" r="3" />
   <path d="m22 22-1.5-1.5" />
+</svg>
+');
+INSERT INTO "icons" VALUES('mail-send','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.317 14.035a.5.5 0 01.649.647l-2.75 7a.5.5 0 01-.928.01l-1.012-2.428a1 1 0 00-.54-.54l-2.427-1.008a.5.5 0 01.008-.927z" />
+  <path d="M22 10V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2h6.93" />
+  <path d="m22 7-8.97 5.7a2 2 0 01-2.06 0L2 7" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('mail-x','<svg
@@ -37842,9 +40141,9 @@ INSERT INTO "icons" VALUES('message-circle-reply','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
-  <path d="m10 15-3-3 3-3" />
-  <path d="M7 12h8a2 2 0 0 1 2 2v1" />
+  <path d="M2.992 16.342a2 2 0 01.094 1.167l-1.065 3.29a1 1 0 001.236 1.168l3.413-.998a2 2 0 011.099.092 10 10 0 10-4.777-4.719" />
+  <path d="M8 12h6a2 2 0 012 2v1" />
+  <path d="m11 15-3-3 3-3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('message-circle-text','<svg
@@ -38103,9 +40402,9 @@ INSERT INTO "icons" VALUES('message-square-reply','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
-  <path d="m10 8-3 3 3 3" />
-  <path d="M17 14v-1a2 2 0 0 0-2-2H7" />
+  <path d="M22 17a2 2 0 01-2 2H6.828a2 2 0 00-1.414.586l-2.202 2.202A.7.7 0 012 21.286V5a2 2 0 012-2h16a2 2 0 012 2z" />
+  <path d="M16 14v-1a2 2 0 00-2-2H8" />
+  <path d="m11 8-3 3 3 3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('message-square-share','<svg
@@ -38719,10 +41018,10 @@ INSERT INTO "icons" VALUES('monitor-smartphone','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8" />
-  <path d="M10 19v-3.96 3.15" />
-  <path d="M7 19h5" />
-  <rect width="6" height="10" x="16" y="12" rx="2" />
+  <path d="M10 14v4" />
+  <path d="M18 5a2 2 0 00-2-2H4a2 2 0 00-2 2v7a2 2 0 002 2h7" />
+  <path d="M7 18h4" />
+  <rect x="15" y="9" width="7" height="12" rx="2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('monitor-speaker','<svg
@@ -39490,6 +41789,22 @@ INSERT INTO "icons" VALUES('nfc','<svg
   <path d="M16.37 2a20.16 20.16 0 0 1 0 20" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('nigerian-naira','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 10h16" />
+  <path d="M4 14h16" />
+  <path d="M6 20V4.25a.25.25 0 01.455-.143l11.09 15.786a.25.25 0 00.455-.144V4" />
+</svg>
+');
 INSERT INTO "icons" VALUES('non-binary','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -39903,6 +42218,25 @@ INSERT INTO "icons" VALUES('package-2','<svg
   <path d="M3.054 9.013h17.893" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('package-arrow-bend-up-left','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 15.343V12l8.71-5" />
+  <path d="m17 22-3-3 3-3" />
+  <path d="M21 15V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4" />
+  <path d="M22 22v-1a2 2 0 00-2-2h-6" />
+  <path d="M3.29 7 12 12" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+');
 INSERT INTO "icons" VALUES('package-check','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -40065,6 +42399,29 @@ INSERT INTO "icons" VALUES('paint-bucket','<svg
   <path d="M18.992 12H2.041" />
   <path d="M21.145 18.38A3.34 3.34 0 0 1 20 16.5a3.3 3.3 0 0 1-1.145 1.88c-.575.46-.855 1.02-.855 1.595A2 2 0 0 0 20 22a2 2 0 0 0 2-2.025c0-.58-.285-1.13-.855-1.595" />
   <path d="m8.5 4.5 2.148-2.148a1.205 1.205 0 0 1 1.704 0l7.296 7.296a1.205 1.205 0 0 1 0 1.704l-7.592 7.592a3.615 3.615 0 0 1-5.112 0l-3.888-3.888a3.615 3.615 0 0 1 0-5.112L5.67 7.33" />
+</svg>
+');
+INSERT INTO "icons" VALUES('paint-gun','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 10v-.172a2 2 0 0 1 .586-1.414l.828-.828A2 2 0 0 0 13 6.172V3a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3.172a2 2 0 0 0 .586 1.414l.828.828A2 2 0 0 1 7 9.828V10" />
+  <path d="m12 14-.81 3.242a1 1 0 0 1-.97.758H7" />
+  <path d="M13 12h1" />
+  <path d="M18.01 10h.01" />
+  <path d="M18.01 14h.01" />
+  <path d="M22.01 12h.01" />
+  <path d="M22.01 16h.01" />
+  <path d="M22.01 8h.01" />
+  <path d="m4 14-1.845 7.379A.5.5 0 0 0 2.64 22h2.58a1 1 0 0 0 .97-.758L8 14" />
+  <rect x="2" y="10" width="11" height="4" rx="1" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('paint-roller','<svg
@@ -40615,15 +42972,16 @@ INSERT INTO "icons" VALUES('party-popper','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M5.8 11.3 2 22l10.7-3.79" />
-  <path d="M4 3h.01" />
-  <path d="M22 8h.01" />
+  <path d="M10 2.015a3 3 0 01.836 3.216" />
+  <path d="M14.53 8.849c0-.798.37-1.596 1.755-1.596 1.126 0 1.855-.515 1.855-1.684C18.153 2.948 20.6 2 22 2" />
   <path d="M15 2h.01" />
-  <path d="M22 20h.01" />
-  <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10" />
-  <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17" />
-  <path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7" />
-  <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z" />
+  <path d="M21 16h.01" />
+  <path d="M22 11.764a3 3 0 00-4.246.247" />
+  <path d="M22 7h.01" />
+  <path d="M3.828 15.828 8.13 20.13" />
+  <path d="m5.46 11.462 7.001 7" />
+  <path d="M6 3h.01" />
+  <path d="M6.591 8.465a1 1 0 011.585-.249l7.595 7.454a1 1 0 01-.341 1.646l-12.134 4.68A1 1 0 012 20.713L6.54 8.579z" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('pause','<svg
@@ -41328,6 +43686,22 @@ INSERT INTO "icons" VALUES('plane-landing','<svg
 >
   <path d="M2 22h20" />
   <path d="M3.77 10.77 2 9l2-4.5 1.1.55c.55.28.9.84.9 1.45s.35 1.17.9 1.45L8 8.5l3-6 1.05.53a2 2 0 0 1 1.09 1.52l.72 5.4a2 2 0 0 0 1.09 1.52l4.4 2.2c.42.22.78.55 1.01.96l.6 1.03c.49.88-.06 1.98-1.06 2.1l-1.18.15c-.47.06-.95-.02-1.37-.24L4.29 11.15a2 2 0 0 1-.52-.38Z" />
+</svg>
+');
+INSERT INTO "icons" VALUES('plane-off','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16.328 10.672 19.5 7.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5l-3.172 3.172" />
+  <path d="m2 2 20 20" />
+  <path d="M6.594 6.594 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2l-.394-1.794" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('plane-takeoff','<svg
@@ -42295,7 +44669,38 @@ INSERT INTO "icons" VALUES('rectangle-horizontal','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <rect width="20" height="12" x="2" y="6" rx="2" />
+  <rect x="2" y="5" width="20" height="14" rx="2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('rectangle-horizontal-play','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.033 11.44a.65.65 0 010 1.12l-4.065 2.352a.65.65 0 01-.968-.56V9.648a.65.65 0 01.967-.56z" />
+  <rect x="2" y="5" width="20" height="14" rx="2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('rectangle-horizontal-plus','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M 12 9 L 12 15" />
+  <path d="M 9 12 L 15 12" />
+  <rect x="2" y="5" width="20" height="14" rx="2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('rectangle-vertical','<svg
@@ -42309,7 +44714,7 @@ INSERT INTO "icons" VALUES('rectangle-vertical','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <rect width="12" height="20" x="6" y="2" rx="2" />
+  <rect width="14" height="20" x="5" y="2" rx="2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('recycle','<svg
@@ -43044,6 +45449,40 @@ INSERT INTO "icons" VALUES('rows-2','<svg
   <path d="M3 12h18" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('rows-2-plus-bottom','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 22v-6" />
+  <path d="M18.464 21H19a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h.535" />
+  <path d="M21 12H3" />
+  <path d="M9 19h6" />
+</svg>
+');
+INSERT INTO "icons" VALUES('rows-2-plus-top','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 2v6" />
+  <path d="M18.464 3H19a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h.535" />
+  <path d="M21 12H3" />
+  <path d="M9 5h6" />
+</svg>
+');
 INSERT INTO "icons" VALUES('rows-3','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -43104,9 +45543,9 @@ INSERT INTO "icons" VALUES('rugby-ball','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
+  <path d="M15.34 2.138A15 15 0 002.138 15.34c-.357 2.94.004 4.919.805 5.717.798.8 2.778 1.162 5.718.805A15 15 0 0021.862 8.661c.357-2.94-.004-4.92-.805-5.718-.798-.8-2.778-1.162-5.717-.805" />
   <path d="m10 10 4 4" />
   <path d="m13 7 4 4" />
-  <path d="M15.34 2.138A15 15 0 002.138 15.34c-.357 2.94.004 4.919.805 5.717.798.8 2.778 1.162 5.718.805A15 15 0 0021.862 8.661c.357-2.94-.004-4.92-.805-5.718-.798-.8-2.778-1.162-5.717-.805" />
   <path d="M17 7 7 17" />
   <path d="m7 13 4 4" />
 </svg>
@@ -43775,6 +46214,21 @@ INSERT INTO "icons" VALUES('screw','<svg
   <path d="M16.5 10.5 5.706 21.294A2.4 2.4 0 014.002 22H2.5a.5.5 0 01-.5-.5v-1.502a2.4 2.4 0 01.706-1.704L13.5 7.5" />
   <path d="M20.819 11.575a6 6 0 00.969-5.162.6.6 0 00-.981-.219l-.455.454a1.2 1.2 0 01-1.704 0l-1.296-1.296a1.2 1.2 0 010-1.704l.454-.453a.595.595 0 00-.219-.98 6 6 0 00-5.162.967 2 2 0 00-.222 3.019l5.596 5.597a2 2 0 003.02-.222" />
   <path d="M6 13v8" />
+</svg>
+');
+INSERT INTO "icons" VALUES('screwdriver','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 7h2.75a1 1 0 0 0 .874-.515l1.25-2.253a1 1 0 0 0-.168-1.194l-.75-.747a1 1 0 0 0-1.041-.233l-2.4 1.318A1 1 0 0 0 17 4.25zl-5 5" />
+  <path d="M9.648 11.351a1.2 1.2 0 0 1 1.703 0l1.295 1.297a1.2 1.2 0 0 1 0 1.704l-.312.312c-.264.264-.605.43-.94.595a2.5 2.5 0 0 0-1.135 1.136c-.166.335-.332.677-.597.94L5.623 21.38a2.1 2.1 0 0 1-3.462-2.312 2.1 2.1 0 0 1 .46-.688l4.04-4.042c.264-.265.607-.432.943-.597a2.5 2.5 0 0 0 1.136-1.137c.166-.337.333-.68.598-.945z" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('scroll','<svg
@@ -44846,6 +47300,24 @@ INSERT INTO "icons" VALUES('shuffle','<svg
   <path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('shuttlecock','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 18-6-6-2.796 2.796a1 1 0 006 6z" />
+  <path d="m19 10 2.316.772a1 1 0 01.684.949v2.535a1 1 0 01-.713.958L12 18" />
+  <path d="m3.204 14.796 6 6" />
+  <path d="m6 12 2.786-9.287A1 1 0 019.744 2h2.535a1 1 0 01.949.684L14 5" />
+  <path d="m8 14 6-9h4a1 1 0 011 1v4l-9 6" />
+</svg>
+');
 INSERT INTO "icons" VALUES('sigma','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -45178,7 +47650,7 @@ INSERT INTO "icons" VALUES('smartphone','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+  <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
   <path d="M12 18h.01" />
 </svg>
 ');
@@ -45193,8 +47665,8 @@ INSERT INTO "icons" VALUES('smartphone-charging','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
   <path d="M12.667 8 10 12h4l-2.667 4" />
+  <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('smartphone-nfc','<svg
@@ -45208,7 +47680,7 @@ INSERT INTO "icons" VALUES('smartphone-nfc','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <rect width="7" height="12" x="2" y="6" rx="1" />
+  <rect width="7" height="12" x="2" y="6" rx="2" />
   <path d="M13 8.32a7.43 7.43 0 0 1 0 7.36" />
   <path d="M16.46 6.21a11.76 11.76 0 0 1 0 11.58" />
   <path d="M19.91 4.1a15.91 15.91 0 0 1 .01 15.8" />
@@ -45225,10 +47697,10 @@ INSERT INTO "icons" VALUES('smartphone-user-round','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10 22H6a2 2 0 01-2-2V4a2 2 0 012-2h10a2 2 0 012 2v4" />
-  <path d="M11 18h.01" />
-  <path d="M22 22a4 4 0 00-8 0" />
-  <circle cx="18" cy="15" r="3" />
+  <path d="M10 18h.01" />
+  <path d="M21 22a4 4 0 00-8 0" />
+  <path d="M9 22H6a2 2 0 01-2-2V4a2 2 0 012-2h8a2 2 0 012 2v4" />
+  <circle cx="17" cy="15" r="3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('snail','<svg
@@ -45583,16 +48055,16 @@ INSERT INTO "icons" VALUES('spray-can','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M3 3h.01" />
-  <path d="M7 5h.01" />
-  <path d="M11 7h.01" />
-  <path d="M3 7h.01" />
-  <path d="M7 9h.01" />
-  <path d="M3 11h.01" />
-  <rect width="4" height="4" x="15" y="5" />
-  <path d="m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2" />
-  <path d="m13 14 8-2" />
-  <path d="m13 19 8-2" />
+  <path d="m12 19 8-3" />
+  <path d="M14 6h-2" />
+  <path d="M18 8.172V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v3.172" />
+  <path d="m20 11-8 3" />
+  <path d="M20 20a2 2 0 01-2 2h-4a2 2 0 01-2-2v-9a3 3 0 013-3h2a3 3 0 013 3z" />
+  <path d="M4 10h.01" />
+  <path d="M4 2h.01" />
+  <path d="M4 6h.01" />
+  <path d="M8 4h.01" />
+  <path d="M8 8h.01" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('sprout','<svg
@@ -46041,6 +48513,76 @@ INSERT INTO "icons" VALUES('square-asterisk','<svg
   <path d="m8.5 10 7 4" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('square-axis-dashed-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 12H8" />
+  <path d="M16 12h-2" />
+  <path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3" />
+  <path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3" />
+  <path d="M22 12h-2" />
+  <path d="M4 12H2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('square-axis-dashed-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 14v2" />
+  <path d="M12 20v2" />
+  <path d="M12 2v2" />
+  <path d="M12 8v2" />
+  <path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" />
+  <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3" />
+</svg>
+');
+INSERT INTO "icons" VALUES('square-axis-horizontal','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3" />
+  <path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3" />
+  <path d="M22 12H2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('square-axis-vertical','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 2v20" />
+  <path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" />
+  <path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3" />
+</svg>
+');
 INSERT INTO "icons" VALUES('square-bookmark','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -46075,44 +48617,6 @@ INSERT INTO "icons" VALUES('square-bottom-dashed-scissors','<svg
   <path d="M9.56 9.56 12 12" />
   <circle cx="8.5" cy="15.5" r="1.5" />
   <circle cx="8.5" cy="8.5" r="1.5" />
-</svg>
-');
-INSERT INTO "icons" VALUES('square-centerline-dashed-horizontal','<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M8 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h3" />
-  <path d="M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3" />
-  <path d="M12 20v2" />
-  <path d="M12 14v2" />
-  <path d="M12 8v2" />
-  <path d="M12 2v2" />
-</svg>
-');
-INSERT INTO "icons" VALUES('square-centerline-dashed-vertical','<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M21 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v3" />
-  <path d="M21 16v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3" />
-  <path d="M4 12H2" />
-  <path d="M10 12H8" />
-  <path d="M16 12h-2" />
-  <path d="M22 12h-2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('square-chart-gantt','<svg
@@ -47419,6 +49923,22 @@ INSERT INTO "icons" VALUES('square-plus','<svg
   <path d="M12 8v8" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('square-plus-corner','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.354 21H5a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v7.354" />
+  <path d="M15 18h6" />
+  <path d="M18 15v6" />
+</svg>
+');
 INSERT INTO "icons" VALUES('square-power','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -47495,8 +50015,8 @@ INSERT INTO "icons" VALUES('square-sigma','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <rect width="18" height="18" x="3" y="3" rx="2" />
-  <path d="M16 8.9V7H8l4 5-4 5h8v-1.9" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M15 9a1 1 0 00-.999-1H9.499a.5.5 0 00-.416.777l1.774 2.67a1 1 0 010 1.107l-1.774 2.67a.5.5 0 00.416.776h4.602a.9.9 0 00.9-.9" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('square-slash','<svg
@@ -47655,6 +50175,150 @@ INSERT INTO "icons" VALUES('square-text','<svg
   <path d="M7 8h8" />
   <path d="M7 12h10" />
   <path d="M7 16h6" />
+</svg>
+');
+INSERT INTO "icons" VALUES('square-text-align-bottom-center','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M8 13h8" />
+  <path d="M10 17h4" />
+</svg>
+');
+INSERT INTO "icons" VALUES('square-text-align-bottom-left','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M7 13h8" />
+  <path d="M7 17h3" />
+</svg>
+');
+INSERT INTO "icons" VALUES('square-text-align-bottom-right','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 13h8" />
+  <path d="M13 17h4" />
+</svg>
+');
+INSERT INTO "icons" VALUES('square-text-align-middle-center','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M8 10h8" />
+  <path d="M10 14h4" />
+</svg>
+');
+INSERT INTO "icons" VALUES('square-text-align-middle-left','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M7 10h8" />
+  <path d="M7 14h3" />
+</svg>
+');
+INSERT INTO "icons" VALUES('square-text-align-middle-right','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 10h8" />
+  <path d="M13 14h4" />
+</svg>
+');
+INSERT INTO "icons" VALUES('square-text-align-top-center','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M8 7h8" />
+  <path d="M10 11h4" />
+</svg>
+');
+INSERT INTO "icons" VALUES('square-text-align-top-left','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M7 7h8" />
+  <path d="M7 11h3" />
+</svg>
+');
+INSERT INTO "icons" VALUES('square-text-align-top-right','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 7h8" />
+  <path d="M13 11h4" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('square-user','<svg
@@ -47829,6 +50493,38 @@ INSERT INTO "icons" VALUES('squirrel','<svg
   <path d="M18 6a4 4 0 0 0-4 4 7 7 0 0 0-7 7c0-5 4-5 4-10.5a4.5 4.5 0 1 0-9 0 2.5 2.5 0 0 0 5 0C7 10 3 11 3 17c0 2.8 2.2 5 5 5h10" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('stairs-arrow-down-left','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 21h4a1 1 0 0 0 1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 0 1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 0 1-1V7a1 1 0 0 1 1-1h4" />
+  <path d="m3 9 6-6" />
+  <path d="M7 9H3V5" />
+</svg>
+');
+INSERT INTO "icons" VALUES('stairs-arrow-up-right','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 21h4a1 1 0 0 0 1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 0 1-1v-3a1 1 0 0 1 1-1h3a1 1 0 0 0 1-1V7a1 1 0 0 1 1-1h4" />
+  <path d="M5 3h4v4" />
+  <path d="M9 3 3 9" />
+</svg>
+');
 INSERT INTO "icons" VALUES('stamp','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -47949,6 +50645,24 @@ INSERT INTO "icons" VALUES('star-x','<svg
   <path d="m15.5 15.5 5 5" />
   <path d="m20.063 11.525 1.777-1.731a.53.53 0 0 0-.294-.905l-5.166-.755a2.1 2.1 0 0 1-1.595-1.16l-2.31-4.68a.53.53 0 0 0-.95.001L9.216 6.974a2.1 2.1 0 0 1-1.597 1.16l-5.165.755a.53.53 0 0 0-.294.906l3.736 3.637a2.1 2.1 0 0 1 .611 1.879l-.88 5.139a.53.53 0 0 0 .769.56l4.617-2.428a2.1 2.1 0 0 1 .987-.243 2 2 0 0 1 .132.004" />
   <path d="m20.5 15.5-5 5" />
+</svg>
+');
+INSERT INTO "icons" VALUES('steering-wheel','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.07 11.483 2.341 9.412" />
+  <path d="M12 22v-8" />
+  <path d="m13.933 11.483 7.728-2.071" />
+  <circle cx="12" cy="12" r="10" />
+  <circle cx="12" cy="12" r="2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('step-back','<svg
@@ -48313,6 +51027,22 @@ INSERT INTO "icons" VALUES('stroke-line-join-round','<svg
   <path d="M9 13h1a1 1 0 011 1v1" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('stroke-width','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3.25 3h17.5" />
+  <rect x="3" y="7" width="18" height="4" rx="1" />
+  <rect x="3" y="15" width="18" height="6" rx="1" />
+</svg>
+');
 INSERT INTO "icons" VALUES('subscript','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -48466,14 +51196,14 @@ INSERT INTO "icons" VALUES('sunrise','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M12 2v8" />
-  <path d="m4.93 10.93 1.41 1.41" />
-  <path d="M2 18h2" />
-  <path d="M20 18h2" />
-  <path d="m19.07 10.93-1.41 1.41" />
-  <path d="M22 22H2" />
-  <path d="m8 6 4-4 4 4" />
-  <path d="M16 18a4 4 0 0 0-8 0" />
+  <path d="M12 3v6" />
+  <path d="M16 17a4 4 0 00-8 0" />
+  <path d="m19.07 9.93-1.41 1.41" />
+  <path d="M2 17h2" />
+  <path d="M20 17h2" />
+  <path d="M22 21H2" />
+  <path d="m4.93 9.93 1.41 1.41" />
+  <path d="m9 6 3-3 3 3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('sunset','<svg
@@ -48487,14 +51217,14 @@ INSERT INTO "icons" VALUES('sunset','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M12 10V2" />
-  <path d="m4.93 10.93 1.41 1.41" />
-  <path d="M2 18h2" />
-  <path d="M20 18h2" />
-  <path d="m19.07 10.93-1.41 1.41" />
-  <path d="M22 22H2" />
-  <path d="m16 6-4 4-4-4" />
-  <path d="M16 18a4 4 0 0 0-8 0" />
+  <path d="M12 9V3" />
+  <path d="m15 6-3 3-3-3" />
+  <path d="M16 17a4 4 0 00-8 0" />
+  <path d="m19.07 9.93-1.41 1.41" />
+  <path d="M2 17h2" />
+  <path d="M20 17h2" />
+  <path d="M22 21H2" />
+  <path d="m4.93 9.93 1.41 1.41" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('superscript','<svg
@@ -48773,6 +51503,22 @@ INSERT INTO "icons" VALUES('table-rows-split','<svg
   <path d="M9 2v4" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('table-tennis','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.925 15.271A9 9 0 006.636 4.636L4.775 6.497a6 6 0 000 8.486l.267.267a.5.5 0 010 .707l-2.416 2.416a1 1 0 103.001 3l2.42-2.422a.5.5 0 01.708 0l.267.267a6 6 0 006.03 1.487" />
+  <path d="M3.79 7.79 14 18" />
+  <circle cx="18" cy="18" r="4" />
+</svg>
+');
 INSERT INTO "icons" VALUES('tablet','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -48799,9 +51545,9 @@ INSERT INTO "icons" VALUES('tablet-smartphone','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <rect width="10" height="14" x="3" y="8" rx="2" />
-  <path d="M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-2.4" />
-  <path d="M8 18h.01" />
+  <path d="M5 4a2 2 0 012-2h12a2 2 0 012 2v16a2 2 0 01-2 2h-4.4" />
+  <path d="M7 18h.01" />
+  <rect x="3" y="8" width="8" height="14" rx="2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('tablets','<svg
@@ -49017,6 +51763,22 @@ INSERT INTO "icons" VALUES('telescope','<svg
   <path d="m6.158 8.633 1.114 4.456" />
   <path d="m8 21 3.105-6.21" />
   <circle cx="12" cy="13" r="2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('tennis-ball','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M2 12A10 10 0 0012 2" />
+  <path d="M22 12a10 10 0 00-10 10" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('tent','<svg
@@ -50054,6 +52816,23 @@ INSERT INTO "icons" VALUES('train-front-tunnel','<svg
   <path d="m15 19 2 3" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('train-high-speed','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 21h20" />
+  <path d="M2 3c4 0 11 0 18 7 2 2 4 7 -2 7 H2" />
+  <path d="M2 9h3a1 1 0 0 1 0 4H2" />
+  <path d="M9 4c0 4 3 7 11 7" />
+</svg>
+');
 INSERT INTO "icons" VALUES('train-track','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -50130,6 +52909,27 @@ INSERT INTO "icons" VALUES('trash','<svg
   <path d="M14 11v6" />
   <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
   <path d="M3 6h18" />
+  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+</svg>
+');
+INSERT INTO "icons" VALUES('trash-leaf','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 11v3.123" />
+  <path d="M12 22c0-1.333.84-2.382 2.31-2.667 1.1-.213 2.236-.889 2.69-1.333" />
+  <path d="M14 11h.01" />
+  <path d="M17 22a4 4 0 0 1-.847-7.91c2.723-.587 3.621-.885 4.568-1.996a.253.253 0 0 1 .426.053c.46 1.067.853 2.459.853 4.353 0 3-2.239 5.5-5 5.5" />
+  <path d="M19 6v2.483" />
+  <path d="M3 6h18" />
+  <path d="M8 22H7a2 2 0 0 1-2-2V6" />
   <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
 </svg>
 ');
@@ -50329,44 +53129,6 @@ INSERT INTO "icons" VALUES('triangle-right','<svg
   stroke-linejoin="round"
 >
   <path d="M22 18a2 2 0 0 1-2 2H3c-1.1 0-1.3-.6-.4-1.3L20.4 4.3c.9-.7 1.6-.4 1.6.7Z" />
-</svg>
-');
-INSERT INTO "icons" VALUES('triangles-centerline-dashed-horizontal','<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M10 12H8" />
-  <path d="M16 12h-2" />
-  <path d="M22 12h-2" />
-  <path d="M4 12H2" />
-  <path d="M7.298 20.288A1 1 0 008 22h8a1 1 0 00.703-1.712l-3.991-3.99a1 1 0 00-1.424-.001z" />
-  <path d="M7.298 3.712A1 1 0 018 2h8a1 1 0 01.703 1.712l-3.991 3.99a1 1 0 01-1.424.001z" />
-</svg>
-');
-INSERT INTO "icons" VALUES('triangles-centerline-dashed-vertical','<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 14v2" />
-  <path d="M12 20v2" />
-  <path d="M12 2v2" />
-  <path d="M12 8v2" />
-  <path d="M20.288 16.703A1 1 0 0022 16V8a1 1 0 00-1.712-.703l-3.99 3.991a1 1 0 00-.001 1.424z" />
-  <path d="M3.712 16.703A1 1 0 012 16V8a1 1 0 011.712-.703l3.99 3.991a1 1 0 01.001 1.424z" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('trophy','<svg
@@ -50661,48 +53423,6 @@ INSERT INTO "icons" VALUES('undo-dot','<svg
   <path d="M21 17a9 9 0 0 0-15-6.7L3 13" />
   <path d="M3 7v6h6" />
   <circle cx="12" cy="17" r="1" />
-</svg>
-');
-INSERT INTO "icons" VALUES('unfold-horizontal','<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M16 12h6" />
-  <path d="M8 12H2" />
-  <path d="M12 2v2" />
-  <path d="M12 8v2" />
-  <path d="M12 14v2" />
-  <path d="M12 20v2" />
-  <path d="m19 15 3-3-3-3" />
-  <path d="m5 9-3 3 3 3" />
-</svg>
-');
-INSERT INTO "icons" VALUES('unfold-vertical','<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M12 22v-6" />
-  <path d="M12 8V2" />
-  <path d="M4 12H2" />
-  <path d="M10 12H8" />
-  <path d="M16 12h-2" />
-  <path d="M22 12h-2" />
-  <path d="m15 19-3 3-3-3" />
-  <path d="m15 5-3-3-3 3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('ungroup','<svg
@@ -51064,6 +53784,23 @@ INSERT INTO "icons" VALUES('user-round-check','<svg
   <path d="M2 21a8 8 0 0 1 13.292-6" />
   <circle cx="10" cy="8" r="5" />
   <path d="m16 19 2 2 4-4" />
+</svg>
+');
+INSERT INTO "icons" VALUES('user-round-clock','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 15.5v1.7l1 .625" />
+  <path d="M2 21a8 8 0 016.898-7.924" />
+  <path d="M8.987 12.897a5 5 0 116.008-4.673" />
+  <circle cx="17" cy="17" r="5" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('user-round-cog','<svg
@@ -51627,7 +54364,7 @@ INSERT INTO "icons" VALUES('vibrate','<svg
 >
   <path d="m2 8 2 2-2 2 2 2-2 2" />
   <path d="m22 8-2 2 2 2-2 2 2 2" />
-  <rect width="8" height="14" x="8" y="5" rx="1" />
+  <rect x="8" y="5" width="8" height="14" rx="2" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('vibrate-off','<svg
@@ -51641,11 +54378,11 @@ INSERT INTO "icons" VALUES('vibrate-off','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
+  <path d="M10.657 5H14a2 2 0 012 2v3.343" />
+  <path d="M16 16v1a2 2 0 01-2 2h-4a2 2 0 01-2-2V8" />
+  <path d="m2 2 20 20" />
   <path d="m2 8 2 2-2 2 2 2-2 2" />
   <path d="m22 8-2 2 2 2-2 2 2 2" />
-  <path d="M8 8v10c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2" />
-  <path d="M16 10.34V6c0-.55-.45-1-1-1h-4.34" />
-  <line x1="2" x2="22" y1="2" y2="22" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('video','<svg
@@ -52034,6 +54771,23 @@ INSERT INTO "icons" VALUES('warehouse','<svg
   <path d="M6 17h12" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('warehouse-waves','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 11V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8v3" />
+  <path d="M6 11v-1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+  <path d="M2 16q2.5 2 5 0t5 0 5 0 5 0" />
+  <path d="M2 21q2.5 2 5 0t5 0 5 0 5 0" />
+</svg>
+');
 INSERT INTO "icons" VALUES('washing-machine','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -52080,10 +54834,10 @@ INSERT INTO "icons" VALUES('waves-arrow-down','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M12 10L12 2" />
-  <path d="M16 6L12 10L8 6" />
-  <path d="M2 15C2.6 15.5 3.2 16 4.5 16C7 16 7 14 9.5 14C12.1 14 11.9 16 14.5 16C17 16 17 14 19.5 14C20.8 14 21.4 14.5 22 15" />
-  <path d="M2 21C2.6 21.5 3.2 22 4.5 22C7 22 7 20 9.5 20C12.1 20 11.9 22 14.5 22C17 22 17 20 19.5 20C20.8 20 21.4 20.5 22 21" />
+  <path d="M12 3v6l3-3" />
+  <path d="M2 14c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+  <path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+  <path d="m9 6 3 3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('waves-arrow-up','<svg
@@ -52097,10 +54851,10 @@ INSERT INTO "icons" VALUES('waves-arrow-up','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M12 2v8" />
-  <path d="M2 15c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-  <path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-  <path d="m8 6 4-4 4 4" />
+  <path d="M12 3v6" />
+  <path d="M2 14c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+  <path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+  <path d="m9 6 3-3 3 3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('waves-horizontal','<svg
@@ -52543,10 +55297,10 @@ INSERT INTO "icons" VALUES('wind-arrow-down','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10 2v8" />
-  <path d="M12.8 21.6A2 2 0 1 0 14 18H2" />
-  <path d="M17.5 10a2.5 2.5 0 1 1 2 4H2" />
-  <path d="m6 6 4 4 4-4" />
+  <path d="M11 3v6" />
+  <path d="M12.8 20.6A2 2 0 1014 17H2" />
+  <path d="M17.5 9a2.5 2.5 0 112 4H2" />
+  <path d="m8 6 3 3 3-3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('wind-arrow-up','<svg
@@ -52560,10 +55314,10 @@ INSERT INTO "icons" VALUES('wind-arrow-up','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10 2v8" />
-  <path d="M12.8 21.6A2 2 0 1 0 14 18H2" />
-  <path d="M17.5 10a2.5 2.5 0 1 1 2 4H2" />
-  <path d="m6 6 4 -4 4 4" />
+  <path d="M11 3v6" />
+  <path d="M12.8 20.6A2 2 0 1014 17H2" />
+  <path d="M17.5 9a2.5 2.5 0 112 4H2" />
+  <path d="m8 6 3-3 3 3" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('wine','<svg
@@ -52965,7 +55719,7 @@ INSERT INTO "icons" VALUES('zoom-out','<svg
 </svg>
 ');
 CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-INSERT INTO "metadata" VALUES('version','1.73.0');
+INSERT INTO "metadata" VALUES('version','1.84.0');
 CREATE UNIQUE INDEX idx_alias ON icon_aliases(alias);
 CREATE INDEX idx_category ON icon_categories(category, name);
 CREATE INDEX idx_tag ON icon_tags(tag, name);
