@@ -72,18 +72,23 @@ def get_svg_root(svg_string: str) -> ET.Element:
 # --- Test Cases ---
 
 
+# Upstream renames an icon's canonical name again without notice (flip-*-2 went
+# to triangles-centerline-dashed-* and then carets-to-axis-dashed-*), so the
+# canonical is read from the bundled database rather than pinned here.
 @pytest.mark.parametrize(
-    ("alias", "canonical"),
-    [
-        ("album", "square-bookmark"),
-        ("book-marked", "book-bookmark"),
-        ("building-2", "building-complex"),
-        ("flip-horizontal-2", "triangles-centerline-dashed-horizontal"),
-        ("flip-vertical-2", "triangles-centerline-dashed-vertical"),
-    ],
+    "alias",
+    ["album", "book-marked", "building-2", "flip-horizontal-2", "flip-vertical-2"],
 )
-def test_renamed_icons_render_from_bundled_database(alias, canonical, monkeypatch):
+def test_renamed_icons_render_from_bundled_database(alias, monkeypatch):
     bundled_db = Path(core.__file__).parent / "data" / "lucide-icons.db"
+    with contextlib.closing(sqlite3.connect(bundled_db)) as conn:
+        row = conn.execute(
+            "SELECT name FROM icon_aliases WHERE alias = ? AND deprecated = 1",
+            (alias,),
+        ).fetchone()
+    assert row is not None, f"{alias!r} is no longer a deprecated alias upstream"
+    (canonical,) = row
+    assert canonical != alias
     monkeypatch.setattr(db, "get_default_db_path", lambda: bundled_db)
     core.lucide_icon.cache_clear()
     try:
