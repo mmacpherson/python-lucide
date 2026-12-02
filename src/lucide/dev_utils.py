@@ -10,7 +10,7 @@ from datetime import datetime
 from typing import NamedTuple
 
 from .config import DEFAULT_LUCIDE_TAG
-from .db import get_default_db_path
+from .db import get_default_db_path, sqlite_ro_uri
 
 
 class VersionStatus(NamedTuple):
@@ -53,7 +53,7 @@ def get_database_metadata() -> tuple[str | None, datetime | None]:
         return None, None
 
     try:
-        with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as conn:
+        with sqlite3.connect(sqlite_ro_uri(db_path), uri=True) as conn:
             cursor = conn.cursor()
 
             # Check if metadata table exists
@@ -251,7 +251,7 @@ def get_icon_count_from_db(db_path: pathlib.Path | str | None = None) -> int:
         return 0
 
     try:
-        with sqlite3.connect(f"file:{db_path}?mode=ro", uri=True) as conn:
+        with sqlite3.connect(sqlite_ro_uri(db_path), uri=True) as conn:
             cursor = conn.cursor()
             cursor.execute("SELECT COUNT(*) FROM icons")
             result = cursor.fetchone()

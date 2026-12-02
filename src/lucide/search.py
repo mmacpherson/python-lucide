@@ -10,7 +10,9 @@ Requires the ``search`` extra: ``pip install 'python-lucide[search]'``
 import logging
 import os
 import pathlib
+import shutil
 import sqlite3
+import tempfile
 import urllib.request
 from typing import Any, NamedTuple
 
@@ -21,7 +23,9 @@ from .config import (
     SEARCH_DB_SCHEMA_VERSION,
     SEARCH_DB_URL_TEMPLATE,
 )
-from .db import get_db_connection
+from .db import get_db_connection, sqlite_ro_uri
+
+SEARCH_DB_DOWNLOAD_TIMEOUT = 60.0
 
 logger = logging.getLogger(__name__)
 
@@ -87,8 +91,7 @@ def _read_schema_version(path: pathlib.Path) -> int:
     schema 2) and 0 for files that cannot be read as a search DB at all.
     """
     try:
-        uri = f"file:{path}?mode=ro"
-        conn = sqlite3.connect(uri, uri=True)
+        conn = sqlite3.connect(sqlite_ro_uri(path), uri=True)
         try:
             cursor = conn.cursor()
             cursor.execute("SELECT value FROM metadata WHERE key = 'schema_version'")
@@ -98,6 +101,43 @@ def _read_schema_version(path: pathlib.Path) -> int:
             conn.close()
     except (sqlite3.Error, ValueError):
         return 0
+
+
+def _download_search_db(url: str, dest: pathlib.Path) -> None:
+    """Download, validate, and atomically move a search database into place."""
+    with tempfile.NamedTemporaryFile(
+        dir=dest.parent,
+        prefix=f".{dest.name}.",
+        suffix=".tmp",
+        delete=False,
+    ) as tmp:
+        tmp_path = pathlib.Path(tmp.name)
+    try:
+        try:
+            with (
+                urllib.request.urlopen(url, timeout=SEARCH_DB_DOWNLOAD_TIMEOUT) as resp,
+                open(tmp_path, "wb") as out,
+            ):
+                shutil.copyfileobj(resp, out)
+        except Exception as e:
+            raise SearchNotAvailableError(
+                f"Failed to download search database: {e}\n"
+                f"URL: {url}\n"
+                "Build search data locally with: lucide build-search"
+            ) from e
+
+        downloaded_schema = _read_schema_version(tmp_path)
+        if downloaded_schema != SEARCH_DB_SCHEMA_VERSION:
+            raise SearchNotAvailableError(
+                f"Downloaded search database has schema {downloaded_schema}, "
+                f"but this version of python-lucide requires "
+                f"{SEARCH_DB_SCHEMA_VERSION}. The published search data may "
+                "not match this package version yet.\n"
+                "Build search data locally with: lucide build-search"
+            )
+        tmp_path.replace(dest)
+    finally:
+        tmp_path.unlink(missing_ok=True)
 
 
 def _resolve_search_db(*, allow_download: bool = False) -> pathlib.Path | None:
@@ -139,26 +179,7 @@ def _resolve_search_db(*, allow_download: bool = False) -> pathlib.Path | None:
     if allow_download:
         url = SEARCH_DB_URL_TEMPLATE.format(version=version)
         logger.info("Downloading search database from %s", url)
-        try:
-            urllib.request.urlretrieve(url, cached)
-        except Exception as e:
-            if cached.exists():
-                cached.unlink()
-            raise SearchNotAvailableError(
-                f"Failed to download search database: {e}\n"
-                f"URL: {url}\n"
-                "Build search data locally with: lucide build-search"
-            ) from e
-        downloaded_schema = _read_schema_version(cached)
-        if downloaded_schema != SEARCH_DB_SCHEMA_VERSION:
-            cached.unlink()
-            raise SearchNotAvailableError(
-                f"Downloaded search database has schema {downloaded_schema}, "
-                f"but this version of python-lucide requires "
-                f"{SEARCH_DB_SCHEMA_VERSION}. The published search data may "
-                "not match this package version yet.\n"
-                "Build search data locally with: lucide build-search"
-            )
+        _download_search_db(url, cached)
         return cached
 
     return None
@@ -227,8 +248,7 @@ def _load_search_index(model: str) -> dict[str, Any]:
             "Build search data locally with: lucide build-search"
         )
 
-    uri = f"file:{db_path}?mode=ro"
-    conn = sqlite3.connect(uri, uri=True)
+    conn = sqlite3.connect(sqlite_ro_uri(db_path), uri=True)
     try:
         cursor = conn.cursor()
         cursor.execute(
@@ -340,8 +360,7 @@ def get_icon_description(icon_name: str) -> str | None:
         return None
 
     try:
-        uri = f"file:{db_path}?mode=ro"
-        conn = sqlite3.connect(uri, uri=True)
+        conn = sqlite3.connect(sqlite_ro_uri(db_path), uri=True)
         try:
             cursor = conn.cursor()
             cursor.execute(
@@ -367,8 +386,7 @@ def search_available() -> bool:
         return False
 
     try:
-        uri = f"file:{db_path}?mode=ro"
-        conn = sqlite3.connect(uri, uri=True)
+        conn = sqlite3.connect(sqlite_ro_uri(db_path), uri=True)
         try:
             cursor = conn.cursor()
             cursor.execute("SELECT COUNT(*) FROM icon_embeddings")

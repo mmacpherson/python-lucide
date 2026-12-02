@@ -21,4 +21,5 @@ def isolated_search_cache(tmp_path, monkeypatch):
     def _no_network(url, *_args, **_kwargs):
         raise AssertionError(f"unexpected download attempt: {url}")
 
+    monkeypatch.setattr(search.urllib.request, "urlopen", _no_network)
     monkeypatch.setattr(search.urllib.request, "urlretrieve", _no_network)

@@ -1,5 +1,6 @@
 """Tests for the semantic search module."""
 
+import io
 import sqlite3
 from unittest import mock
 
@@ -234,7 +235,7 @@ class TestSearchNotAvailableError:
         with (
             mock.patch.object(
                 search.urllib.request,
-                "urlretrieve",
+                "urlopen",
                 side_effect=Exception("404"),
             ),
             mock.patch.dict("sys.modules", {"fastembed": mock.MagicMock()}),
@@ -242,6 +243,8 @@ class TestSearchNotAvailableError:
             search._embedder_instances[DEFAULT_SEARCH_MODEL_ID] = FakeEmbedder()
             with pytest.raises(search.SearchNotAvailableError):
                 search.search_icons("test")
+            # No partial or temp files left in cache dir
+            assert list((tmp_path / "cache").iterdir()) == []
 
 
 class TestCheckSearchDeps:
@@ -336,21 +339,54 @@ class TestResolveSearchDb:
         monkeypatch.setattr(search, "_get_cache_dir", lambda: cache_dir)
         monkeypatch.setattr(search, "_get_icons_version", lambda: "0.577.0")
 
-        def fake_urlretrieve(_url, dest):
-            conn = sqlite3.connect(dest)
-            conn.execute("CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT)")
-            conn.execute("INSERT INTO metadata VALUES ('version', '0.577.0')")
-            conn.commit()
-            conn.close()
+        v1_db = tmp_path / "v1.db"
+        conn = sqlite3.connect(v1_db)
+        conn.execute("CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT)")
+        conn.execute("INSERT INTO metadata VALUES ('version', '0.577.0')")
+        conn.commit()
+        conn.close()
+        v1_bytes = v1_db.read_bytes()
+
+        def fake_urlopen(_url, *, timeout=None):
+            assert timeout == search.SEARCH_DB_DOWNLOAD_TIMEOUT
+            return io.BytesIO(v1_bytes)
 
         with (
             mock.patch.object(
-                search.urllib.request, "urlretrieve", side_effect=fake_urlretrieve
+                search.urllib.request, "urlopen", side_effect=fake_urlopen
             ),
             pytest.raises(search.SearchNotAvailableError, match="schema"),
         ):
             search._resolve_search_db(allow_download=True)
         assert not (cache_dir / "lucide-search-0.577.0.db").exists()
+        assert list(cache_dir.iterdir()) == []
+
+    def test_valid_download_atomically_populates_cache(
+        self, search_db, tmp_path, monkeypatch
+    ):
+        db_path, _ = search_db
+        monkeypatch.delenv("LUCIDE_SEARCH_DB_PATH", raising=False)
+
+        cache_dir = tmp_path / "cache"
+        cache_dir.mkdir()
+        monkeypatch.setattr(search, "_get_cache_dir", lambda: cache_dir)
+        monkeypatch.setattr(search, "_get_icons_version", lambda: "0.577.0")
+
+        db_bytes = db_path.read_bytes()
+
+        def fake_urlopen(_url, *, timeout=None):
+            assert timeout == search.SEARCH_DB_DOWNLOAD_TIMEOUT
+            return io.BytesIO(db_bytes)
+
+        with mock.patch.object(
+            search.urllib.request, "urlopen", side_effect=fake_urlopen
+        ):
+            result = search._resolve_search_db(allow_download=True)
+
+        expected = cache_dir / "lucide-search-0.577.0.db"
+        assert result == expected
+        assert expected.exists()
+        assert list(cache_dir.iterdir()) == [expected]
 
 
 class TestModelSelection:

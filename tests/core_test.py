@@ -676,3 +676,47 @@ def test_lucide_icon_invalid_svg_from_db_fallback(mock_db_path_fixture):
         assert icon_str_with_class == malformed_svg, (
             "Should return original SVG on parse error with cls"
         )
+
+
+def test_placeholder_svg_escapes_untrusted_inputs():
+    """Placeholder SVG must escape XML metacharacters in name, fallback, and error."""
+    malicious_name = 'x"><script>alert(1)</script><!-- --'
+    malicious_fallback = '<b>&"hi"</b>'
+    malicious_error = "bad -- error -"
+
+    svg = core.create_placeholder_svg(
+        malicious_name,
+        fallback_text=malicious_fallback,
+        error_text=malicious_error,
+    )
+
+    root = get_svg_root(svg)
+    assert root.get("data-missing-icon") == malicious_name
+    assert root.find(SVG_NAMESPACE + "script") is None
+    assert "<script>" not in svg
+    text_el = root.find(SVG_NAMESPACE + "text")
+    assert text_el is not None
+    assert text_el.text == malicious_fallback
+    # Verify XML comment syntax is valid (no '--' inside comment body)
+    comment_end = svg.index("-->")
+    comment_body = svg[4:comment_end]
+    assert "--" not in comment_body
+    assert not comment_body.endswith("-")
+
+
+def test_get_db_connection_handles_special_uri_characters(tmp_path):
+    """Read-only SQLite URI encoding should handle paths containing ? and #."""
+    special_dir = tmp_path / "dir?with#chars"
+    special_dir.mkdir()
+    db_file = special_dir / "icons.db"
+    with contextlib.closing(sqlite3.connect(db_file)) as conn, conn:
+        conn.execute("CREATE TABLE icons (name TEXT PRIMARY KEY, svg TEXT NOT NULL)")
+        conn.execute(
+            "INSERT INTO icons VALUES (?, ?)",
+            ("dot", '<svg xmlns="http://www.w3.org/2000/svg"><circle r="1"/></svg>'),
+        )
+
+    with db.get_db_connection(db_file) as conn:
+        assert conn is not None
+        row = conn.execute("SELECT name FROM icons").fetchone()
+        assert row == ("dot",)

@@ -10,6 +10,7 @@ import logging
 import sqlite3
 import warnings
 import xml.etree.ElementTree as ET
+from xml.sax.saxutils import escape as xml_escape
 
 from .config import DEFAULT_ICON_CACHE_SIZE
 from .db import get_db_connection, get_default_db_path
@@ -258,6 +259,22 @@ def lucide_icon(  # noqa: PLR0917 -- public API; positional arguments are suppor
         return create_placeholder_svg(icon_name, fallback_text, f"Error: {e}")
 
 
+def _escape_xml_attr(value: str) -> str:
+    """Escape a string for safe inclusion inside a double-quoted XML attribute."""
+    return xml_escape(value, {'"': "&quot;", "'": "&apos;"})
+
+
+def _escape_xml_comment(text: str) -> str:
+    """Sanitize text for safe inclusion inside an XML ``<!-- ... -->`` comment."""
+    # XML 1.0 forbids '--' anywhere inside a comment and a trailing '-' before '-->'.
+    sanitized = text
+    while "--" in sanitized:
+        sanitized = sanitized.replace("--", "- -")
+    if sanitized.endswith("-"):
+        sanitized += " "
+    return sanitized
+
+
 def create_placeholder_svg(
     icon_name: str,
     fallback_text: str | None = None,
@@ -273,20 +290,20 @@ def create_placeholder_svg(
     Returns:
         A string containing an SVG placeholder.
     """
-    display_text = fallback_text if fallback_text is not None else icon_name
-    comment = (
-        f"<!-- {error_text} -->"
-        if error_text
-        else f"<!-- Icon '{icon_name}' not found -->"
+    display_text = xml_escape(fallback_text if fallback_text is not None else icon_name)
+    safe_icon_attr = _escape_xml_attr(icon_name)
+    comment_body = _escape_xml_comment(
+        error_text if error_text else f"Icon '{icon_name}' not found"
     )
+    comment = f"<!-- {comment_body} -->"
 
     # Using a more robust SVG structure for the placeholder
     # Ensures it's also parsable by ElementTree for consistency in testing if needed
     return f"""{comment}
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-stroke-linejoin="round" class="lucide lucide-{icon_name} lucide-placeholder"
-data-missing-icon="{icon_name}">
+stroke-linejoin="round" class="lucide lucide-{safe_icon_attr} lucide-placeholder"
+data-missing-icon="{safe_icon_attr}">
   <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
   <text x="12" y="14" text-anchor="middle" font-size="8"
   font-family="sans-serif" fill="currentColor">{display_text}</text>
