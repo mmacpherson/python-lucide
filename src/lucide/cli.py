@@ -541,30 +541,19 @@ def _cmd_build_search(args: argparse.Namespace) -> int:
 def _first_run_downloads(model: str) -> list[str]:
     """Human-readable one-time downloads the next search will trigger.
 
-    Best-effort: peeks at fastembed's model cache and the search-DB cache;
+    Best-effort: peeks at candle-embed's model cache and the search-DB cache;
     any surprise in their layout just means the notice is skipped.
     """
     from .search import search_available  # noqa: PLC0415
 
     pending = []
     try:
-        from fastembed import TextEmbedding  # noqa: PLC0415
-        from fastembed.common.utils import define_cache_dir  # noqa: PLC0415
+        from candle_embed import _cache_root, _safe_cache_dir  # noqa: PLC0415
 
-        fastembed_name = EMBEDDING_MODELS[model].fastembed_model
-        meta = next(
-            m
-            for m in TextEmbedding.list_supported_models()
-            if m["model"] == fastembed_name
-        )
-        hf_repo = (meta.get("sources") or {}).get("hf") or ""
-        size_mb = round(meta["size_in_GB"] * 1000)
-        model_dir = (
-            pathlib.Path(define_cache_dir(None))
-            / f"models--{hf_repo.replace('/', '--')}"
-        )
-        if hf_repo and not model_dir.exists():
-            pending.append(f"embedding model (~{size_mb} MB)")
+        model_repo = EMBEDDING_MODELS[model].fastembed_model
+        model_dir = _safe_cache_dir(_cache_root(), model_repo, "main")
+        if not (model_dir / "model.safetensors").exists():
+            pending.append("embedding model")
     except Exception:
         pass
     if not search_available():

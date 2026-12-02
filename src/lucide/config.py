@@ -4,6 +4,7 @@ This module contains default configuration values used throughout the package.
 """
 
 from dataclasses import dataclass
+from typing import Literal
 
 # Default Lucide tag to use when building the icon database
 DEFAULT_LUCIDE_TAG = "1.84.0"
@@ -48,7 +49,7 @@ class EmbeddingModelConfig:
     dim: int
     fastembed_model: str = ""
     web_model: str = ""
-    pooling: str = "mean"
+    pooling: Literal["mean", "cls"] = "mean"
     web_dtype: str = "fp32"
     query_prefix: str = ""
     document_prefix: str = ""

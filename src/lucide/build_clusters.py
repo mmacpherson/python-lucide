@@ -4,8 +4,8 @@ Uses UMAP for dimensionality reduction, HDBSCAN for density-based
 clustering, and Gemini Flash to generate evocative theme names from
 the icon names in each cluster.
 
-Build-time only — requires ``umap-learn``, ``hdbscan``, and ``plotly``
-(all in the dev dependency group).
+Build-time only — requires ``raso`` and ``plotly`` (both in the dev
+dependency group).
 """
 
 import json
@@ -93,8 +93,7 @@ def discover_clusters(
         Dict with keys: clusters, coords, descriptions.
     """
     import numpy as np  # noqa: PLC0415
-    import umap  # noqa: PLC0415
-    from hdbscan import HDBSCAN  # noqa: PLC0415
+    from raso import HDBSCAN, UMAP  # noqa: PLC0415
 
     conn = sqlite3.connect(sqlite_ro_uri(search_db_path), uri=True)
     rows = conn.execute(
@@ -113,7 +112,7 @@ def discover_clusters(
     logger.info("Loaded %d embeddings (%dd)", len(names), matrix.shape[1])
 
     logger.info("Running UMAP (2D projection)...")
-    reducer = umap.UMAP(
+    reducer = UMAP(
         n_components=2,
         n_neighbors=15,
         min_dist=0.1,

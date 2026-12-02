@@ -256,7 +256,7 @@ class TestMainSubcommands:
         search._embedder_instances[DEFAULT_SEARCH_MODEL_ID] = FakeEmbedder()
         try:
             with (
-                mock.patch.dict("sys.modules", {"fastembed": mock.MagicMock()}),
+                mock.patch.dict("sys.modules", {"candle_embed": mock.MagicMock()}),
                 mock.patch(
                     "sys.argv",
                     ["lucide", "search", "love", "--search-db", str(search_db)],

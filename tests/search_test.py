@@ -122,7 +122,7 @@ class TestSearchIcons:
         monkeypatch.setenv("LUCIDE_SEARCH_DB_PATH", str(db_path))
         monkeypatch.setattr(search, "_get_icons_version", lambda: "0.577.0")
 
-        with mock.patch.dict("sys.modules", {"fastembed": mock.MagicMock()}):
+        with mock.patch.dict("sys.modules", {"candle_embed": mock.MagicMock()}):
             search._embedder_instances[DEFAULT_SEARCH_MODEL_ID] = FakeEmbedder()
 
             results = search.search_icons("love", limit=3)
@@ -139,7 +139,7 @@ class TestSearchIcons:
         monkeypatch.setenv("LUCIDE_SEARCH_DB_PATH", str(db_path))
         monkeypatch.setattr(search, "_get_icons_version", lambda: "0.577.0")
 
-        with mock.patch.dict("sys.modules", {"fastembed": mock.MagicMock()}):
+        with mock.patch.dict("sys.modules", {"candle_embed": mock.MagicMock()}):
             search._embedder_instances[DEFAULT_SEARCH_MODEL_ID] = FakeEmbedder()
 
             results = search.search_icons("test", limit=1)
@@ -152,7 +152,7 @@ class TestSearchIcons:
         monkeypatch.setenv("LUCIDE_SEARCH_DB_PATH", str(db_path))
         monkeypatch.setattr(search, "_get_icons_version", lambda: "0.577.0")
 
-        with mock.patch.dict("sys.modules", {"fastembed": mock.MagicMock()}):
+        with mock.patch.dict("sys.modules", {"candle_embed": mock.MagicMock()}):
             search._embedder_instances[DEFAULT_SEARCH_MODEL_ID] = FakeEmbedder()
 
             # Very high threshold should exclude most results
@@ -166,7 +166,7 @@ class TestSearchIcons:
         monkeypatch.setenv("LUCIDE_SEARCH_DB_PATH", str(db_path))
         monkeypatch.setattr(search, "_get_icons_version", lambda: "0.577.0")
 
-        with mock.patch.dict("sys.modules", {"fastembed": mock.MagicMock()}):
+        with mock.patch.dict("sys.modules", {"candle_embed": mock.MagicMock()}):
             search._embedder_instances[DEFAULT_SEARCH_MODEL_ID] = FakeEmbedder()
 
             results = search.search_icons("heart", limit=3)
@@ -238,7 +238,7 @@ class TestSearchNotAvailableError:
                 "urlopen",
                 side_effect=Exception("404"),
             ),
-            mock.patch.dict("sys.modules", {"fastembed": mock.MagicMock()}),
+            mock.patch.dict("sys.modules", {"candle_embed": mock.MagicMock()}),
         ):
             search._embedder_instances[DEFAULT_SEARCH_MODEL_ID] = FakeEmbedder()
             with pytest.raises(search.SearchNotAvailableError):
@@ -250,7 +250,7 @@ class TestSearchNotAvailableError:
 class TestCheckSearchDeps:
     def test_import_error_message(self):
         with (
-            mock.patch.dict("sys.modules", {"fastembed": None}),
+            mock.patch.dict("sys.modules", {"candle_embed": None}),
             pytest.raises(ImportError, match="python-lucide\\[search\\]"),
         ):
             search._check_search_deps()
@@ -395,7 +395,7 @@ class TestModelSelection:
         monkeypatch.setenv("LUCIDE_SEARCH_DB_PATH", str(db_path))
 
         with (
-            mock.patch.dict("sys.modules", {"fastembed": mock.MagicMock()}),
+            mock.patch.dict("sys.modules", {"candle_embed": mock.MagicMock()}),
             pytest.raises(ValueError, match="Unknown embedding model"),
         ):
             search.search_icons("test", model="not-a-model")
@@ -407,7 +407,7 @@ class TestModelSelection:
         monkeypatch.setenv("LUCIDE_SEARCH_DB_PATH", str(db_path))
         monkeypatch.setattr(search, "_get_icons_version", lambda: "0.577.0")
 
-        with mock.patch.dict("sys.modules", {"fastembed": mock.MagicMock()}):
+        with mock.patch.dict("sys.modules", {"candle_embed": mock.MagicMock()}):
             search._embedder_instances[other] = FakeEmbedder()
             with pytest.raises(search.SearchNotAvailableError, match="no embeddings"):
                 search.search_icons("test", model=other)

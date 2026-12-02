@@ -219,7 +219,7 @@ def export_umap_coords() -> None:
             file=sys.stderr,
         )
     else:
-        import umap  # noqa: PLC0415
+        from raso import UMAP  # noqa: PLC0415
 
         conn = sqlite3.connect(f"file:{SEARCH_DB}?mode=ro", uri=True)
         rows = conn.execute(
@@ -233,7 +233,7 @@ def export_umap_coords() -> None:
         print(f"Loaded {len(names)} embeddings ({matrix.shape[1]}d)", file=sys.stderr)
 
         print("Running UMAP (2D projection)...", file=sys.stderr)
-        reducer = umap.UMAP(
+        reducer = UMAP(
             n_components=2,
             n_neighbors=15,
             min_dist=0.1,

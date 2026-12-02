@@ -50,7 +50,7 @@ class SearchResult(NamedTuple):
 def _check_search_deps() -> None:
     """Raise a clear error if the search extra is not installed."""
     try:
-        import fastembed  # noqa: F401, PLC0415
+        import candle_embed  # noqa: F401, PLC0415
     except ImportError:
         raise ImportError(
             "Semantic search requires the 'search' extra. "
@@ -204,18 +204,16 @@ def _resolve_model(model: str) -> str:
 
 
 def _get_embedder(model: str) -> Any:
-    """Return a cached fastembed TextEmbedding instance for *model*."""
+    """Return a cached candle-embed TextEmbedding instance for *model*."""
     if model not in _embedder_instances:
         _check_search_deps()
-        import warnings  # noqa: PLC0415
+        from candle_embed import TextEmbedding  # noqa: PLC0415
 
-        from fastembed import TextEmbedding  # noqa: PLC0415
-
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", UserWarning)
-            _embedder_instances[model] = TextEmbedding(
-                model_name=EMBEDDING_MODELS[model].fastembed_model
-            )
+        cfg = EMBEDDING_MODELS[model]
+        _embedder_instances[model] = TextEmbedding(
+            model_name=cfg.fastembed_model,
+            pooling=cfg.pooling,
+        )
     return _embedder_instances[model]
 
 
