@@ -48,14 +48,10 @@ help:
 	@echo "  nuke                   A more thorough clean: runs 'clean', 'uv cache clean', and removes $(VENV_DIR)."
 	@echo ""
 
-env: $(VENV_DIR)/pyvenv.cfg
+env:
 	@echo "Installing/updating development dependencies into $(VENV_DIR)..."
-	$(UV_CMD) pip install -e ".[dev]"
+	$(UV_CMD) sync --dev
 	@echo "Development environment ready in $(VENV_DIR)/."
-
-$(VENV_DIR)/pyvenv.cfg:
-	@echo "Creating virtual environment in $(VENV_DIR)/ using $(UV_CMD)..."
-	$(UV_CMD) venv $(VENV_DIR)
 
 lucide-db:
 	@echo "Building Lucide icon database with tag $(TAG) into $(DB_OUTPUT_PATH)..."

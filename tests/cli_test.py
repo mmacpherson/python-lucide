@@ -200,7 +200,9 @@ class TestMainSubcommands:
             assert result == 0
 
     def test_version_subcommand(self):
-        with mock.patch("lucide.dev_utils.print_version_status") as mock_version:
+        with mock.patch(
+            "lucide.dev_utils.print_version_status", return_value=0
+        ) as mock_version:
             with mock.patch("sys.argv", ["lucide", "version"]):
                 result = cli.main()
             mock_version.assert_called_once()
@@ -388,3 +390,10 @@ class TestInlineIcons:
         show, tip = cli._graphics_support()
         assert show is False
         assert "cairo system library" in tip
+
+
+@pytest.mark.parametrize("exit_code", [0, 1])
+def test_cmd_version_propagates_exit_code(exit_code):
+    """`lucide version` should return the exit code from print_version_status()."""
+    with mock.patch("lucide.dev_utils.print_version_status", return_value=exit_code):
+        assert cli._cmd_version(mock.MagicMock()) == exit_code

@@ -809,8 +809,7 @@ def _cmd_version(_args: argparse.Namespace) -> int:
     """Handle ``lucide version``."""
     from .dev_utils import print_version_status  # noqa: PLC0415
 
-    print_version_status()
-    return 0
+    return print_version_status()
 
 
 def _resolve_icons_db(

@@ -25,18 +25,20 @@ jobs:
     # hung a build for hours, so fail fast instead.
     timeout-minutes: 15
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
 
     - name: Set up Python
-      uses: actions/setup-python@v7
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
       with:
         python-version: '3.13'
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v7
+      uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78  # v7.6.0
 
     - name: Install Python dependencies
-      run: uv sync
+      run: uv sync --no-dev
 
       # The web app consumes the released search DB — the same asset pip
       # users download — so browser search scores against byte-identical
@@ -59,7 +61,7 @@ jobs:
           --output src/lucide/data/lucide-search.db
 
     - name: Set up Node
-      uses: actions/setup-node@v7
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7
       with:
         node-version: '22'
         cache: npm
@@ -70,19 +72,19 @@ jobs:
       working-directory: web
 
     - name: Export icon data and embeddings
-      run: uv run python web/scripts/export-data.py
+      run: uv run --no-dev --with numpy python web/scripts/export-data.py
 
     - name: Build Vite app
       run: npm run build
       working-directory: web
 
     - name: Setup Pages
-      uses: actions/configure-pages@v6
+      uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6
 
       # The Vite build is the whole site: the app at the root, plus the
       # /search/ redirect stub from web/public (old PyPI READMEs link there)
     - name: Upload artifact
-      uses: actions/upload-pages-artifact@v5
+      uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5
       with:
         path: web/dist
 
@@ -96,4 +98,4 @@ jobs:
     steps:
     - name: Deploy to GitHub Pages
       id: deployment
-      uses: actions/deploy-pages@v5
+      uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5
