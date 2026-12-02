@@ -3,7 +3,7 @@
 import json
 import sqlite3
 
-import fastembed
+import candle_embed
 import numpy as np
 import pytest
 
@@ -281,8 +281,8 @@ class _FakeTextEmbedding:
 
 @pytest.fixture
 def fake_fastembed(monkeypatch):
-    """Replace fastembed's TextEmbedding with the offline fake."""
-    monkeypatch.setattr(fastembed, "TextEmbedding", _FakeTextEmbedding)
+    """Replace candle_embed's TextEmbedding with the offline fake."""
+    monkeypatch.setattr(candle_embed, "TextEmbedding", _FakeTextEmbedding)
     return _FakeTextEmbedding
 
 

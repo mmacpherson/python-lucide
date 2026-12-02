@@ -2,12 +2,20 @@
 
 import json
 import pathlib
+import sqlite3
 
+import numpy as np
 from pydantic_ai.messages import ModelMessage, ModelResponse, TextPart, ToolCallPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 from pydantic_ai.models.test import TestModel
 
-from lucide.build_clusters import MAX_THEME_LENGTH, _sanitize_theme, name_clusters
+from lucide.build_clusters import (
+    MAX_THEME_LENGTH,
+    _sanitize_theme,
+    discover_clusters,
+    name_clusters,
+)
+from lucide.config import DEFAULT_SEARCH_MODEL_ID
 
 CLUSTERS_JSON = (
     pathlib.Path(__file__).parent.parent
@@ -105,3 +113,40 @@ class TestShippedClusterData:
             if "\n" in cluster["theme"] or len(cluster["theme"]) > MAX_THEME_LENGTH
         }
         assert not offenders, f"Clusters with leaked/invalid themes: {offenders}"
+
+
+class TestDiscoverClusters:
+    def test_discovers_clusters_with_raso(self, tmp_path):
+        db_path = tmp_path / "search.db"
+        rng = np.random.default_rng(0)
+        centers = [
+            np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float32),
+            np.array([0.0, 1.0, 0.0, 0.0], dtype=np.float32),
+        ]
+        conn = sqlite3.connect(db_path)
+        conn.execute(
+            "CREATE TABLE icon_embeddings (name TEXT, model TEXT, embedding BLOB)"
+        )
+        conn.execute("CREATE TABLE icon_descriptions (name TEXT, description TEXT)")
+        for group_idx, center in enumerate(centers):
+            for i in range(12):
+                name = f"icon-{group_idx}-{i:02d}"
+                vec = (center + rng.normal(0.0, 0.02, size=4)).astype(np.float32)
+                conn.execute(
+                    "INSERT INTO icon_embeddings VALUES (?, ?, ?)",
+                    (name, DEFAULT_SEARCH_MODEL_ID, vec.tobytes()),
+                )
+                conn.execute(
+                    "INSERT INTO icon_descriptions VALUES (?, ?)",
+                    (name, f"Description for {name}"),
+                )
+        conn.commit()
+        conn.close()
+
+        result = discover_clusters(db_path, min_cluster_size=5)
+
+        assert len(result["coords"]) == 24
+        assert len(result["descriptions"]) == 24
+        real_clusters = {k: v for k, v in result["clusters"].items() if k != "-1"}
+        assert len(real_clusters) >= 1
+        assert sum(len(v["icons"]) for v in result["clusters"].values()) == 24

@@ -664,10 +664,10 @@ def build_search_db(
         verbose: Verbose logging.
     """
     try:
-        from fastembed import TextEmbedding  # noqa: PLC0415
+        from candle_embed import TextEmbedding  # noqa: PLC0415
     except ImportError:
         raise ImportError(
-            "fastembed is required to build the search database. "
+            "candle-embed is required to build the search database. "
             "Install with: pip install 'python-lucide[search]'"
         ) from None
 
@@ -711,7 +711,10 @@ def build_search_db(
     embeddings: dict[str, dict[str, object]] = {}
     for model_id, model_cfg in EMBEDDING_MODELS.items():
         texts = [f"{model_cfg.document_prefix}{t}" for t in base_texts]
-        embedder = TextEmbedding(model_name=model_cfg.fastembed_model)
+        embedder = TextEmbedding(
+            model_name=model_cfg.fastembed_model,
+            pooling=model_cfg.pooling,
+        )
         vecs = list(embedder.embed(texts))
         embeddings[model_id] = dict(zip(ordered_names, vecs, strict=True))
         logger.info(
