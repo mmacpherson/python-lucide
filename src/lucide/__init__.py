@@ -4,7 +4,12 @@ This package provides utilities for creating, accessing, and using Lucide
 icons from a SQLite database.
 """
 
-__version__ = "0.1.0"
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    __version__ = version("python-lucide")
+except PackageNotFoundError:  # pragma: no cover -- uninstalled source checkout
+    __version__ = "0.0.0+unknown"
 
 from .core import create_placeholder_svg, get_icon_list, lucide_icon
 from .db import get_db_connection, get_default_db_path

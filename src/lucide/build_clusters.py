@@ -192,7 +192,7 @@ def name_clusters(
         model,
         output_type=ClusterTheme,
         instructions=NAMING_INSTRUCTIONS,
-        output_retries=3,
+        retries=3,
     )
 
     clusters = data["clusters"]

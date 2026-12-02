@@ -1,5 +1,7 @@
 # ruff: noqa: ARG001
 import contextlib
+import importlib.metadata
+import importlib.resources
 import re
 import sqlite3
 import warnings
@@ -9,6 +11,7 @@ from unittest import mock
 
 import pytest
 
+import lucide
 from lucide import core, db  # Import db to patch its members
 from lucide.config import DEFAULT_ICON_CACHE_SIZE
 
@@ -720,3 +723,13 @@ def test_get_db_connection_handles_special_uri_characters(tmp_path):
         assert conn is not None
         row = conn.execute("SELECT name FROM icons").fetchone()
         assert row == ("dot",)
+
+
+def test_package_version_matches_metadata():
+    """__version__ should stay in sync with installed package metadata."""
+    assert lucide.__version__ == importlib.metadata.version("python-lucide")
+
+
+def test_py_typed_marker_present():
+    """PEP 561 py.typed marker should be packaged with lucide."""
+    assert importlib.resources.files("lucide").joinpath("py.typed").is_file()

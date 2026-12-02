@@ -2161,7 +2161,7 @@ dev = [
     { name = "numba", specifier = ">=0.60" },
     { name = "plotly", specifier = ">=5.0.0" },
     { name = "pre-commit", specifier = ">=3.0.0" },
-    { name = "pydantic-ai-slim", extras = ["google"], specifier = ">=1.0.0,<2" },
+    { name = "pydantic-ai-slim", extras = ["google"], specifier = ">=1.0.0" },
     { name = "pytest", specifier = ">=7.0.0" },
     { name = "pytest-cov", specifier = ">=4.0.0" },
     { name = "ruff", specifier = ">=0.1.0" },
