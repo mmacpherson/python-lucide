@@ -34,6 +34,7 @@ from .config import (
     EMBEDDING_MODELS,
     SEARCH_DB_SCHEMA_VERSION,
 )
+from .db import sqlite_ro_uri
 
 logger = logging.getLogger(__name__)
 
@@ -359,7 +360,7 @@ def generate_descriptions(  # noqa: PLR0913, PLR0915
         )
 
     # Read version and icon names from the main DB
-    main_conn = sqlite3.connect(f"file:{main_db_path}?mode=ro", uri=True)
+    main_conn = sqlite3.connect(sqlite_ro_uri(main_db_path), uri=True)
     try:
         all_names = [
             row[0]
@@ -404,7 +405,7 @@ def generate_descriptions(  # noqa: PLR0913, PLR0915
     logger.info("Generating descriptions for %d icons", len(names))
 
     # Read SVG content from the main DB
-    main_conn = sqlite3.connect(f"file:{main_db_path}?mode=ro", uri=True)
+    main_conn = sqlite3.connect(sqlite_ro_uri(main_db_path), uri=True)
     svgs: dict[str, str] = {}
     try:
         for name in names:

@@ -57,6 +57,11 @@ def get_default_db_path() -> pathlib.Path | None:
     return pathlib.Path.cwd() / "lucide-icons.db"
 
 
+def sqlite_ro_uri(db_path: pathlib.Path | str) -> str:
+    """Build a read-only SQLite file URI that safely encodes path characters."""
+    return f"{pathlib.Path(db_path).resolve().as_uri()}?mode=ro"
+
+
 @contextlib.contextmanager
 def get_db_connection(
     db_path: pathlib.Path | str | None = None,
@@ -92,8 +97,7 @@ def get_db_connection(
             return
 
         # Read-only connection
-        uri = f"file:{db_path}?mode=ro"
-        conn = sqlite3.connect(uri, uri=True)
+        conn = sqlite3.connect(sqlite_ro_uri(db_path), uri=True)
         yield conn
     except sqlite3.Error as e:
         logger.error(f"Database connection error: {e}")

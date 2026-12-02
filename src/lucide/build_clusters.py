@@ -20,6 +20,7 @@ from pydantic_ai import Agent
 from pydantic_ai.models import Model
 
 from .config import DEFAULT_SEARCH_MODEL_ID
+from .db import sqlite_ro_uri
 
 logger = logging.getLogger(__name__)
 
@@ -95,7 +96,7 @@ def discover_clusters(
     import umap  # noqa: PLC0415
     from hdbscan import HDBSCAN  # noqa: PLC0415
 
-    conn = sqlite3.connect(f"file:{search_db_path}?mode=ro", uri=True)
+    conn = sqlite3.connect(sqlite_ro_uri(search_db_path), uri=True)
     rows = conn.execute(
         "SELECT e.name, e.embedding, d.description "
         "FROM icon_embeddings e "
