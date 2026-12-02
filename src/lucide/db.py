@@ -31,8 +31,8 @@ def get_default_db_path() -> pathlib.Path | None:
     """Determines the default path for the Lucide icons database.
 
     The function looks for the database in the following locations (in order):
-    1. The path specified in the LUCIDE_PY_DB_PATH environment variable
-    2. In the package data directory (if installed with the 'db' extra)
+    1. The path specified in the LUCIDE_DB_PATH environment variable
+    2. In the package data directory
     3. In the current working directory
 
     Returns:

@@ -22,7 +22,6 @@ import sys
 from pathlib import Path
 
 import numpy as np
-import umap
 
 from lucide.config import DEFAULT_SEARCH_MODEL_ID, EMBEDDING_MODELS
 
@@ -220,6 +219,8 @@ def export_umap_coords() -> None:
             file=sys.stderr,
         )
     else:
+        import umap  # noqa: PLC0415
+
         conn = sqlite3.connect(f"file:{SEARCH_DB}?mode=ro", uri=True)
         rows = conn.execute(
             "SELECT name, embedding FROM icon_embeddings WHERE model = ? ORDER BY name",
