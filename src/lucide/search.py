@@ -7,12 +7,14 @@ on first use and cached locally.
 Requires the ``search`` extra: ``pip install 'python-lucide[search]'``
 """
 
+import importlib.metadata
 import logging
 import os
 import pathlib
 import shutil
 import sqlite3
 import tempfile
+import time
 import urllib.request
 from typing import Any, NamedTuple
 
@@ -20,6 +22,7 @@ from .config import (
     DEFAULT_LUCIDE_TAG,
     DEFAULT_SEARCH_MODEL_ID,
     EMBEDDING_MODELS,
+    SEARCH_DB_CACHE_RETENTION_DAYS,
     SEARCH_DB_SCHEMA_VERSION,
     SEARCH_DB_URL_TEMPLATE,
 )
@@ -166,11 +169,24 @@ def _validate_explicit_search_db(
     return path
 
 
-def _cached_search_db_path(version: str) -> pathlib.Path:
-    return (
-        _get_cache_dir()
-        / f"lucide-search-{version}-schema{SEARCH_DB_SCHEMA_VERSION}.db"
-    )
+def _get_package_version() -> str | None:
+    """The installed python-lucide version, or None when not installed."""
+    try:
+        return importlib.metadata.version("python-lucide")
+    except importlib.metadata.PackageNotFoundError:
+        return None
+
+
+def _cached_search_db_path(package_version: str) -> pathlib.Path:
+    return _get_cache_dir() / f"lucide-search-{package_version}.db"
+
+
+def _prune_cached_search_dbs(keep: pathlib.Path) -> None:
+    """Delete cached search DBs for other versions that have aged out."""
+    cutoff = time.time() - SEARCH_DB_CACHE_RETENTION_DAYS * 86400
+    for path in keep.parent.glob("lucide-search-*.db"):
+        if path != keep and path.stat().st_mtime < cutoff:
+            path.unlink(missing_ok=True)
 
 
 def _resolve_search_db(
@@ -187,7 +203,8 @@ def _resolve_search_db(
     An explicit path (1 or 2) must exist and carry this package's schema;
     it never falls through to the cache or a download. A cached file whose
     self-declared schema doesn't match (e.g. corrupted) is deleted and
-    re-downloaded.
+    re-downloaded. The cache and the download are keyed by the installed
+    python-lucide version, so an upgrade always gets the data built for it.
 
     Args:
         db_path: Explicit search database to use.
@@ -210,8 +227,18 @@ def _resolve_search_db(
             pathlib.Path(env_path), "LUCIDE_SEARCH_DB_PATH"
         )
 
-    version = _get_icons_version()
-    cached = _cached_search_db_path(version)
+    package_version = _get_package_version()
+    if package_version is None:
+        if allow_download:
+            raise SearchNotAvailableError(
+                "python-lucide is not installed as a package, so there is no "
+                "published search database to download for it. Set "
+                "LUCIDE_SEARCH_DB_PATH to a search database, or install "
+                "python-lucide[search]."
+            )
+        return None
+
+    cached = _cached_search_db_path(package_version)
     if cached.exists():
         if _read_schema_version(cached) == SEARCH_DB_SCHEMA_VERSION:
             return cached
@@ -219,10 +246,11 @@ def _resolve_search_db(
 
     if allow_download:
         url = SEARCH_DB_URL_TEMPLATE.format(
-            version=version, schema=SEARCH_DB_SCHEMA_VERSION
+            version=_get_icons_version(), package=package_version
         )
         logger.info("Downloading search database from %s", url)
         _download_search_db(url, cached)
+        _prune_cached_search_dbs(keep=cached)
         return cached
 
     return None

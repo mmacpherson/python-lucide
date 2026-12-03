@@ -95,18 +95,27 @@ jobs:
             --title "Search data for Lucide v${LUCIDE_VERSION}" \
             --notes "Pre-built semantic search database for Lucide icons v${LUCIDE_VERSION}. Downloaded automatically by \`python-lucide[search]\` on first use."
 
-        # Asset names must match config.SEARCH_DB_URL_TEMPLATE. Keying by
-        # schema lets packages on different schemas share a Lucide version;
-        # --clobber only ever replaces a DB of the same schema.
-        mkdir -p release-assets
-        cp "$SEARCH_DB" "release-assets/lucide-search-schema${SCHEMA}.db"
-        # python-lucide <= 0.5.15 downloads the unkeyed name and only reads
-        # schema 2, so that name stays reserved for schema-2 builds.
-        if [ "$SCHEMA" = "2" ]; then
-          cp "$SEARCH_DB" release-assets/lucide-search.db
+        # The asset name must match config.SEARCH_DB_URL_TEMPLATE: one per
+        # package version, never replaced, so a package always downloads the
+        # data built with it. A re-run of this job for the same tag finds its
+        # asset already there and leaves it.
+        ASSET="lucide-search-${GITHUB_REF_NAME#v}.db"
+        if gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' | grep -qxF "$ASSET"; then
+          echo "::notice::${RELEASE_TAG} already has ${ASSET}; leaving it in place"
+        else
+          cp "$SEARCH_DB" "$ASSET"
+          gh release upload "$RELEASE_TAG" "$ASSET"
+          echo "✅ Uploaded ${ASSET} to ${RELEASE_TAG}"
         fi
-        gh release upload "$RELEASE_TAG" release-assets/*.db --clobber
-        echo "✅ Uploaded $(ls release-assets | paste -sd' ') to ${RELEASE_TAG}"
+
+        # python-lucide <= 0.5.15 downloads the unkeyed name and only reads
+        # schema 2. That alias follows the newest schema-2 build, which is
+        # the only way those versions ever receive corrected data.
+        if [ "$SCHEMA" = "2" ]; then
+          cp "$SEARCH_DB" lucide-search.db
+          gh release upload "$RELEASE_TAG" lucide-search.db --clobber
+          echo "✅ Updated the lucide-search.db alias on ${RELEASE_TAG}"
+        fi
 
   publish:
     name: Publish to PyPI

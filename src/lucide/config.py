@@ -88,16 +88,23 @@ DEFAULT_SEARCH_MODEL_ID = "bge-small"
 DEFAULT_VLM_MODEL = "gemini-2.5-flash-lite"
 
 # Bumped when the search DB layout changes incompatibly (v2: multi-model
-# embeddings keyed by (name, model)). Recorded in the DB metadata, and part of
-# both the release asset name and the local cache filename, so packages on
-# different schemas never fetch or reuse each other's search DB.
+# embeddings keyed by (name, model)). Recorded in the DB metadata and checked
+# on every search DB the package opens.
 SEARCH_DB_SCHEMA_VERSION = 2
 
 # URL template for downloading pre-built search data. {version} is the Lucide
-# icon-set version (e.g. "1.84.0"), {schema} is SEARCH_DB_SCHEMA_VERSION.
-# Releases also carry the schema-2 DB as plain "lucide-search.db", the name
-# python-lucide 0.5.15 and earlier download.
+# icon-set version (e.g. "1.84.0") and {package} is the python-lucide version
+# (e.g. "0.5.16"). Each package release publishes its own asset, which is
+# never replaced: several package releases share one Lucide version, and a
+# shared asset meant corrected data never reached anyone who had cached the
+# earlier file. Releases also carry the schema-2 DB as plain
+# "lucide-search.db", the name python-lucide 0.5.15 and earlier download.
 SEARCH_DB_URL_TEMPLATE = (
     "https://github.com/mmacpherson/python-lucide/releases/download/"
-    "search-v{version}/lucide-search-schema{schema}.db"
+    "search-v{version}/lucide-search-{package}.db"
 )
+
+# Cached search DBs for other package versions are deleted once they are this
+# old, so an environment on another version isn't made to re-download at
+# every switch.
+SEARCH_DB_CACHE_RETENTION_DAYS = 30

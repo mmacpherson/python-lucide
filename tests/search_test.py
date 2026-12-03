@@ -2,7 +2,9 @@
 
 import contextlib
 import io
+import os
 import sqlite3
+import time
 from unittest import mock
 
 import numpy as np
@@ -16,14 +18,16 @@ from lucide.config import (
 )
 
 DIM = EMBEDDING_MODELS[DEFAULT_SEARCH_MODEL_ID].dim
-CACHED_NAME = f"lucide-search-0.577.0-schema{SEARCH_DB_SCHEMA_VERSION}.db"
+PACKAGE_VERSION = "9.9.9"
+CACHED_NAME = f"lucide-search-{PACKAGE_VERSION}.db"
 
 # --- Fixtures ---
 
 
 @pytest.fixture(autouse=True)
-def _reset_search_caches():
-    """Clear module-level caches between tests."""
+def _reset_search_caches(monkeypatch):
+    """Clear module-level caches between tests and pin the package version."""
+    monkeypatch.setattr(search, "_get_package_version", lambda: PACKAGE_VERSION)
     search._embedder_instances.clear()
     search._search_indexes.clear()
     yield
@@ -405,8 +409,49 @@ class TestResolveSearchDb:
         assert list(cache_dir.iterdir()) == [expected]
         assert urls == [
             "https://github.com/mmacpherson/python-lucide/releases/download/"
-            f"search-v0.577.0/lucide-search-schema{SEARCH_DB_SCHEMA_VERSION}.db"
+            f"search-v0.577.0/lucide-search-{PACKAGE_VERSION}.db"
         ]
+
+    def test_download_prunes_only_aged_out_other_versions(
+        self, search_db, tmp_path, monkeypatch
+    ):
+        db_path, _ = search_db
+        monkeypatch.delenv("LUCIDE_SEARCH_DB_PATH", raising=False)
+        cache_dir = tmp_path / "cache"
+        cache_dir.mkdir()
+        monkeypatch.setattr(search, "_get_cache_dir", lambda: cache_dir)
+        monkeypatch.setattr(search, "_get_icons_version", lambda: "0.577.0")
+
+        aged = cache_dir / "lucide-search-1.84.0-schema2.db"
+        recent = cache_dir / "lucide-search-9.9.8.db"
+        unrelated = cache_dir / "notes.txt"
+        for path in (aged, recent, unrelated):
+            path.write_bytes(b"x")
+        long_ago = time.time() - 31 * 86400
+        os.utime(aged, (long_ago, long_ago))
+        os.utime(unrelated, (long_ago, long_ago))
+
+        with mock.patch.object(
+            search.urllib.request,
+            "urlopen",
+            side_effect=lambda *_a, **_k: io.BytesIO(db_path.read_bytes()),
+        ):
+            search._resolve_search_db(allow_download=True)
+
+        assert {p.name for p in cache_dir.iterdir()} == {
+            CACHED_NAME,
+            recent.name,
+            unrelated.name,
+        }
+
+    def test_uninstalled_package_has_nothing_to_download(self, tmp_path, monkeypatch):
+        monkeypatch.delenv("LUCIDE_SEARCH_DB_PATH", raising=False)
+        monkeypatch.setattr(search, "_get_cache_dir", lambda: tmp_path)
+        monkeypatch.setattr(search, "_get_package_version", lambda: None)
+
+        assert search._resolve_search_db() is None
+        with pytest.raises(search.SearchNotAvailableError, match="not installed"):
+            search._resolve_search_db(allow_download=True)
 
     @pytest.mark.parametrize("via", ["argument", "env"])
     def test_explicit_missing_path_raises_without_fallback(

@@ -465,7 +465,8 @@ map.
 4. **Automatic publishing**: The `release.yml` workflow checks that the tag
    matches `pyproject.toml` and is on main, runs CI on the tagged commit,
    publishes that build to PyPI using trusted publishing, creates the GitHub
-   Release, and attaches the rebuilt search database to its `search-v*` release.
+   Release, and attaches the search database built for that package version to
+   the Lucide version's `search-v*` release.
    It then redeploys the web app, which shows the data of the latest release
    rather than whatever is on main.
 
