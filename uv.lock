@@ -1622,7 +1622,7 @@ wheels = [
 
 [[package]]
 name = "python-lucide"
-version = "0.5.14"
+version = "0.5.15"
 source = { editable = "." }
 
 [package.optional-dependencies]
