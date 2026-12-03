@@ -5,6 +5,8 @@ UV_CMD := uv
 PRE_COMMIT_CMD := $(UV_CMD) run pre-commit
 PYTEST_CMD := $(UV_CMD) run pytest
 LUCIDE_CMD := $(UV_CMD) run lucide
+# Maintainer-only search-data pipeline (dev-only package, not in the wheel)
+LUCIDE_DATA_CMD := $(UV_CMD) run python -m lucide_data
 
 # Get default Lucide tag from the package's config.py
 PYTHON_CMD_FOR_TAG := $(UV_CMD) run python -c "from lucide.config import DEFAULT_LUCIDE_TAG; print(DEFAULT_LUCIDE_TAG)"
@@ -17,7 +19,7 @@ DESCRIPTIONS_JSONL := src/lucide/data/gemini-icon-descriptions.jsonl
 VENV_DIR := .venv
 
 # Phony targets prevent conflicts with files of the same name.
-.PHONY: help default env lucide-db restore-db describe build-search cluster search-data lucide-db-full test install-hooks run-hooks-all-files check-lucide-version clean nuke
+.PHONY: help default env lucide-db restore-db describe build-search recluster data-check search-data lucide-db-full test install-hooks run-hooks-all-files check-lucide-version clean nuke
 
 # Default target
 default: help
@@ -34,10 +36,11 @@ help:
 	@echo "                         Uses TAG=$(TAG). Default TAG is read from src/lucide/config.py (currently $(DEFAULT_LUCIDE_TAG))."
 	@echo "                         Example: make lucide-db TAG=0.520.0"
 	@echo "  restore-db             Restore SQLite from the checked-in SQL without downloading icons."
-	@echo "  describe               Generate icon descriptions via VLM (requires GEMINI_API_KEY)."
-	@echo "  build-search           Build search SQLite DB from descriptions JSONL."
-	@echo "  cluster                Regenerate semantic clusters from the search DB (requires GEMINI_API_KEY)."
-	@echo "  search-data            Run describe + build-search + cluster, then rebuild with fresh clusters."
+	@echo "  describe               Describe new/stale icons via VLM (paid: needs ALLOW_PAID=1 and GEMINI_API_KEY; dry run otherwise)."
+	@echo "  build-search           Embed descriptions, place new icons on the map, build the search DB (free)."
+	@echo "  recluster              Re-fit the cluster layout and rename clusters (paid: ALLOW_PAID=1)."
+	@echo "  data-check             Report missing/stale/legacy descriptions and layout coverage (read-only)."
+	@echo "  search-data            Run describe + build-search."
 	@echo "  lucide-db-full         Build icons database + search data."
 	@echo "  test                   Run tests using pytest."
 	@echo "  install-hooks          Install pre-commit hooks."
@@ -63,24 +66,39 @@ lucide-db:
 restore-db:
 	$(UV_CMD) run python build_support.py restore
 
+# Paid steps (describe, recluster) only run with ALLOW_PAID=1; without it,
+# describe reports what it would do and recluster refuses.
+ALLOW_PAID ?=
+PAID_FLAG := $(if $(ALLOW_PAID),--allow-paid,)
+
 describe:
 	@echo "Generating icon descriptions..."
-	$(LUCIDE_CMD) describe --icons-db $(DB_OUTPUT_PATH) -o $(DESCRIPTIONS_JSONL) -v
+	$(LUCIDE_DATA_CMD) describe --icons-db $(DB_OUTPUT_PATH) --descriptions-file $(DESCRIPTIONS_JSONL) $(PAID_FLAG) -v
 
 CLUSTERS_JSON := src/lucide/data/lucide-icon-clusters.json
 
+DATA_PATHS := --icons-db $(DB_OUTPUT_PATH) --descriptions-file $(DESCRIPTIONS_JSONL) --clusters-file $(CLUSTERS_JSON)
+
+# Embeds once, places icons new since the last fit into the existing map
+# (free), and writes the search DB.
 build-search:
 	@echo "Building search DB from descriptions..."
-	$(LUCIDE_CMD) build-search --descriptions-file $(DESCRIPTIONS_JSONL) --clusters-file $(CLUSTERS_JSON) --icons-db $(DB_OUTPUT_PATH) -o $(SEARCH_DB_OUTPUT_PATH) -v
+	$(LUCIDE_DATA_CMD) build-search $(DATA_PATHS) -o $(SEARCH_DB_OUTPUT_PATH) -v
 
-cluster:
-	@echo "Discovering and naming semantic clusters..."
-	$(LUCIDE_CMD) cluster --search-db $(SEARCH_DB_OUTPUT_PATH) -o $(CLUSTERS_JSON) -v
+# Full re-fit and rename of every cluster (paid naming). A deliberate step,
+# not part of the weekly update.
+# Extra flags, e.g. RECLUSTER_FLAGS="--summary-json summary.json"
+RECLUSTER_FLAGS ?=
+recluster:
+	@echo "Re-fitting and renaming semantic clusters..."
+	$(LUCIDE_DATA_CMD) cluster $(DATA_PATHS) -o $(SEARCH_DB_OUTPUT_PATH) $(PAID_FLAG) $(RECLUSTER_FLAGS) -v
 
-# build-search runs twice: clustering needs the embeddings from the first
-# pass, then the DB is rebuilt so it carries the refreshed cluster data.
-search-data: describe build-search cluster
-	@$(MAKE) build-search
+# Strict by default (the release gate); CHECK_FLAGS=--report-only to only report
+CHECK_FLAGS ?=
+data-check:
+	$(LUCIDE_DATA_CMD) data check $(DATA_PATHS) --search-db $(SEARCH_DB_OUTPUT_PATH) $(CHECK_FLAGS)
+
+search-data: describe build-search
 
 lucide-db-full: lucide-db search-data
 

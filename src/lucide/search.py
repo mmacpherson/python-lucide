@@ -125,7 +125,8 @@ def _download_search_db(url: str, dest: pathlib.Path) -> None:
             raise SearchNotAvailableError(
                 f"Failed to download search database: {e}\n"
                 f"URL: {url}\n"
-                "Build search data locally with: lucide build-search"
+                "Check your connection and try again, or point"
+                " LUCIDE_SEARCH_DB_PATH at a downloaded copy of that file."
             ) from e
 
         downloaded_schema = _read_schema_version(tmp_path)
@@ -135,7 +136,8 @@ def _download_search_db(url: str, dest: pathlib.Path) -> None:
                 f"but this version of python-lucide requires "
                 f"{SEARCH_DB_SCHEMA_VERSION}. The published search data may "
                 "not match this package version yet.\n"
-                "Build search data locally with: lucide build-search"
+                "Upgrade python-lucide (pip install -U 'python-lucide[search]'),"
+                " or try again after the next release."
             )
         tmp_path.replace(dest)
     finally:
@@ -158,7 +160,8 @@ def _validate_explicit_search_db(
         raise SearchNotAvailableError(
             f"{label} has schema {schema}, but "
             f"this version of python-lucide requires {SEARCH_DB_SCHEMA_VERSION}. "
-            "Rebuild it with: lucide build-search"
+            "Use a search database published for this version, or unset the"
+            " path to download the matching one."
         )
     return path
 
@@ -279,8 +282,8 @@ def _load_search_index(model: str, db_path: PathArg | None = None) -> dict[str, 
     resolved = _resolve_search_db(db_path, allow_download=True)
     if resolved is None:
         raise SearchNotAvailableError(
-            "Search database not found. "
-            "Build search data locally with: lucide build-search"
+            "Search database not found and could not be downloaded."
+            " Try again, or set LUCIDE_SEARCH_DB_PATH to a local copy."
         )
     key = (model, str(resolved.resolve()), resolved.stat().st_mtime_ns)
     cached_index = _search_indexes.get(key)

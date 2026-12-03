@@ -8,8 +8,16 @@ import os
 import pathlib
 import sqlite3
 from collections.abc import Generator
+from typing import TypedDict
 
 logger = logging.getLogger(__name__)
+
+
+class IconMetadata(TypedDict):
+    """Resolved Lucide tags and categories for one icon."""
+
+    tags: list[str]
+    categories: list[str]
 
 
 def get_default_db_path() -> pathlib.Path:
@@ -83,3 +91,39 @@ def get_db_connection(
 
     with contextlib.closing(conn):
         yield conn
+
+
+def read_icon_metadata(icons_db_path: pathlib.Path) -> dict[str, IconMetadata]:
+    """Read every icon's resolved tags and categories from the icons database.
+
+    The icons DB is the single source for this metadata: ``lucide db`` has
+    already expanded Lucide's ``$extends:``/``$group:`` markers, which the raw
+    JSON sidecars still contain. The DB stores no ordering, so both lists are
+    sorted to keep prompts and embedding text deterministic.
+
+    Args:
+        icons_db_path: The icons database.
+
+    Returns:
+        Map of icon name to its tags and categories (empty lists when the
+        icon has none).
+    """
+    conn = sqlite3.connect(sqlite_ro_uri(icons_db_path), uri=True)
+    try:
+        metadata: dict[str, IconMetadata] = {
+            name: {"tags": [], "categories": []}
+            for (name,) in conn.execute("SELECT name FROM icons")
+        }
+        for name, tag in conn.execute(
+            "SELECT name, tag FROM icon_tags ORDER BY name, tag"
+        ):
+            if name in metadata:
+                metadata[name]["tags"].append(tag)
+        for name, category in conn.execute(
+            "SELECT name, category FROM icon_categories ORDER BY name, category"
+        ):
+            if name in metadata:
+                metadata[name]["categories"].append(category)
+    finally:
+        conn.close()
+    return metadata

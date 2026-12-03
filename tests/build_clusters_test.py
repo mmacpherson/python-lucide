@@ -2,20 +2,26 @@
 
 import json
 import pathlib
-import sqlite3
 
 import numpy as np
+import pytest
 from pydantic_ai.messages import ModelMessage, ModelResponse, TextPart, ToolCallPart
 from pydantic_ai.models.function import AgentInfo, FunctionModel
 from pydantic_ai.models.test import TestModel
 
-from lucide.build_clusters import (
+from lucide_data.build_clusters import (
     MAX_THEME_LENGTH,
+    PlacementError,
     _sanitize_theme,
     discover_clusters,
+    fit_matrix_path,
+    load_clusters,
     name_clusters,
+    place_icons,
+    placeholder_clusters,
+    save_clusters,
+    theme_changes,
 )
-from lucide.config import DEFAULT_SEARCH_MODEL_ID
 
 CLUSTERS_JSON = (
     pathlib.Path(__file__).parent.parent
@@ -115,38 +121,152 @@ class TestShippedClusterData:
         assert not offenders, f"Clusters with leaked/invalid themes: {offenders}"
 
 
+def _groups(n_groups=3, per_group=30, dim=8, seed=0, noise=0.03):
+    """Well-separated synthetic embeddings: one tight group per axis."""
+    rng = np.random.default_rng(seed)
+    names, rows = [], []
+    for g in range(n_groups):
+        center = np.zeros(dim)
+        center[g] = 1.0
+        for i in range(per_group):
+            names.append(f"g{g}-{i:02d}")
+            rows.append(center + rng.normal(0.0, noise, size=dim))
+    return names, np.array(rows, dtype=np.float32)
+
+
+def _near(group, n, seed=1, dim=8):
+    rng = np.random.default_rng(seed)
+    center = np.zeros(dim)
+    center[group] = 1.0
+    return [center + rng.normal(0.0, 0.03, size=dim) for _ in range(n)]
+
+
+def _cluster_of(data, name):
+    return next(cid for cid, c in data["clusters"].items() if name in c["icons"])
+
+
+@pytest.fixture
+def fitted(tmp_path):
+    names, matrix = _groups()
+    data = discover_clusters(names, matrix, {n: n for n in names})
+    for cid, cluster in data["clusters"].items():
+        cluster["theme"] = "Unclustered" if cid == "-1" else f"Theme {cid}"
+    path = tmp_path / "lucide-icon-clusters.json"
+    save_clusters(data, path)
+    return path, names, matrix
+
+
 class TestDiscoverClusters:
-    def test_discovers_clusters_with_raso(self, tmp_path):
-        db_path = tmp_path / "search.db"
-        rng = np.random.default_rng(0)
-        centers = [
-            np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float32),
-            np.array([0.0, 1.0, 0.0, 0.0], dtype=np.float32),
+    def test_finds_the_groups_in_memory(self):
+        names, matrix = _groups()
+        result = discover_clusters(names, matrix, {n: n for n in names})
+
+        assert set(result["coords"]) == set(names)
+        assert result["fit"]["icons"] == names
+        assert result["placed"] == []
+        real = {k: set(v["icons"]) for k, v in result["clusters"].items() if k != "-1"}
+        assert len(real) == 3
+        for g in range(3):
+            assert {f"g{g}-{i:02d}" for i in range(30)} in real.values()
+
+    def test_save_and_load_round_trip_the_fit(self, fitted):
+        path, _names, matrix = fitted
+        assert fit_matrix_path(path).exists()
+        data = load_clusters(path)
+        assert data["fit_matrix"].dtype == np.float16
+        assert np.array_equal(data["fit_matrix"], matrix.astype(np.float16))
+        assert "descriptions" not in json.loads(path.read_text())
+
+
+class TestPlaceIcons:
+    def test_new_icons_join_their_neighbours_cluster(self, fitted):
+        path, names, matrix = fitted
+        data = load_clusters(path)
+        before = {cid: list(c["icons"]) for cid, c in data["clusters"].items()}
+        new_names = ["new-a", "new-b"]
+        all_names = names + new_names
+        all_matrix = np.vstack([matrix, *_near(1, 1), *_near(2, 1, seed=2)])
+
+        placed = place_icons(data, all_names, all_matrix)
+
+        assert placed == new_names
+        assert data["placed"] == new_names
+        assert _cluster_of(data, "new-a") == _cluster_of(data, "g1-00")
+        assert _cluster_of(data, "new-b") == _cluster_of(data, "g2-00")
+        assert set(data["coords"]) == set(all_names)
+        # Nothing else moved or changed cluster
+        for cid, icons in before.items():
+            assert set(icons) <= set(data["clusters"][cid]["icons"])
+
+    def test_removed_icons_drop_out(self, fitted):
+        path, names, matrix = fitted
+        data = load_clusters(path)
+        keep = [n for n in names if not n.startswith("g0-")]
+        rows = [names.index(n) for n in keep]
+
+        assert place_icons(data, keep, matrix[rows]) == []
+        members = {n for c in data["clusters"].values() for n in c["icons"]}
+        assert members == set(keep) == set(data["coords"])
+
+    def test_nothing_new_needs_no_fit(self, fitted):
+        path, names, matrix = fitted
+        data = load_clusters(path)
+        del data["fit"], data["fit_matrix"]
+        assert place_icons(data, names, matrix) == []
+
+    def test_new_icons_without_a_stored_fit_are_refused(self, fitted):
+        path, names, matrix = fitted
+        data = load_clusters(path)
+        del data["fit"], data["fit_matrix"]
+        with pytest.raises(PlacementError, match="no stored fit"):
+            place_icons(data, [*names, "new"], np.vstack([matrix, *_near(0, 1)]))
+
+    def test_layout_that_no_longer_refits_is_refused(self, fitted):
+        path, names, matrix = fitted
+        data = load_clusters(path)
+        data["coords"]["g0-00"] = [99.0, 99.0]
+        with pytest.raises(PlacementError, match="moved icons"):
+            place_icons(data, [*names, "new"], np.vstack([matrix, *_near(0, 1)]))
+
+
+class TestReclusterSummaries:
+    def test_placeholders(self):
+        data = {
+            "clusters": {
+                "-1": {"icons": [], "theme": "Unclustered"},
+                "0": {"icons": ["a"], "theme": "Cluster 0"},
+                "1": {"icons": ["b"], "theme": "Real Name"},
+            }
+        }
+        assert placeholder_clusters(data) == ["0"]
+
+    def test_theme_changes_match_by_overlap(self):
+        old = {
+            "clusters": {
+                "0": {"icons": ["a", "b", "c"], "theme": "Old A"},
+                "1": {"icons": ["x", "y"], "theme": "Old X"},
+            }
+        }
+        new = {
+            "clusters": {
+                "5": {"icons": ["a", "b", "d"], "theme": "New A"},
+                "6": {"icons": ["q"], "theme": "Brand New"},
+                "-1": {"icons": ["x"], "theme": "Unclustered"},
+            }
+        }
+        assert theme_changes(old, new) == [
+            {
+                "cluster": 5,
+                "size": 3,
+                "theme": "New A",
+                "previous_theme": "Old A",
+                "overlap": 0.5,
+            },
+            {
+                "cluster": 6,
+                "size": 1,
+                "theme": "Brand New",
+                "previous_theme": None,
+                "overlap": 0.0,
+            },
         ]
-        conn = sqlite3.connect(db_path)
-        conn.execute(
-            "CREATE TABLE icon_embeddings (name TEXT, model TEXT, embedding BLOB)"
-        )
-        conn.execute("CREATE TABLE icon_descriptions (name TEXT, description TEXT)")
-        for group_idx, center in enumerate(centers):
-            for i in range(12):
-                name = f"icon-{group_idx}-{i:02d}"
-                vec = (center + rng.normal(0.0, 0.02, size=4)).astype(np.float32)
-                conn.execute(
-                    "INSERT INTO icon_embeddings VALUES (?, ?, ?)",
-                    (name, DEFAULT_SEARCH_MODEL_ID, vec.tobytes()),
-                )
-                conn.execute(
-                    "INSERT INTO icon_descriptions VALUES (?, ?)",
-                    (name, f"Description for {name}"),
-                )
-        conn.commit()
-        conn.close()
-
-        result = discover_clusters(db_path, min_cluster_size=5)
-
-        assert len(result["coords"]) == 24
-        assert len(result["descriptions"]) == 24
-        real_clusters = {k: v for k, v in result["clusters"].items() if k != "-1"}
-        assert len(real_clusters) >= 1
-        assert sum(len(v["icons"]) for v in result["clusters"].values()) == 24

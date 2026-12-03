@@ -2,23 +2,26 @@
 
 import contextlib
 import email.message
+import hashlib
 import io
 import json
+import re
 import sqlite3
 import urllib.error
-from typing import ClassVar
+from typing import Any, ClassVar
+from unittest import mock
 
 import candle_embed
 import numpy as np
 import pytest
 
-from lucide import build_search, cli
-from lucide.build_search import IconMetadata
 from lucide.config import (
     DEFAULT_VLM_MODEL,
     EMBEDDING_MODELS,
     SEARCH_DB_SCHEMA_VERSION,
 )
+from lucide.db import IconMetadata, read_icon_metadata
+from lucide_data import build_search, cli
 
 # --- Fixtures ---
 
@@ -27,6 +30,46 @@ ICON_METADATA: dict[str, IconMetadata] = {
     "star": {"tags": ["favorite", "rating"], "categories": ["social"]},
     "circle": {"tags": [], "categories": []},
 }
+
+
+def _svg(body: str) -> str:
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"'
+        ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'
+        f"{body}</svg>"
+    )
+
+
+ICON_SVGS = {
+    "heart": _svg('<path d="M12 21 3 12a5 5 0 0 1 9-6 5 5 0 0 1 9 6z"/>'),
+    "star": _svg(
+        '<polygon points="12 2 15 9 22 9 16 14 18 21 12 17 6 21 8 14 2 9 9 9"/>'
+    ),
+    "circle": _svg('<circle cx="12" cy="12" r="10"/>'),
+}
+
+
+def _current_record(name: str, **overrides) -> Any:
+    """A record generated from the fixture icon's current inputs."""
+    inputs = build_search.description_inputs({name: ICON_SVGS[name]})
+    record = {
+        "name": name,
+        "description": f"A {name} icon for testing",
+        "model": inputs[name].model,
+        "prompt_template_hash": inputs[name].prompt_template_hash,
+        "render_recipe": inputs[name].render_recipe,
+        "svg_sha256": inputs[name].svg_sha256,
+        "provenance": "verified",
+        "lucide_version": "0.577.0",
+        **ICON_METADATA[name],
+        "timestamp": "2026-03-25T00:00:00+00:00",
+    }
+    record.update(overrides)
+    return record
+
+
+def _write_jsonl(path, records) -> None:
+    path.write_text("".join(json.dumps(r) + "\n" for r in records))
 
 
 @pytest.fixture
@@ -53,12 +96,7 @@ def main_db(tmp_path):
             [(name, c) for c in reversed(meta["categories"])],
         )
 
-    xmlns = "http://www.w3.org/2000/svg"
-    for name in ("heart", "star", "circle"):
-        svg = (
-            f'<svg xmlns="{xmlns}" width="24" height="24" viewBox="0 0 24 24">'
-            f"<circle cx='12' cy='12' r='10'></circle></svg>"
-        )
+    for name, svg in ICON_SVGS.items():
         cursor.execute("INSERT INTO icons VALUES (?, ?)", (name, svg))
 
     conn.commit()
@@ -80,19 +118,8 @@ def jsonl_path(tmp_path):
 
 @pytest.fixture
 def sample_jsonl(jsonl_path):
-    """Create a JSONL file with sample descriptions."""
-    for name in ("heart", "star", "circle"):
-        record = {
-            "name": name,
-            "description": f"A {name} icon for testing",
-            "model": DEFAULT_VLM_MODEL,
-            "prompt_template_hash": build_search._PROMPT_TEMPLATE_HASH,
-            "lucide_version": "0.577.0",
-            **ICON_METADATA[name],
-            "timestamp": "2026-03-25T00:00:00+00:00",
-        }
-        with open(jsonl_path, "a") as f:
-            f.write(json.dumps(record) + "\n")
+    """Create a JSONL file with current descriptions for every fixture icon."""
+    _write_jsonl(jsonl_path, [_current_record(n) for n in ("heart", "star", "circle")])
     return jsonl_path
 
 
@@ -133,7 +160,7 @@ class TestEnsureSearchTables:
 
 class TestReadIconMetadata:
     def test_reads_sorted_tags_and_categories_from_icons_db(self, main_db):
-        assert build_search.read_icon_metadata(main_db) == ICON_METADATA
+        assert read_icon_metadata(main_db) == ICON_METADATA
 
     def test_metadata_line(self):
         line = build_search._format_metadata_line(ICON_METADATA["heart"])
@@ -143,33 +170,108 @@ class TestReadIconMetadata:
         assert build_search._format_metadata_line(ICON_METADATA["circle"]) == ""
 
 
-class TestIsDescriptionCurrent:
-    def _record(self, **overrides):
-        return {
-            "name": "heart",
-            "description": "d",
-            "model": DEFAULT_VLM_MODEL,
-            "prompt_template_hash": build_search._PROMPT_TEMPLATE_HASH,
-            **ICON_METADATA["heart"],
-            **overrides,
-        }
+class TestSvgSha256:
+    def test_shape(self):
+        digest = build_search.svg_sha256(ICON_SVGS["circle"])
+        assert len(digest) == 16
+        assert set(digest) <= set("0123456789abcdef")
+
+    def test_any_edit_changes_it(self):
+        moved = ICON_SVGS["circle"].replace('cx="12"', 'cx="12.5"')
+        assert build_search.svg_sha256(moved) != build_search.svg_sha256(
+            ICON_SVGS["circle"]
+        )
+
+    def test_needs_no_renderer(self):
+        with mock.patch.dict("sys.modules", {"cairosvg": None, "cairocffi": None}):
+            assert build_search.description_inputs(ICON_SVGS)
+
+
+class TestDescriptionStatus:
+    def _status(self, record, svg=None):
+        name = record["name"] if record else "heart"
+        inputs = build_search.description_inputs({name: svg or ICON_SVGS[name]})
+        return build_search.description_status(record, inputs[name])
 
     def test_current(self):
-        record = self._record(tags=["love", "emotion"])  # order is ignored
-        assert build_search.is_description_current(record, ICON_METADATA["heart"])
+        assert self._status(_current_record("heart")) == "current"
+
+    def test_missing(self):
+        assert self._status(None) == "missing"
 
     @pytest.mark.parametrize(
         "overrides",
         [
-            {"prompt_template_hash": "0ld"},
-            {"model": "older-model"},
-            {"tags": ["love", "emotion", "$group:feeling"]},
-            {"categories": ["social"]},
+            # Tag, category and Lucide version edits don't touch the picture
+            # or the prompt template, so the description stands
+            {"tags": ["completely", "different"]},
+            {"categories": []},
+            {"lucide_version": "9.9.9"},
+            # Aliases are not a description input at all; listed for the
+            # record that renaming an alias cannot reach description_status
+        ],
+    )
+    def test_metadata_edits_do_not_invalidate(self, overrides):
+        assert self._status(_current_record("heart", **overrides)) == "current"
+
+    @pytest.mark.parametrize(
+        "overrides",
+        [
+            {"prompt_template_hash": "0ld-pr0mpt"},
+            {"model": "an-older-vlm"},
+            {"render_recipe": "cairosvg-48px/v0"},
+            {"tags": ["love", "$group:feeling"]},
+            {"categories": ["$extends:heart-pulse"]},
         ],
     )
     def test_stale(self, overrides):
-        record = self._record(**overrides)
-        assert not build_search.is_description_current(record, ICON_METADATA["heart"])
+        assert self._status(_current_record("heart", **overrides)) == "stale"
+
+    def test_redrawn_icon_is_stale(self):
+        redrawn = ICON_SVGS["circle"].replace('r="10"', 'r="6"')
+        assert self._status(_current_record("circle"), svg=redrawn) == "stale"
+
+    def test_legacy_record_is_accepted_but_marked(self):
+        legacy = _current_record("heart")
+        for key in ("render_recipe", "svg_sha256", "provenance"):
+            del legacy[key]
+        inputs = build_search.description_inputs({"heart": ICON_SVGS["heart"]})
+        migrated = build_search._migrate_legacy(legacy, inputs["heart"])
+        assert migrated["provenance"] == "legacy"
+        assert build_search.description_status(migrated, inputs["heart"]) == "legacy"
+
+    def test_legacy_with_directives_is_stale(self):
+        legacy = _current_record("heart", provenance="legacy", tags=["$group:love"])
+        assert self._status(legacy) == "stale"
+
+
+class TestCompactDescriptions:
+    def test_folds_duplicates_drops_removed_and_sorts(self, jsonl_path):
+        legacy_star = _current_record("star")
+        for key in ("render_recipe", "svg_sha256", "provenance"):
+            del legacy_star[key]
+        _write_jsonl(
+            jsonl_path,
+            [
+                _current_record("star", description="old"),
+                _current_record("heart"),
+                {"name": "gone", "description": "an icon removed upstream"},
+                legacy_star,
+            ],
+        )
+        inputs = build_search.description_inputs(
+            {n: ICON_SVGS[n] for n in ("heart", "star")}
+        )
+
+        assert build_search.compact_descriptions(jsonl_path, inputs) == 2
+
+        lines = [json.loads(line) for line in jsonl_path.read_text().splitlines()]
+        assert [r["name"] for r in lines] == ["heart", "star"]
+        # The last record per name wins, and ones without an SVG hash become legacy
+        assert lines[1]["description"] == "A star icon for testing"
+        assert lines[1]["provenance"] == "legacy"
+        assert lines[1]["svg_sha256"] == inputs["star"].svg_sha256
+        assert not list(jsonl_path.parent.glob(".*.tmp"))
 
 
 class TestLoadDescriptionsJsonl:
@@ -199,11 +301,6 @@ class TestGenerateDescriptions:
             return "Description for icon"
 
         monkeypatch.setattr(build_search, "_call_gemini", fake_gemini)
-        monkeypatch.setattr(
-            build_search,
-            "_render_svg_to_png",
-            lambda svg, **kw: b"\x89PNG fake data",
-        )
 
         count = build_search.generate_descriptions(
             main_db,
@@ -228,11 +325,6 @@ class TestGenerateDescriptions:
             "_call_gemini",
             lambda prompt, image, key, **kw: "New description",
         )
-        monkeypatch.setattr(
-            build_search,
-            "_render_svg_to_png",
-            lambda svg, **kw: b"\x89PNG fake data",
-        )
 
         # sample_jsonl already has heart, star, circle
         count = build_search.generate_descriptions(
@@ -248,6 +340,7 @@ class TestGenerateDescriptions:
         [
             ("prompt_template_hash", "0ld-pr0mpt-hash"),
             ("tags", ["$extends:love-heart"]),
+            ("svg_sha256", "0" * 16),
         ],
     )
     def test_incremental_regenerates_stale_records(
@@ -264,11 +357,6 @@ class TestGenerateDescriptions:
             "_call_gemini",
             lambda prompt, image, key, **kw: "Regenerated description",
         )
-        monkeypatch.setattr(
-            build_search,
-            "_render_svg_to_png",
-            lambda svg, **kw: b"\x89PNG fake data",
-        )
 
         count = build_search.generate_descriptions(
             main_db,
@@ -280,17 +368,29 @@ class TestGenerateDescriptions:
 
         records = build_search.load_descriptions_jsonl(sample_jsonl)
         assert records["heart"]["description"] == "Regenerated description"
-        assert build_search.is_description_current(
-            records["heart"], ICON_METADATA["heart"]
+        assert records["heart"]["provenance"] == "verified"
+        assert (
+            build_search.description_status(
+                records["heart"],
+                build_search.description_inputs({"heart": ICON_SVGS["heart"]})["heart"],
+            )
+            == "current"
         )
+        # Compacted: one line per icon, sorted
+        names = [
+            json.loads(line)["name"] for line in sample_jsonl.read_text().splitlines()
+        ]
+        assert names == ["circle", "heart", "star"]
         assert records["star"]["description"] == "A star icon for testing"
 
 
 class _FakeTextEmbedding:
     """Stand-in for candle-embed so tests stay offline and fast.
 
-    Vectors are deterministic per (model, text) so identical inputs embed
-    identically across calls.
+    Vectors are deterministic per (model, text) across processes (``hash``
+    is salted per process, so it can't seed them), and texts mentioning
+    ``icon-NN`` land near one of four axes by NN, so clustering tests get
+    real, stable clusters rather than noise.
     """
 
     texts_seen: ClassVar[list[str]] = []
@@ -306,9 +406,15 @@ class _FakeTextEmbedding:
     def embed(self, texts):
         for text in texts:
             _FakeTextEmbedding.texts_seen.append(text)
-            seed = abs(hash((self.model_name, text))) % (2**32)
-            rng = np.random.default_rng(seed)
-            yield rng.standard_normal(self.dim).astype(np.float32)
+            digest = hashlib.sha256(f"{self.model_name}\0{text}".encode()).digest()
+            rng = np.random.default_rng(int.from_bytes(digest[:8], "little"))
+            group = re.search(r"icon-(\d+)", text)
+            if group is None:
+                yield rng.standard_normal(self.dim).astype(np.float32)
+                continue
+            center = np.zeros(self.dim)
+            center[int(group.group(1)) % 4] = 1.0
+            yield (center + rng.normal(0.0, 0.03, self.dim)).astype(np.float32)
 
 
 @pytest.fixture
@@ -331,6 +437,7 @@ def sample_clusters(tmp_path):
             "1": {"icons": ["circle"], "theme": "Shapes"},
             "-1": {"icons": [], "theme": "Unclustered"},
         },
+        "coords": {"heart": [0.1, 0.2], "star": [0.3, 0.4], "circle": [0.5, 0.6]},
         "generated_at": "2026-03-26T00:00:00+00:00",
         "naming_model": "test",
     }
@@ -404,7 +511,7 @@ class TestBuildSearchDb:
 
     @pytest.mark.usefixtures("fake_embedder")
     def test_embedding_text_uses_icons_db_metadata(
-        self, sample_jsonl, search_db, sample_clusters, main_db, caplog
+        self, sample_jsonl, search_db, sample_clusters, main_db
     ):
         records = build_search.load_descriptions_jsonl(sample_jsonl)
         records["heart"]["tags"] = ["$group:feeling", "stale-tag"]
@@ -421,7 +528,6 @@ class TestBuildSearchDb:
             assert "Tags: emotion, love. Categories: emoji, social." in text
             assert "$" not in text
             assert "stale-tag" not in text
-        assert "1 descriptions were generated from a different" in caplog.text
 
     @pytest.mark.usefixtures("fake_embedder")
     def test_skips_descriptions_for_icons_not_in_db(
@@ -468,25 +574,124 @@ class TestVerifySearchDb:
         )
         return search_db
 
-    def test_accepts_fresh_build(self, built, main_db):
-        build_search.verify_search_db(built, main_db)
+    def test_accepts_fresh_build(self, built, main_db, sample_clusters):
+        build_search.verify_search_db(built, main_db, sample_clusters)
 
-    def test_missing_file(self, search_db, main_db):
+    def test_rejects_icons_without_descriptions(
+        self, sample_jsonl, search_db, sample_clusters, main_db
+    ):
+        # An icon update landed without GEMINI_API_KEY: "star" has no
+        # description, so the search DB silently omits it
+        records = build_search.load_descriptions_jsonl(sample_jsonl)
+        del records["star"]
+        sample_jsonl.write_text("".join(json.dumps(r) + "\n" for r in records.values()))
+        build_search.build_search_db(
+            sample_jsonl, search_db, sample_clusters, icons_db_path=main_db
+        )
+        with pytest.raises(ValueError, match="1 icons without a description: star"):
+            build_search.verify_search_db(search_db, main_db, sample_clusters)
+
+    def test_missing_file(self, search_db, main_db, sample_clusters):
         with pytest.raises(ValueError, match="not built"):
-            build_search.verify_search_db(search_db, main_db)
+            build_search.verify_search_db(search_db, main_db, sample_clusters)
 
-    def test_reports_every_problem(self, built, main_db):
+    def test_reports_every_problem(self, built, main_db, sample_clusters):
         with contextlib.closing(sqlite3.connect(built)) as conn, conn:
             conn.execute("UPDATE metadata SET value = '1' WHERE key = 'schema_version'")
             conn.execute("UPDATE metadata SET value = '0.1.0' WHERE key = 'version'")
             conn.execute("DELETE FROM icon_embeddings WHERE name = 'heart'")
         with pytest.raises(ValueError) as excinfo:
-            build_search.verify_search_db(built, main_db)
+            build_search.verify_search_db(built, main_db, sample_clusters)
         message = str(excinfo.value)
         assert "schema_version is '1'" in message
         assert "Lucide version is '0.1.0'" in message
         for model_id in EMBEDDING_MODELS:
-            assert f"{model_id}: 2 embeddings for 3 descriptions" in message
+            assert f"{model_id}: 1 icons without an embedding: heart" in message
+
+    def test_rejects_bad_vectors(self, built, main_db, sample_clusters):
+        with contextlib.closing(sqlite3.connect(built)) as conn, conn:
+            conn.execute(
+                "UPDATE icon_embeddings SET embedding = ? WHERE name = 'star'",
+                (np.full(3, np.nan, dtype=np.float32).tobytes(),),
+            )
+        with pytest.raises(ValueError, match="wrong size or not finite: star"):
+            build_search.verify_search_db(built, main_db, sample_clusters)
+
+    def test_rejects_cluster_rows_out_of_step_with_file(
+        self, built, main_db, sample_clusters
+    ):
+        with contextlib.closing(sqlite3.connect(built)) as conn, conn:
+            conn.execute(
+                "UPDATE icon_clusters SET theme = 'Renamed' WHERE name = 'star'"
+            )
+        with pytest.raises(ValueError, match="does not match the clusters file"):
+            build_search.verify_search_db(built, main_db, sample_clusters)
+
+
+class TestClusterLayoutProblems:
+    ICONS = frozenset({"heart", "star", "circle"})
+
+    def _layout(self, **overrides):
+        data = {
+            "clusters": {
+                "0": {"icons": ["heart", "star"], "theme": "Love"},
+                "-1": {"icons": ["circle"], "theme": "Unclustered"},
+            },
+            "coords": {"heart": [0.0, 1.0], "star": [1.0, 0.0], "circle": [2, 2]},
+        }
+        data.update(overrides)
+        return data
+
+    def test_noise_counts_as_coverage(self):
+        assert (
+            build_search.cluster_layout_problems(self._layout(), set(self.ICONS)) == []
+        )
+
+    @pytest.mark.parametrize(
+        ("overrides", "message"),
+        [
+            (
+                {"clusters": {"0": {"icons": ["heart", "star"], "theme": "Love"}}},
+                "1 icons in no cluster (not even noise): circle",
+            ),
+            (
+                {
+                    "clusters": {
+                        "0": {"icons": ["heart", "star", "circle"], "theme": "Love"},
+                        "-1": {"icons": ["circle"], "theme": "Unclustered"},
+                    }
+                },
+                "1 icons in several clusters: circle",
+            ),
+            (
+                {
+                    "clusters": {
+                        "0": {"icons": ["heart", "star", "circle"], "theme": " "}
+                    }
+                },
+                "cluster 0 has no theme",
+            ),
+            (
+                {"coords": {"heart": [0.0, 1.0], "star": [1.0, 0.0]}},
+                "1 icons without map coordinates: circle",
+            ),
+            (
+                {
+                    "coords": {
+                        "heart": [0.0],
+                        "star": [1.0, None],
+                        "circle": [float("inf"), 0],
+                    }
+                },
+                "3 malformed coordinates",
+            ),
+        ],
+    )
+    def test_reports(self, overrides, message):
+        problems = build_search.cluster_layout_problems(
+            self._layout(**overrides), set(self.ICONS)
+        )
+        assert any(message in p for p in problems), problems
 
 
 def _gemini_ok(text="A described icon"):
@@ -575,9 +780,6 @@ class TestDescribeFailures:
             "_call_gemini",
             lambda prompt, _image, _key, **_kw: None if '"star"' in prompt else "ok",
         )
-        monkeypatch.setattr(
-            build_search, "_render_svg_to_png", lambda svg, **kw: b"png"
-        )
 
         with pytest.raises(build_search.DescriptionsIncompleteError) as excinfo:
             build_search.generate_descriptions(main_db, jsonl_path, api_key="k")
@@ -591,12 +793,185 @@ class TestDescribeFailures:
             "circle",
         }
 
+    def test_partial_failure_still_compacts(self, main_db, sample_jsonl, monkeypatch):
+        # heart and star are stale and get regenerated (appended); star fails
+        records = build_search.load_descriptions_jsonl(sample_jsonl)
+        for name in ("heart", "star"):
+            records[name]["model"] = "an-older-vlm"
+        _write_jsonl(sample_jsonl, records.values())
+        monkeypatch.setattr(
+            build_search,
+            "_call_gemini",
+            lambda prompt, _image, _key, **_kw: None if '"star"' in prompt else "new",
+        )
+
+        with pytest.raises(build_search.DescriptionsIncompleteError):
+            build_search.generate_descriptions(main_db, sample_jsonl, api_key="k")
+
+        names = [
+            json.loads(line)["name"] for line in sample_jsonl.read_text().splitlines()
+        ]
+        assert names == ["circle", "heart", "star"]
+
     def test_cli_describe_exits_nonzero(self, main_db, jsonl_path, monkeypatch):
         monkeypatch.setattr(build_search, "_call_gemini", lambda *_args, **_kw: None)
-        monkeypatch.setattr(
-            build_search, "_render_svg_to_png", lambda svg, **kw: b"png"
-        )
         monkeypatch.setenv("GEMINI_API_KEY", "k")
-        argv = ["lucide", "describe", "--icons-db", str(main_db), "-o", str(jsonl_path)]
-        monkeypatch.setattr("sys.argv", argv)
-        assert cli.main() == 1
+        argv = [
+            "describe",
+            "--icons-db",
+            str(main_db),
+            "-o",
+            str(jsonl_path),
+            "--allow-paid",
+        ]
+        assert cli.main(argv) == 1
+
+
+@pytest.fixture
+def data_dir(tmp_path, fake_embedder):
+    """A 40-icon data directory with a current description for each icon."""
+    del fake_embedder  # requested for its patch only
+    db = tmp_path / "lucide-icons.db"
+    svgs = {
+        f"icon-{i:02d}": _svg(
+            f'<circle cx="{4 + i % 8 * 2}" cy="{4 + i // 8 * 4}" r="3"/>'
+        )
+        for i in range(40)
+    }
+    with contextlib.closing(sqlite3.connect(db)) as conn, conn:
+        conn.execute("CREATE TABLE icons (name TEXT PRIMARY KEY, svg TEXT NOT NULL)")
+        conn.execute("CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT)")
+        conn.execute("INSERT INTO metadata VALUES ('version', '1.0.0')")
+        conn.execute("CREATE TABLE icon_tags (name TEXT, tag TEXT)")
+        conn.execute("CREATE TABLE icon_categories (name TEXT, category TEXT)")
+        conn.executemany("INSERT INTO icons VALUES (?, ?)", svgs.items())
+    inputs = build_search.description_inputs(svgs)
+    _write_jsonl(
+        tmp_path / "gemini-icon-descriptions.jsonl",
+        [
+            {
+                **_current_record("circle"),
+                "name": n,
+                "description": f"Icon number {n}",
+                "svg_sha256": inputs[n].svg_sha256,
+                "tags": [],
+                "categories": [],
+            }
+            for n in svgs
+        ],
+    )
+    return tmp_path
+
+
+def _run(*argv):
+    return cli.main(list(argv))
+
+
+def _name_all(data, **_kwargs):
+    for cid, cluster in data["clusters"].items():
+        cluster["theme"] = "Unclustered" if cid == "-1" else f"Theme {cid}"
+    return data
+
+
+class TestSearchDataCommands:
+    def _paths(self, d):
+        return ["--icons-db", str(d / "lucide-icons.db")]
+
+    def test_describe_is_a_dry_run_without_allow_paid(
+        self, data_dir, monkeypatch, capsys
+    ):
+        def no_gemini(*_args, **_kwargs):
+            raise AssertionError("Gemini must not be called")
+
+        monkeypatch.setattr(build_search, "_call_gemini", no_gemini)
+        assert _run("describe", *self._paths(data_dir)) == 0
+        out = capsys.readouterr().out
+        assert "40 current" in out
+        assert "Would describe 0 icons" in out
+
+    def test_cluster_refuses_without_allow_paid(self, data_dir):
+        assert _run("cluster", *self._paths(data_dir)) == 2
+
+    def test_refit_then_weekly_placement(self, data_dir, monkeypatch):
+        monkeypatch.setattr("lucide_data.build_clusters.name_clusters", _name_all)
+        summary = data_dir / "summary.json"
+        assert (
+            _run(
+                "cluster",
+                *self._paths(data_dir),
+                "--allow-paid",
+                "--summary-json",
+                str(summary),
+            )
+            == 0
+        )
+        report = json.loads(summary.read_text())
+        assert report["placeholders"] == []
+        assert {"clusters", "unclustered", "changes"} <= report.keys()
+        assert (data_dir / "lucide-icon-clusters-fit.npy").exists()
+        assert _run("data", "check", *self._paths(data_dir)) == 0
+
+        # A weekly update adds an icon: it is described, then placed for free
+        svg = _svg('<circle cx="9" cy="9" r="3"/>')
+        icons_db = data_dir / "lucide-icons.db"
+        with contextlib.closing(sqlite3.connect(icons_db)) as conn, conn:
+            conn.execute("INSERT INTO icons VALUES ('icon-new', ?)", (svg,))
+        inputs = build_search.description_inputs({"icon-new": svg})
+        with open(data_dir / "gemini-icon-descriptions.jsonl", "a") as f:
+            record = {
+                **_current_record("circle"),
+                "name": "icon-new",
+                "svg_sha256": inputs["icon-new"].svg_sha256,
+            }
+            f.write(json.dumps(record) + "\n")
+        fit_before = (data_dir / "lucide-icon-clusters-fit.npy").read_bytes()
+
+        assert _run("build-search", *self._paths(data_dir)) == 0
+
+        layout = json.loads((data_dir / "lucide-icon-clusters.json").read_text())
+        assert layout["placed"] == ["icon-new"]
+        assert "icon-new" in layout["coords"]
+        assert (data_dir / "lucide-icon-clusters-fit.npy").read_bytes() == fit_before
+        search_db = data_dir / "lucide-search.db"
+        assert (
+            _run(
+                "data",
+                "check",
+                *self._paths(data_dir),
+                "--search-db",
+                str(search_db),
+            )
+            == 0
+        )
+
+    def test_cluster_exits_1_on_placeholder_names(self, data_dir, monkeypatch):
+        def placeholders(data, **_kwargs):
+            for cid, cluster in data["clusters"].items():
+                cluster["theme"] = "Unclustered" if cid == "-1" else f"Cluster {cid}"
+            return data
+
+        monkeypatch.setattr("lucide_data.build_clusters.name_clusters", placeholders)
+        assert _run("cluster", *self._paths(data_dir), "--allow-paid") == 1
+
+    def test_data_check_exit_status(self, data_dir, monkeypatch, capsys):
+        monkeypatch.setattr("lucide_data.build_clusters.name_clusters", _name_all)
+        assert _run("cluster", *self._paths(data_dir), "--allow-paid") == 0
+        jsonl = data_dir / "gemini-icon-descriptions.jsonl"
+        records = build_search.load_descriptions_jsonl(jsonl)
+        del records["icon-03"]
+        records["icon-04"]["model"] = "an-older-vlm"
+        _write_jsonl(jsonl, records.values())
+        capsys.readouterr()
+
+        assert _run("data", "check", *self._paths(data_dir)) == 1
+        out = capsys.readouterr().out
+        assert "1 missing descriptions: icon-03" in out
+        assert "1 stale descriptions: icon-04" in out
+
+        assert _run("data", "check", *self._paths(data_dir), "--report-only") == 0
+        capsys.readouterr()
+        _run("data", "check", *self._paths(data_dir), "--json")
+        report = json.loads(capsys.readouterr().out)
+        assert report["descriptions"]["missing"] == 1
+        assert report["descriptions"]["stale"] == 1
+        assert report["layout_fitted"] is True

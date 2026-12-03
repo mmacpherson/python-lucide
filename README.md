@@ -331,12 +331,13 @@ print(icons[:5])  # ['activity', 'airplay', 'alarm-check', ...]
 | `lucide search` | Find icons by meaning (needs the `search` extra) |
 | `lucide db` | Build an icon database from a Lucide release |
 | `lucide version` | Check for Lucide version updates |
-| `lucide describe` | Generate icon descriptions with Gemini (maintainers) |
-| `lucide build-search` | Build the search database from descriptions (maintainers) |
-| `lucide cluster` | Discover and name semantic icon clusters (maintainers) |
 
 Run `lucide <command> --help` for options. `lucide-db` is shorthand for
 `lucide db`.
+
+The search-data pipeline is not part of the installed package; in a checkout,
+see [Search Data Maintenance](#search-data-maintenance) or run
+`uv run python -m lucide_data --help`.
 
 ## Advanced Usage
 
@@ -417,9 +418,26 @@ uv run check-lucide-version
 
 **Weekly Automation**: The repository automatically checks for new Lucide releases every Sunday and creates update PRs when new versions are available.
 
+### Search Data Maintenance
+Descriptions and cluster theme names come from Gemini, so those steps only run
+when you pass `ALLOW_PAID=1`:
+
+```bash
+make search-data              # Report what would be described, then build (free)
+make search-data ALLOW_PAID=1 # Describe new and stale icons, then build
+make data-check               # Strict, read-only check; the release gate
+make recluster ALLOW_PAID=1   # Re-fit and rename every cluster
+```
+
+The weekly update places new icons into the existing cluster map. To re-fit the
+map, run the **Re-cluster icons** workflow, which opens a PR listing the renamed
+themes.
+
 ### Release Process
 This project follows a manual release process (replace `X.Y.Z` with the new
-version):
+version). The release stops if `make data-check` fails, so bring the search
+data up to date on main first, and run **Re-cluster icons** if you want a fresh
+map.
 
 1. **Update version** in `pyproject.toml`:
    ```bash
@@ -448,6 +466,8 @@ version):
    matches `pyproject.toml` and is on main, runs CI on the tagged commit,
    publishes that build to PyPI using trusted publishing, creates the GitHub
    Release, and attaches the rebuilt search database to its `search-v*` release.
+   It then redeploys the web app, which shows the data of the latest release
+   rather than whatever is on main.
 
 ## How It Works
 The package comes with a pre-built SQLite database containing all Lucide icons. When you call `lucide_icon()`, it fetches the icon's SVG from the database and applies your customizations. This approach means:

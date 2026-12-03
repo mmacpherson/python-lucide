@@ -4,11 +4,11 @@
 Entry points::
 
     lucide db            Build the icon database from the Lucide repo
-    lucide describe      Generate icon descriptions via VLM (Gemini)
-    lucide build-search  Build the search SQLite DB from a descriptions JSONL
     lucide search        Semantic search for icons
-    lucide cluster       Discover semantic clusters in embedding space
     lucide version       Check for Lucide version updates
+
+The maintainer-only search-data commands live in the dev-only
+``lucide_data`` package (``python -m lucide_data``).
 
 The legacy ``lucide-db`` command is preserved as an alias for ``lucide db``.
 """
@@ -572,80 +572,6 @@ def _cmd_db(args: argparse.Namespace) -> int:
     return 1
 
 
-def _cmd_describe(args: argparse.Namespace) -> int:
-    """Handle ``lucide describe``."""
-    from .build_search import generate_descriptions  # noqa: PLC0415
-
-    _setup_logging(args.verbose)
-
-    icons_db = _resolve_icons_db(args.icons_db)
-    if icons_db is None:
-        return 1
-
-    output = pathlib.Path(
-        args.output or icons_db.parent / "gemini-icon-descriptions.jsonl"
-    )
-
-    try:
-        count = generate_descriptions(
-            icons_db,
-            output,
-            api_key=args.gemini_api_key,
-            incremental=not args.no_incremental,
-            verbose=args.verbose,
-        )
-        print(f"Generated {count} descriptions → {output}")
-    except Exception as e:
-        print(f"Error: {e}", file=sys.stderr)
-        if not args.verbose:
-            print("Run with --verbose for more details.", file=sys.stderr)
-        return 1
-    return 0
-
-
-def _cmd_build_search(args: argparse.Namespace) -> int:
-    """Handle ``lucide build-search``."""
-    from .build_search import build_search_db  # noqa: PLC0415
-
-    _setup_logging(args.verbose)
-
-    descriptions_file = pathlib.Path(args.descriptions_file)
-    if not descriptions_file.exists():
-        print(f"Descriptions file not found: {descriptions_file}", file=sys.stderr)
-        print("Generate descriptions first with: lucide describe", file=sys.stderr)
-        return 1
-
-    clusters_file = pathlib.Path(args.clusters_file)
-    if not clusters_file.exists():
-        print(f"Clusters file not found: {clusters_file}", file=sys.stderr)
-        print("Generate clusters first with: lucide cluster", file=sys.stderr)
-        return 1
-
-    search_db = pathlib.Path(
-        args.output or descriptions_file.parent / "lucide-search.db"
-    )
-
-    icons_db = _resolve_icons_db(args.icons_db)
-    if icons_db is None:
-        return 1
-
-    try:
-        build_search_db(
-            descriptions_file,
-            search_db,
-            clusters_file,
-            icons_db_path=icons_db,
-            verbose=args.verbose,
-        )
-        print(f"Search DB built → {search_db}")
-    except Exception as e:
-        print(f"Error: {e}", file=sys.stderr)
-        if not args.verbose:
-            print("Run with --verbose for more details.", file=sys.stderr)
-        return 1
-    return 0
-
-
 def _first_run_downloads(model: str, search_db: pathlib.Path | None) -> list[str]:
     """Human-readable one-time downloads the next search will trigger.
 
@@ -883,52 +809,6 @@ def _display_kitty_image(svg_content: str) -> bool:
     return True
 
 
-def _cmd_cluster(args: argparse.Namespace) -> int:
-    """Handle ``lucide cluster``."""
-    from .build_clusters import (  # noqa: PLC0415
-        build_cluster_visualization,
-        discover_clusters,
-        name_clusters,
-        save_clusters_json,
-    )
-
-    _setup_logging(args.verbose)
-
-    search_db: pathlib.Path | None
-    if args.search_db:
-        search_db = pathlib.Path(args.search_db)
-    else:
-        # Mirror `lucide search`: look for the search DB alongside the icons DB
-        from .db import get_default_db_path  # noqa: PLC0415
-
-        icons_db = get_default_db_path()
-        search_db = icons_db.parent / "lucide-search.db" if icons_db else None
-
-    if search_db is None or not search_db.exists():
-        print(f"Search DB not found: {search_db}", file=sys.stderr)
-        print("Build it first with: lucide build-search", file=sys.stderr)
-        return 1
-
-    output = pathlib.Path(args.output or search_db.parent / "lucide-icon-clusters.json")
-
-    try:
-        data = discover_clusters(search_db, min_cluster_size=args.min_cluster_size)
-        data = name_clusters(data, api_key=args.gemini_api_key)
-        save_clusters_json(data, output)
-        print(f"Clusters saved → {output}")
-
-        if args.html:
-            html_path = pathlib.Path(args.html)
-            build_cluster_visualization(data, html_path)
-            print(f"Visualization → {html_path}")
-    except Exception as e:
-        print(f"Error: {e}", file=sys.stderr)
-        if not args.verbose:
-            print("Run with --verbose for more details.", file=sys.stderr)
-        return 1
-    return 0
-
-
 def _cmd_version(_args: argparse.Namespace) -> int:
     """Handle ``lucide version``."""
     from .dev_utils import print_version_status  # noqa: PLC0415
@@ -1005,73 +885,6 @@ def main() -> int:
         help="Enable verbose output",
     )
 
-    # -- lucide describe --------------------------------------------------
-    desc_parser = subparsers.add_parser(
-        "describe",
-        help="Generate icon descriptions via VLM (Gemini)",
-    )
-    desc_parser.add_argument(
-        "--icons-db",
-        help="Path to the icons database (auto-detected if omitted)",
-        default=None,
-    )
-    desc_parser.add_argument(
-        "-o",
-        "--output",
-        help="Output JSONL path (default: alongside icons DB)",
-        default=None,
-    )
-    desc_parser.add_argument(
-        "--gemini-api-key",
-        help="Gemini API key (or set GEMINI_API_KEY env var)",
-        default=None,
-    )
-    desc_parser.add_argument(
-        "--no-incremental",
-        action="store_true",
-        help="Regenerate all descriptions, not just new or stale ones",
-    )
-    desc_parser.add_argument(
-        "-v",
-        "--verbose",
-        action="store_true",
-        help="Enable verbose output",
-    )
-
-    # -- lucide build-search ----------------------------------------------
-    build_parser = subparsers.add_parser(
-        "build-search",
-        help="Build search SQLite DB from descriptions JSONL",
-    )
-    build_parser.add_argument(
-        "--descriptions-file",
-        help="Input JSONL file with icon descriptions",
-        required=True,
-    )
-    build_parser.add_argument(
-        "--clusters-file",
-        help="Input JSON file with cluster assignments",
-        required=True,
-    )
-    build_parser.add_argument(
-        "--icons-db",
-        help="Icons database: icon set, tags/categories and version"
-        " (auto-detected if omitted)",
-        default=None,
-    )
-    build_parser.add_argument(
-        "-o",
-        "--output",
-        help="Output path for the search database",
-        default=None,
-    )
-    build_parser.add_argument(
-        "-v",
-        "--verbose",
-        action="store_true",
-        help="Enable verbose output",
-    )
-
     # -- lucide search ----------------------------------------------------
     search_parser = subparsers.add_parser(
         "search",
@@ -1106,45 +919,6 @@ def main() -> int:
         help="Show descriptions in results",
     )
 
-    # -- lucide cluster ---------------------------------------------------
-    cluster_parser = subparsers.add_parser(
-        "cluster",
-        help="Discover and name semantic clusters in the embedding space",
-    )
-    cluster_parser.add_argument(
-        "--search-db",
-        help="Path to the search database",
-        default=None,
-    )
-    cluster_parser.add_argument(
-        "-o",
-        "--output",
-        help="Output JSON path for cluster data",
-        default=None,
-    )
-    cluster_parser.add_argument(
-        "--html",
-        help="Also generate an interactive HTML visualization",
-        default=None,
-    )
-    cluster_parser.add_argument(
-        "--min-cluster-size",
-        type=int,
-        default=5,
-        help="Minimum icons to form a cluster",
-    )
-    cluster_parser.add_argument(
-        "--gemini-api-key",
-        help="Gemini API key for cluster naming (or set GEMINI_API_KEY)",
-        default=None,
-    )
-    cluster_parser.add_argument(
-        "-v",
-        "--verbose",
-        action="store_true",
-        help="Enable verbose output",
-    )
-
     # -- lucide version ---------------------------------------------------
     subparsers.add_parser(
         "version",
@@ -1159,10 +933,7 @@ def main() -> int:
 
     handlers = {
         "db": _cmd_db,
-        "describe": _cmd_describe,
-        "build-search": _cmd_build_search,
         "search": _cmd_search,
-        "cluster": _cmd_cluster,
         "version": _cmd_version,
     }
     return handlers[args.command](args)

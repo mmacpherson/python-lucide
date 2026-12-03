@@ -3,6 +3,11 @@
 Reads from:
   - lucide-icons.db (SVGs, resolved tags and categories)
   - lucide-search.db (descriptions, clusters, embeddings)
+  - lucide-icon-clusters.json (map coordinates)
+
+All three must come from one snapshot. The deploy pairs the released search DB
+with the data files of the same release, not with whatever main holds; the
+export refuses a mix.
 
 Writes:
   - public/data/icons.json
@@ -14,6 +19,7 @@ time — the browser only embeds the query, so Python and web search score
 against identical document vectors.
 """
 
+import contextlib
 import importlib.metadata
 import json
 import sqlite3
@@ -22,8 +28,8 @@ from pathlib import Path
 
 import numpy as np
 
-from lucide.build_search import read_icon_metadata
 from lucide.config import DEFAULT_SEARCH_MODEL_ID, EMBEDDING_MODELS
+from lucide.db import read_icon_metadata
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = REPO_ROOT / "src" / "lucide" / "data"
@@ -183,59 +189,61 @@ def export_embeddings(names: list[str]) -> None:
     conn.close()
 
 
-def _load_cluster_coords() -> tuple[list[str], np.ndarray] | None:
-    """Load the UMAP projection persisted by the clustering pipeline."""
-    if not CLUSTERS_JSON.exists():
-        return None
-    raw = json.loads(CLUSTERS_JSON.read_text()).get("coords")
-    if not raw:
-        return None
-    names = sorted(raw)
-    return names, np.array([raw[n] for n in names], dtype=np.float64)
+def _read_version(db_path: Path) -> str:
+    with contextlib.closing(sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)) as c:
+        row = c.execute("SELECT value FROM metadata WHERE key = 'version'").fetchone()
+    return row[0] if row else "unknown"
 
 
-def export_umap_coords() -> None:
-    """Export the 2D embedding projection as normalized JSON coords.
+def _check_versions() -> None:
+    icons, search = _read_version(ICONS_DB), _read_version(SEARCH_DB)
+    if icons != search:
+        raise SystemExit(
+            f"Icons DB is Lucide {icons} but search DB is Lucide {search}; "
+            "export both from the same release, or rebuild with 'make build-search'"
+        )
 
-    Reuses the coords saved by ``lucide cluster`` so the explore map matches
-    the cluster assignments exactly; falls back to recomputing UMAP for
-    clusters files generated before coords were persisted.
+
+def _load_coords(names: list[str]) -> np.ndarray:
+    """Map coordinates for *names*, verified to belong to the search DB's layout.
+
+    The search DB carries themes but no coordinates, so matching themes are the
+    evidence that the clusters file describes the same layout. Extra icons in
+    the file are fine: placing new icons does not move released ones.
     """
-    persisted = _load_cluster_coords()
-    if persisted:
-        names, coords_array = persisted
-        print(
-            f"Reusing {len(names)} UMAP coords from {CLUSTERS_JSON.name}",
-            file=sys.stderr,
-        )
-    else:
-        from raso import UMAP  # noqa: PLC0415
+    layout = json.loads(CLUSTERS_JSON.read_text())
+    coords = layout.get("coords", {})
+    file_themes = {
+        name: cluster.get("theme", f"Cluster {cid}")
+        for cid, cluster in layout["clusters"].items()
+        if cid != "-1"
+        for name in cluster["icons"]
+    }
+    with contextlib.closing(
+        sqlite3.connect(f"file:{SEARCH_DB}?mode=ro", uri=True)
+    ) as conn:
+        db_themes = dict(conn.execute("SELECT name, theme FROM icon_clusters"))
 
-        conn = sqlite3.connect(f"file:{SEARCH_DB}?mode=ro", uri=True)
-        rows = conn.execute(
-            "SELECT name, embedding FROM icon_embeddings WHERE model = ? ORDER BY name",
-            (DEFAULT_SEARCH_MODEL_ID,),
-        ).fetchall()
-        conn.close()
+    for problem, bad in (
+        ("have no map coordinates", [n for n in names if n not in coords]),
+        (
+            "have a different theme than in the search DB",
+            [n for n in names if file_themes.get(n) != db_themes.get(n)],
+        ),
+    ):
+        if bad:
+            raise SystemExit(
+                f"{len(bad)} icons in {CLUSTERS_JSON.name} {problem} "
+                f"(e.g. {bad[:5]}); export both from the same release, "
+                "or rebuild locally with 'make build-search'"
+            )
+    return np.array([coords[n] for n in names], dtype=np.float64)
 
-        names = [r[0] for r in rows]
-        matrix = np.stack([np.frombuffer(r[1], dtype=np.float32) for r in rows])
-        print(f"Loaded {len(names)} embeddings ({matrix.shape[1]}d)", file=sys.stderr)
 
-        print("Running UMAP (2D projection)...", file=sys.stderr)
-        reducer = UMAP(
-            n_components=2,
-            n_neighbors=15,
-            min_dist=0.1,
-            metric="cosine",
-            random_state=42,
-        )
-        coords_array = reducer.fit_transform(matrix)
-
-    # Normalize to 0..1 range
+def export_umap_coords(names: list[str], coords_array: np.ndarray) -> None:
+    """Export the 2D map as coords normalized to the 0..1 range."""
     mins = coords_array.min(axis=0)
-    maxs = coords_array.max(axis=0)
-    ranges = maxs - mins
+    ranges = coords_array.max(axis=0) - mins
     ranges[ranges == 0] = 1
     normalized = (coords_array - mins) / ranges
 
@@ -255,11 +263,13 @@ def export_umap_coords() -> None:
 
 def main() -> None:
     """Export all web app data files."""
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    _check_versions()
     names = _export_names()
+    coords = _load_coords(names)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     export_icons(names)
     export_embeddings(names)
-    export_umap_coords()
+    export_umap_coords(names, coords)
 
 
 if __name__ == "__main__":

@@ -64,11 +64,11 @@ exclude = ["*.db"]
 include = ["src/", "tests/", "build_support.py", "hatch_build.py", "Makefile", "README.md", "LICENSE"]
 
 [tool.hatch.build.targets.wheel]
-exclude = ["*.db", "*.sql", "src/lucide/data/gemini-icon-descriptions.jsonl", "src/lucide/data/lucide-icon-clusters.json"]
+exclude = ["*.db", "*.sql", "src/lucide/data/gemini-icon-descriptions.jsonl", "src/lucide/data/lucide-icon-clusters.json", "src/lucide/data/lucide-icon-clusters-fit.npy"]
 packages = ["src/lucide"]
 
 [tool.pytest.ini_options]
-addopts = "--cov=lucide --cov-report=term-missing --cov-report=xml --cov-report=html"
+addopts = "--cov=lucide --cov=lucide_data --cov-report=term-missing --cov-report=xml --cov-report=html"
 pythonpath = ["src", "."]
 testpaths = ["tests"]
 xfail_strict = true

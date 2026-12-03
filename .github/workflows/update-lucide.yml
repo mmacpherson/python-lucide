@@ -176,7 +176,7 @@ jobs:
         GH_TOKEN: ${{ github.token }}
       run: |
         if [ -z "$GEMINI_API_KEY" ]; then
-          echo "::warning::GEMINI_API_KEY not set — skipping search data so the icon update can still land. New icons will be missing from semantic search until the key is restored."
+          echo "::warning::GEMINI_API_KEY not set — new icons get no description, so the icon update can still land. They will be missing from semantic search until the key is restored."
           # A green run with a buried warning is how the last outage stayed
           # invisible for 5 weeks — file the ci-failure issue even on success.
           title="CI failure: $GITHUB_WORKFLOW (GEMINI_API_KEY missing)"
@@ -189,20 +189,16 @@ jobs:
             gh issue create --repo "$GITHUB_REPOSITORY" --label ci-failure --title "$title" \
               --body "GEMINI_API_KEY repo secret is not set. Icon updates still land, but new icons are skipped from semantic search. Restore from sops key PYTHON_LUCIDE_CI_GEMINI_API_KEY (secrets/infrastructure/llm-providers.sops.yaml). Run: $run_url"
           fi
+          # Free: drops removed icons from the cluster layout
+          make build-search
+          make data-check CHECK_FLAGS=--report-only
         else
           echo "🔍 Generating semantic search data for new icons..."
-          # lucide describe exits non-zero if any icon is left undescribed
-          make search-data
-          SEARCH_DB=src/lucide/data/lucide-search.db
-          DESC_COUNT=$(sqlite3 "$SEARCH_DB" "SELECT COUNT(*) FROM icon_descriptions;")
-          EMB_COUNT=$(sqlite3 "$SEARCH_DB" "SELECT COUNT(*) FROM icon_embeddings;")
-          ICON_COUNT=$(sqlite3 src/lucide/data/lucide-icons.db "SELECT COUNT(*) FROM icons;")
-          echo "Search data: $DESC_COUNT descriptions, $EMB_COUNT embeddings (of $ICON_COUNT icons)"
-          if [ "$DESC_COUNT" != "$ICON_COUNT" ]; then
-            echo "::error::Search DB describes $DESC_COUNT of $ICON_COUNT icons"
-            exit 1
-          fi
-          echo "search-db-size=$(du -h "$SEARCH_DB" | cut -f1)" >> "$GITHUB_OUTPUT"
+          # Describes new and stale icons, then places new ones into the
+          # existing cluster layout. Re-fitting is the Re-cluster workflow's
+          # job; if placement isn't possible this fails rather than skips it.
+          make search-data ALLOW_PAID=1
+          make data-check
         fi
 
     - name: Run tests
@@ -221,10 +217,11 @@ jobs:
         git config --local user.name "github-actions[bot]"
 
         git add src/lucide/config.py src/lucide/data/lucide-icons.sql pyproject.toml uv.lock .github/lucide-version.json README.md
-        # Include descriptions JSONL and refreshed clusters if generated
+        # Include descriptions JSONL and the cluster layout if they changed
         # (search DB is built at publish time)
         [ -f src/lucide/data/gemini-icon-descriptions.jsonl ] && git add src/lucide/data/gemini-icon-descriptions.jsonl
         [ -f src/lucide/data/lucide-icon-clusters.json ] && git add src/lucide/data/lucide-icon-clusters.json
+        [ -f src/lucide/data/lucide-icon-clusters-fit.npy ] && git add src/lucide/data/lucide-icon-clusters-fit.npy
         git commit -m "feat: Update Lucide icons to v$LATEST_VERSION
 
         Bumps package version to $NEW_PKG_VERSION.

@@ -5,7 +5,7 @@
 # Runs the full CI on the tagged commit (which also builds the package), builds
 # and verifies the search database and attaches it to its own search-v*
 # release, then publishes the package to PyPI via trusted publishing and
-# creates the GitHub Release. The search DB goes first so a package is never
+# creates the GitHub Release and redeploys the web app. The search DB goes first so a package is never
 # on PyPI before the asset it downloads exists, and a failed DB build stops
 # the release. PyPI's trusted publisher for this project must name this
 # workflow (release.yml) and the `pypi` environment.
@@ -67,11 +67,17 @@ jobs:
       run: |
         uv sync --dev
         make restore-db
-        # The committed JSONL + clusters JSON are kept current by the weekly
-        # update workflow; the release only derives the DB from them (no
-        # Gemini calls, no theme drift from the committed clusters).
+        # The release only derives the DB from the committed descriptions and
+        # cluster layout: no Gemini calls.
         make build-search
-        uv run python -c "import pathlib; from lucide.build_search import verify_search_db; verify_search_db(pathlib.Path('src/lucide/data/lucide-search.db'), pathlib.Path('src/lucide/data/lucide-icons.db'))"
+        # A build that changes the data means the tagged commit is incomplete
+        # (say, unplaced icons); the web app reads those files from the tag.
+        if ! git diff --exit-code --stat -- src/lucide/data; then
+          echo "::error::Building the search DB changed committed data; commit it and tag again"
+          exit 1
+        fi
+        # Strict: fails on missing, failed or stale descriptions
+        make data-check
 
     - name: Publish search database
       env:
@@ -140,3 +146,17 @@ jobs:
         --title "$GITHUB_REF_NAME"
         --generate-notes
         --verify-tag
+
+  redeploy-web:
+    name: Redeploy the web app
+    needs: github-release
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+    # The site shows the latest release's data, so publishing one is what
+    # moves it forward. Dispatched on main, where Pages deploys are allowed.
+    - name: Start the deploy workflow
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh workflow run deploy-search.yml --repo "$GITHUB_REPOSITORY" --ref main
