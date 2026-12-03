@@ -131,6 +131,8 @@ def test_clean_source_build_produces_installable_wheel_and_rebuildable_sdist(tmp
         assert any(name.endswith("/lucide-icons.sql") for name in names)
         assert any(name.endswith("/build_support.py") for name in names)
         assert not any(name.endswith(".db") for name in names)
+        # The stored cluster fit is only for placing new icons in a checkout
+        assert not any(name.endswith(".npy") for name in names)
     # uv build creates the wheel from the sdist, exercising the source-only path.
     wheel = next((checkout / "dist").glob("*.whl"))
     installed = tmp_path / "installed"
@@ -139,7 +141,13 @@ def test_clean_source_build_produces_installable_wheel_and_rebuildable_sdist(tmp
         assert "lucide/data/lucide-icons.db" in names
         assert not any(
             name.endswith(
-                (".sql", "lucide-search.db", ".jsonl", "lucide-icon-clusters.json")
+                (
+                    ".sql",
+                    "lucide-search.db",
+                    ".jsonl",
+                    "lucide-icon-clusters.json",
+                    ".npy",
+                )
             )
             for name in names
         )

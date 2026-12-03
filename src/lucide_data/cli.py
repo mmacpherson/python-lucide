@@ -12,19 +12,27 @@ Paid steps run only with ``--allow-paid``.
 
 import argparse
 import json
+import logging
 import pathlib
 import sys
 
 from lucide.cli import _resolve_icons_db, _setup_logging
+
+logger = logging.getLogger(__name__)
 
 # Exit statuses shared by the search-data commands (documented in --help)
 EXIT_OK = 0
 EXIT_FAILED = 1
 EXIT_NEEDS_PAID_FLAG = 2
 
-_PAID_EPILOG = (
-    "Exit status: 0 success; 1 failure or incomplete result; 2 a paid step"
-    " was needed but --allow-paid was not given."
+_DESCRIBE_EPILOG = (
+    "Without --allow-paid, reports what it would describe and exits 0, so"
+    " `make search-data` can run without a key. Exit status: 0 success or dry"
+    " run; 1 failure or incomplete result."
+)
+_CLUSTER_EPILOG = (
+    "Exit status: 0 success; 1 failure, incomplete result, or a cluster left"
+    " with a placeholder name; 2 --allow-paid was not given."
 )
 
 
@@ -47,7 +55,9 @@ def _data_paths(
 
 def _report_error(e: Exception, verbose: bool) -> int:
     print(f"Error: {e}", file=sys.stderr)
-    if not verbose:
+    if verbose:
+        logger.error("Traceback for the error above", exc_info=e)
+    else:
         print("Run with --verbose for more details.", file=sys.stderr)
     return EXIT_FAILED
 
@@ -255,7 +265,7 @@ def main(argv: list[str] | None = None) -> int:
     desc_parser = subparsers.add_parser(
         "describe",
         help="Generate icon descriptions via VLM (Gemini; dry run by default)",
-        epilog=_PAID_EPILOG,
+        epilog=_DESCRIBE_EPILOG,
     )
     _add_data_path_args(desc_parser)
     desc_parser.add_argument(
@@ -304,7 +314,7 @@ def main(argv: list[str] | None = None) -> int:
     cluster_parser = subparsers.add_parser(
         "cluster",
         help="Re-fit the cluster layout and rename every cluster (Gemini, paid)",
-        epilog=_PAID_EPILOG + " A cluster left with a placeholder name also exits 1.",
+        epilog=_CLUSTER_EPILOG,
     )
     _add_data_path_args(cluster_parser, descriptions=True)
     cluster_parser.add_argument(

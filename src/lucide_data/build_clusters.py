@@ -12,6 +12,7 @@ import json
 import logging
 import os
 import pathlib
+from collections import Counter
 from datetime import UTC, datetime
 from typing import Any
 
@@ -101,6 +102,25 @@ PLACEMENT_MIN_SHARE = 0.5
 _COORD_TOLERANCE = 1e-4
 FIT_MATRIX_SUFFIX = "-fit.npy"
 NOISE = "-1"
+
+
+def placement_vote(neighbour_labels: list[str]) -> str:
+    """Pick the cluster a new icon joins from its nearest fitted neighbours.
+
+    A tie for the most votes goes to noise: picking either side would be
+    arbitrary, and a set-order pick would vary with PYTHONHASHSEED.
+
+    Args:
+        neighbour_labels: Cluster ids of the nearest fitted icons.
+
+    Returns:
+        The winning cluster id, or ``NOISE`` on a tie or too small a share.
+    """
+    ranked = Counter(neighbour_labels).most_common()
+    top, votes = ranked[0]
+    if len(ranked) > 1 and ranked[1][1] == votes:
+        return NOISE
+    return top if votes / len(neighbour_labels) >= PLACEMENT_MIN_SHARE else NOISE
 
 
 class PlacementError(RuntimeError):
@@ -275,8 +295,7 @@ def place_icons(data: dict, names: list[str], matrix: Any) -> list[str]:
     for name, xy in zip(new, new_coords.tolist(), strict=True):
         distance = np.linalg.norm(saved - np.array(xy), axis=1)
         nearest = [anchor_labels[i] for i in np.argsort(distance)[:PLACEMENT_NEIGHBORS]]
-        top = max(set(nearest), key=nearest.count)
-        cid = top if nearest.count(top) / len(nearest) >= PLACEMENT_MIN_SHARE else NOISE
+        cid = placement_vote(nearest)
         cluster = data["clusters"].setdefault(
             cid, {"icons": [], "theme": "Unclustered"}
         )
@@ -326,10 +345,16 @@ def save_clusters(data: dict, clusters_path: pathlib.Path) -> None:
     }
     if data.get("fit"):
         out["fit"] = data["fit"]
-    clusters_path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    text = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
+    # A no-op build leaves the file alone, so its mtime and the git tree
+    # only change when the layout does
+    if not clusters_path.exists() or clusters_path.read_text() != text:
+        clusters_path.write_text(text)
+        logger.info("Saved clusters to %s", clusters_path)
+    else:
+        logger.info("Clusters unchanged: %s", clusters_path)
     if data.get("fit_matrix") is not None and data.get("fit_matrix_is_new"):
         np.save(fit_matrix_path(clusters_path), data["fit_matrix"])
-    logger.info("Saved clusters to %s", clusters_path)
 
 
 def placeholder_clusters(data: dict) -> list[str]:

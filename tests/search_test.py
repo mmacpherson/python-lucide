@@ -444,6 +444,21 @@ class TestResolveSearchDb:
             unrelated.name,
         }
 
+    def test_prune_tolerates_a_file_vanishing_mid_scan(self, tmp_path, monkeypatch):
+        keep = tmp_path / CACHED_NAME
+        keep.write_bytes(b"x")
+        gone = tmp_path / "lucide-search-1.0.0-schema2.db"
+        real_glob = type(tmp_path).glob
+        monkeypatch.setattr(
+            type(tmp_path),
+            "glob",
+            lambda self, pattern: [*real_glob(self, pattern), gone],
+        )
+
+        search._prune_cached_search_dbs(keep=keep)
+
+        assert keep.exists()
+
     def test_uninstalled_package_has_nothing_to_download(self, tmp_path, monkeypatch):
         monkeypatch.delenv("LUCIDE_SEARCH_DB_PATH", raising=False)
         monkeypatch.setattr(search, "_get_cache_dir", lambda: tmp_path)
