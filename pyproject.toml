@@ -41,7 +41,7 @@ license = { text = "MIT" }
 name = "python-lucide"
 readme = "README.md"
 requires-python = ">=3.11"
-version = "0.5.15"
+version = "0.5.16"
 
 [project.optional-dependencies]
 search = ["cairosvg>=2.7.0", "candle-embed>=0.1.0"]
