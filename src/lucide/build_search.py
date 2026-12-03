@@ -1,7 +1,7 @@
 """Build-time pipeline for generating icon search data.
 
 Used by the ``lucide-db`` CLI and CI to produce descriptions (via a VLM) and
-embeddings (via fastembed) for semantic icon search.  Not imported at runtime
+embeddings (via candle-embed) for semantic icon search.  Not imported at runtime
 by library consumers.
 
 Pipeline:
@@ -11,7 +11,7 @@ Pipeline:
 The JSONL file is the durable source of truth for descriptions.  The SQLite
 search DB is a derived artifact rebuilt from it.
 
-Requires build-time dependencies: ``cairosvg``, ``fastembed``, and a
+Requires build-time dependencies: ``cairosvg``, ``candle-embed``, and a
 ``GEMINI_API_KEY`` for VLM description generation.
 """
 
@@ -22,11 +22,15 @@ import json
 import logging
 import os
 import pathlib
+import random
 import sqlite3
-import subprocess
 import threading
+import time
+import urllib.error
 import urllib.request
+from collections.abc import Callable
 from datetime import UTC, datetime
+from http import HTTPStatus
 from typing import TypedDict
 
 from .config import (
@@ -39,8 +43,35 @@ from .db import sqlite_ro_uri
 logger = logging.getLogger(__name__)
 
 
+class DescriptionsIncompleteError(RuntimeError):
+    """Raised when ``generate_descriptions`` leaves icons undescribed."""
+
+    def __init__(self, message: str, *, generated: int, missing: list[str]) -> None:
+        """Record what the run produced alongside the message.
+
+        Args:
+            message: Human-readable summary.
+            generated: Descriptions generated and saved by this run.
+            missing: Icons still without a current description.
+        """
+        super().__init__(message)
+        self.generated = generated
+        self.missing = missing
+
+
+class IconMetadata(TypedDict):
+    """Resolved Lucide tags and categories for one icon."""
+
+    tags: list[str]
+    categories: list[str]
+
+
 class DescriptionRecord(TypedDict):
-    """Schema for one line of the descriptions JSONL file."""
+    """Schema for one line of the descriptions JSONL file.
+
+    ``tags`` and ``categories`` record what the VLM prompt was given, for
+    staleness checks; consumers read current metadata from the icons DB.
+    """
 
     name: str
     description: str
@@ -53,9 +84,14 @@ class DescriptionRecord(TypedDict):
 
 
 GEMINI_API_URL = (
-    "https://generativelanguage.googleapis.com/v1beta/models/"
-    "{model}:generateContent?key={api_key}"
+    "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 )
+
+# Retry policy for Gemini calls. With 20 concurrent workers, rate limiting
+# (429) is expected, and 5xx errors are transient on Google's side.
+_GEMINI_MAX_ATTEMPTS = 6
+_GEMINI_BACKOFF_BASE_SECONDS = 2.0
+_GEMINI_BACKOFF_MAX_SECONDS = 60.0
 
 VLM_PROMPT_TEMPLATE = """\
 This is a 24\u00d724 SVG icon named "{name}" from the Lucide icon library.
@@ -112,23 +148,43 @@ def _append_jsonl(jsonl_path: pathlib.Path, record: DescriptionRecord) -> None:
 # ---------------------------------------------------------------------------
 
 
-def _read_icon_metadata(icons_dir: pathlib.Path, name: str) -> dict[str, list[str]]:
-    """Read tags and categories from a Lucide icon's JSON sidecar file."""
-    json_path = icons_dir / f"{name}.json"
-    if not json_path.exists():
-        return {"tags": [], "categories": []}
+def read_icon_metadata(icons_db_path: pathlib.Path) -> dict[str, IconMetadata]:
+    """Read every icon's resolved tags and categories from the icons database.
+
+    The icons DB is the single source for this metadata: ``lucide db`` has
+    already expanded Lucide's ``$extends:``/``$group:`` markers, which the raw
+    JSON sidecars still contain. The DB stores no ordering, so both lists are
+    sorted to keep prompts and embedding text deterministic.
+
+    Args:
+        icons_db_path: The icons database.
+
+    Returns:
+        Map of icon name to its tags and categories (empty lists when the
+        icon has none).
+    """
+    conn = sqlite3.connect(sqlite_ro_uri(icons_db_path), uri=True)
     try:
-        with open(json_path) as f:
-            data = json.load(f)
-        return {
-            "tags": data.get("tags", []),
-            "categories": data.get("categories", []),
+        metadata: dict[str, IconMetadata] = {
+            name: {"tags": [], "categories": []}
+            for (name,) in conn.execute("SELECT name FROM icons")
         }
-    except (json.JSONDecodeError, OSError):
-        return {"tags": [], "categories": []}
+        for name, tag in conn.execute(
+            "SELECT name, tag FROM icon_tags ORDER BY name, tag"
+        ):
+            if name in metadata:
+                metadata[name]["tags"].append(tag)
+        for name, category in conn.execute(
+            "SELECT name, category FROM icon_categories ORDER BY name, category"
+        ):
+            if name in metadata:
+                metadata[name]["categories"].append(category)
+    finally:
+        conn.close()
+    return metadata
 
 
-def _format_metadata_line(meta: dict[str, list[str]]) -> str:
+def _format_metadata_line(meta: IconMetadata) -> str:
     """Format tags/categories metadata for the VLM prompt."""
     parts = []
     if meta["tags"]:
@@ -138,11 +194,27 @@ def _format_metadata_line(meta: dict[str, list[str]]) -> str:
     return " ".join(parts)
 
 
-def _build_metadata_line(icons_dir: pathlib.Path | None, name: str) -> str:
-    """Build the metadata portion of the VLM prompt."""
-    if icons_dir is None:
-        return ""
-    return _format_metadata_line(_read_icon_metadata(icons_dir, name))
+def is_description_current(record: DescriptionRecord, meta: IconMetadata) -> bool:
+    """Whether a description was generated from the current prompt inputs.
+
+    A record goes stale when the prompt template or VLM model changes, or
+    when the icon's tags or categories differ from those the prompt saw.
+    Tag order is ignored: the DB keeps none, and records written before tags
+    came from the DB list them in sidecar order.
+
+    Args:
+        record: A descriptions JSONL record.
+        meta: The icon's current metadata from the icons DB.
+
+    Returns:
+        True if the description can be reused.
+    """
+    return (
+        record.get("prompt_template_hash") == _PROMPT_TEMPLATE_HASH
+        and record.get("model") == DEFAULT_VLM_MODEL
+        and sorted(record.get("tags", [])) == meta["tags"]
+        and sorted(record.get("categories", [])) == meta["categories"]
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -177,14 +249,57 @@ def _render_svg_to_png(svg_content: str, size: int = 96) -> bytes:
 # ---------------------------------------------------------------------------
 
 
+def _is_retryable(error: Exception) -> bool:
+    """Whether a failed Gemini request is worth retrying."""
+    if isinstance(error, urllib.error.HTTPError):
+        return (
+            error.code == HTTPStatus.TOO_MANY_REQUESTS
+            or error.code >= HTTPStatus.INTERNAL_SERVER_ERROR
+        )
+    # Connection resets, DNS hiccups and timeouts; HTTPError is a URLError
+    # subclass, so it's handled above.
+    return isinstance(error, (urllib.error.URLError, TimeoutError, ConnectionError))
+
+
+def _retry_delay(error: Exception, attempt: int) -> float:
+    """Seconds to wait before retry *attempt* (1-based)."""
+    if isinstance(error, urllib.error.HTTPError) and error.headers:
+        retry_after = error.headers.get("Retry-After")
+        if retry_after and retry_after.isdigit():
+            return min(float(retry_after), _GEMINI_BACKOFF_MAX_SECONDS)
+    # Full jitter, so 20 workers throttled at once don't retry in lockstep
+    ceiling = min(
+        _GEMINI_BACKOFF_BASE_SECONDS * 2 ** (attempt - 1), _GEMINI_BACKOFF_MAX_SECONDS
+    )
+    return random.uniform(0, ceiling)
+
+
 def _call_gemini(
     prompt: str,
     image_data: bytes,
     api_key: str,
     model: str = DEFAULT_VLM_MODEL,
+    *,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> str | None:
-    """Send a prompt + image to the Gemini API and return the text response."""
-    url = GEMINI_API_URL.format(model=model, api_key=api_key)
+    """Send a prompt + image to the Gemini API and return the text response.
+
+    Rate limits (429), server errors (5xx) and network failures are retried
+    with exponential backoff up to ``_GEMINI_MAX_ATTEMPTS`` times; other
+    errors, and a response with no text, are not.
+
+    Args:
+        prompt: Text prompt.
+        image_data: PNG bytes sent inline with the prompt.
+        api_key: Gemini API key, sent in a header so it stays out of URLs
+            that proxies and error messages may log.
+        model: Gemini model name.
+        sleep: Called with the backoff delay; injectable for tests.
+
+    Returns:
+        The response text, or None if the call ultimately failed.
+    """
+    url = GEMINI_API_URL.format(model=model)
     payload = {
         "contents": [
             {
@@ -201,121 +316,42 @@ def _call_gemini(
         ]
     }
     body = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(
-        url,
-        data=body,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
 
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            result = json.loads(resp.read().decode("utf-8"))
+    for attempt in range(1, _GEMINI_MAX_ATTEMPTS + 1):
+        req = urllib.request.Request(
+            url,
+            data=body,
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                result = json.loads(resp.read().decode("utf-8"))
+        except Exception as e:
+            if isinstance(e, urllib.error.HTTPError):
+                e.close()  # an HTTPError holds the open error response
+            if attempt < _GEMINI_MAX_ATTEMPTS and _is_retryable(e):
+                delay = _retry_delay(e, attempt)
+                logger.info(
+                    "Gemini call failed (%s); retry %d/%d in %.1fs",
+                    e,
+                    attempt,
+                    _GEMINI_MAX_ATTEMPTS - 1,
+                    delay,
+                )
+                sleep(delay)
+                continue
+            logger.warning("Gemini API call failed after %d attempts: %s", attempt, e)
+            return None
+
         candidates = result.get("candidates", [])
         if candidates:
             parts = candidates[0].get("content", {}).get("parts", [])
             if parts:
                 text: str = parts[0].get("text", "")
-                return text.strip()
-    except Exception:
-        logger.warning("Gemini API call failed for icon", exc_info=True)
+                return text.strip() or None
+        return None
     return None
-
-
-# ---------------------------------------------------------------------------
-# Lucide repo management
-# ---------------------------------------------------------------------------
-
-
-def _get_lucide_cache_dir() -> pathlib.Path:
-    """Return the cache directory for the Lucide repo clone."""
-    return pathlib.Path.home() / ".cache" / "python-lucide" / "lucide-repo"
-
-
-def ensure_lucide_repo(
-    version: str,
-    *,
-    repo_dir: pathlib.Path | None = None,
-) -> pathlib.Path:
-    """Ensure a shallow clone of the Lucide repo at the given version.
-
-    Clones to ``~/.cache/python-lucide/lucide-repo/`` if *repo_dir* is not
-    provided.  Re-clones if the cached version doesn't match.
-
-    Args:
-        version: Lucide version tag (e.g. "0.577.0").
-        repo_dir: Explicit path to a Lucide repo checkout.  If provided and
-            it contains an ``icons/`` directory, it is used as-is.
-
-    Returns:
-        Path to the ``icons/`` directory within the repo.
-
-    Raises:
-        RuntimeError: If cloning fails.
-    """
-    # Use explicit dir if provided and valid
-    if repo_dir is not None:
-        icons_dir = repo_dir / "icons" if repo_dir.name != "icons" else repo_dir
-        if icons_dir.exists():
-            return icons_dir
-        # If repo_dir is the icons dir itself
-        if repo_dir.exists() and any(repo_dir.glob("*.svg")):
-            return repo_dir
-
-    cache_dir = _get_lucide_cache_dir()
-    version_file = cache_dir / ".lucide-version"
-
-    # Check if cached clone matches the requested version
-    if cache_dir.exists() and version_file.exists():
-        cached_version = version_file.read_text().strip()
-        icons_dir = cache_dir / "icons"
-        if cached_version == version and icons_dir.exists():
-            logger.info("Using cached Lucide repo (v%s)", version)
-            return icons_dir
-
-    # Clone fresh
-    import shutil  # noqa: PLC0415
-
-    if cache_dir.exists():
-        shutil.rmtree(cache_dir)
-    cache_dir.mkdir(parents=True, exist_ok=True)
-
-    repo_url = "https://github.com/lucide-icons/lucide.git"
-    logger.info("Cloning Lucide repo v%s to %s", version, cache_dir)
-
-    try:
-        subprocess.run(
-            [
-                "git",
-                "-c",
-                "advice.detachedHead=false",
-                "clone",
-                "--quiet",
-                "--depth=1",
-                f"--branch={version}",
-                repo_url,
-                str(cache_dir),
-            ],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-    except subprocess.CalledProcessError as e:
-        raise RuntimeError(
-            f"Failed to clone Lucide repo at tag {version}: {e.stderr}"
-        ) from e
-    except FileNotFoundError as e:
-        raise RuntimeError(
-            "git not found. Install git to generate icon descriptions."
-        ) from e
-
-    version_file.write_text(version)
-
-    icons_dir = cache_dir / "icons"
-    if not icons_dir.exists():
-        raise RuntimeError(f"icons/ directory not found in cloned repo: {cache_dir}")
-
-    return icons_dir
 
 
 # ---------------------------------------------------------------------------
@@ -323,35 +359,34 @@ def ensure_lucide_repo(
 # ---------------------------------------------------------------------------
 
 
-def generate_descriptions(  # noqa: PLR0913, PLR0915
+def generate_descriptions(  # noqa: PLR0915
     main_db_path: pathlib.Path,
     jsonl_path: pathlib.Path,
     *,
-    icons_dir: pathlib.Path | None = None,
     api_key: str | None = None,
     incremental: bool = True,
     verbose: bool = False,
 ) -> int:
     """Generate VLM text descriptions and write them to a JSONL file.
 
-    Reads SVG content from *main_db_path*, renders each to PNG, and sends it
-    to the Gemini API along with the icon name and Lucide metadata (tags,
-    categories) from the repo.
-
-    If *icons_dir* is not provided, the Lucide repo is automatically cloned
-    (shallow) to ``~/.cache/python-lucide/lucide-repo/`` at the version
-    matching the icons database.
+    Reads SVG content and resolved tags/categories from *main_db_path*,
+    renders each icon to PNG, and sends it to the Gemini API along with the
+    icon name and its metadata.
 
     Args:
-        main_db_path: The icons database (read SVGs from here).
+        main_db_path: The icons database (SVGs and metadata).
         jsonl_path: Output JSONL file (appended to, not overwritten).
-        icons_dir: Lucide repo ``icons/`` directory.  Auto-cloned if omitted.
         api_key: Gemini API key.  Falls back to ``GEMINI_API_KEY`` env var.
         incremental: Skip icons that already have entries in the JSONL.
         verbose: Log progress for every icon (not just every 100).
 
     Returns:
         Number of descriptions generated.
+
+    Raises:
+        ValueError: If no API key is available.
+        DescriptionsIncompleteError: If any icon is still without a current
+            description; the ones generated are already saved.
     """
     api_key = api_key or os.environ.get("GEMINI_API_KEY")
     if not api_key:
@@ -375,22 +410,22 @@ def generate_descriptions(  # noqa: PLR0913, PLR0915
     finally:
         main_conn.close()
 
-    # Determine which icons need descriptions: missing entirely, or generated
-    # with a stale prompt template / VLM model
+    metadata = read_icon_metadata(main_db_path)
+
+    # Reuse a description only if it came from the current prompt inputs
     existing: set[str] = set()
     if incremental and jsonl_path.exists():
         prior = load_descriptions_jsonl(jsonl_path)
         existing = {
             name
             for name, rec in prior.items()
-            if rec.get("prompt_template_hash") == _PROMPT_TEMPLATE_HASH
-            and rec.get("model") == DEFAULT_VLM_MODEL
+            if name in metadata and is_description_current(rec, metadata[name])
         }
-        stale = len(prior) - len(existing)
+        stale = sum(1 for name in prior if name in metadata) - len(existing)
         if stale:
             logger.info(
-                "%d descriptions were generated with a stale prompt template"
-                " or model; regenerating",
+                "%d descriptions were generated with a stale prompt template,"
+                " model, or tags/categories; regenerating",
                 stale,
             )
 
@@ -398,9 +433,6 @@ def generate_descriptions(  # noqa: PLR0913, PLR0915
     if not names:
         logger.info("All icons already have descriptions in %s", jsonl_path)
         return 0
-
-    # Ensure we have the Lucide repo for metadata
-    icons_dir = ensure_lucide_repo(lucide_version, repo_dir=icons_dir)
 
     logger.info("Generating descriptions for %d icons", len(names))
 
@@ -418,6 +450,7 @@ def generate_descriptions(  # noqa: PLR0913, PLR0915
         main_conn.close()
 
     generated = 0
+    failed: list[str] = []
     write_lock = threading.Lock()
 
     def _process_icon(name: str) -> bool:
@@ -427,7 +460,7 @@ def generate_descriptions(  # noqa: PLR0913, PLR0915
             return False
 
         png_data = _render_svg_to_png(svg_content)
-        meta = _read_icon_metadata(icons_dir, name)
+        meta = metadata[name]
         prompt = VLM_PROMPT_TEMPLATE.format(
             name=name, metadata_line=_format_metadata_line(meta)
         )
@@ -458,6 +491,8 @@ def generate_descriptions(  # noqa: PLR0913, PLR0915
         for i, future in enumerate(concurrent.futures.as_completed(futures), 1):
             if future.result():
                 generated += 1
+            else:
+                failed.append(futures[future])
             if verbose or i % 100 == 0:
                 logger.info(
                     "Progress: %d/%d done (%d described)",
@@ -467,7 +502,25 @@ def generate_descriptions(  # noqa: PLR0913, PLR0915
                 )
 
     logger.info("Generated %d descriptions", generated)
+    _raise_if_incomplete(failed, generated, len(all_names))
     return generated
+
+
+def _raise_if_incomplete(failed: list[str], generated: int, total: int) -> None:
+    """Fail a describe run that left icons without a description."""
+    if not failed:
+        return
+    preview_limit = 20
+    preview = ", ".join(sorted(failed)[:preview_limit])
+    if len(failed) > preview_limit:
+        preview += ", ..."
+    raise DescriptionsIncompleteError(
+        f"{len(failed)} of {total} icons have no current description after this"
+        f" run ({generated} generated and saved; rerun to retry the rest):"
+        f" {preview}",
+        generated=generated,
+        missing=sorted(failed),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -638,30 +691,55 @@ def _read_icons_db_info(
         conn.close()
 
 
+def embedding_text(name: str, description: str, meta: IconMetadata) -> str:
+    """Compose the document text embedded for one icon.
+
+    Args:
+        name: Icon name.
+        description: VLM description.
+        meta: The icon's tags and categories from the icons DB.
+
+    Returns:
+        Name, tags, categories and description joined as sentences.
+    """
+    parts = [name.replace("-", " ")]
+    if meta["tags"]:
+        parts.append(f"Tags: {', '.join(meta['tags'])}")
+    if meta["categories"]:
+        parts.append(f"Categories: {', '.join(meta['categories'])}")
+    parts.append(description)
+    return ". ".join(parts)
+
+
 def build_search_db(
     jsonl_path: pathlib.Path,
     search_db_path: pathlib.Path,
     clusters_path: pathlib.Path,
     *,
-    icons_db_path: pathlib.Path | None = None,
+    icons_db_path: pathlib.Path,
     verbose: bool = False,
 ) -> None:
     """Build the SQLite search database from descriptions, embeddings, and clusters.
 
     Reads descriptions from *jsonl_path*, computes one embedding set per
-    model in ``EMBEDDING_MODELS`` with fastembed, loads cluster assignments
+    model in ``EMBEDDING_MODELS`` with candle-embed, loads cluster assignments
     from *clusters_path*, and writes everything to *search_db_path*.  The DB
     is rebuilt from scratch each time.
 
-    When *icons_db_path* is provided, only icons present in that database are
-    included and the version metadata is read from it.
+    Only icons present in *icons_db_path* are included. Their tags and
+    categories in the embedding text, and the version metadata, come from
+    that database rather than from the JSONL, so a rebuilt icons DB is
+    reflected without regenerating descriptions.
 
     Args:
         jsonl_path: Input JSONL file with VLM descriptions.
         search_db_path: Output SQLite database path.
         clusters_path: JSON file with cluster assignments.
-        icons_db_path: Optional icons database for filtering and version.
+        icons_db_path: Icons database for filtering, metadata and version.
         verbose: Verbose logging.
+
+    Raises:
+        ValueError: If no description matches an icon in *icons_db_path*.
     """
     try:
         from candle_embed import TextEmbedding  # noqa: PLC0415
@@ -673,52 +751,47 @@ def build_search_db(
 
     records = load_descriptions_jsonl(jsonl_path)
     if not records:
-        logger.warning("No descriptions found in %s", jsonl_path)
-        return
+        raise ValueError(f"No descriptions found in {jsonl_path}")
 
-    # Filter to only icons present in the icons DB when provided
-    icons_version: str | None = None
-    if icons_db_path is not None:
-        valid_names, icons_version = _read_icons_db_info(icons_db_path)
-        skipped = sorted(set(records.keys()) - valid_names)
-        if skipped:
-            logger.info("Skipping %d stale descriptions: %s", len(skipped), skipped)
-        ordered_names = sorted(n for n in records if n in valid_names)
-    else:
-        ordered_names = sorted(records.keys())
+    _, icons_version = _read_icons_db_info(icons_db_path)
+    metadata = read_icon_metadata(icons_db_path)
+    skipped = sorted(set(records) - set(metadata))
+    if skipped:
+        logger.info("Skipping %d stale descriptions: %s", len(skipped), skipped)
+    ordered_names = sorted(n for n in records if n in metadata)
 
     if not ordered_names:
-        logger.warning(
-            "No descriptions in %s match icons in %s; nothing to build",
-            jsonl_path,
-            icons_db_path,
+        raise ValueError(
+            f"No descriptions in {jsonl_path} match icons in {icons_db_path}"
         )
-        return
 
     logger.info("Building search DB from %d descriptions", len(ordered_names))
 
-    # Build embedding input: name + tags + categories + description
-    def _embedding_text(rec: DescriptionRecord) -> str:
-        parts = [rec["name"].replace("-", " ")]
-        if rec["tags"]:
-            parts.append(f"Tags: {', '.join(rec['tags'])}")
-        if rec["categories"]:
-            parts.append(f"Categories: {', '.join(rec['categories'])}")
-        parts.append(rec["description"])
-        return ". ".join(parts)
+    outdated = [
+        n for n in ordered_names if not is_description_current(records[n], metadata[n])
+    ]
+    if outdated:
+        logger.warning(
+            "%d descriptions were generated from a different prompt, model, or"
+            " tags/categories than the icons DB now has; regenerate them with"
+            " 'lucide describe'",
+            len(outdated),
+        )
 
-    base_texts = [_embedding_text(records[n]) for n in ordered_names]
+    base_texts = [
+        embedding_text(n, records[n]["description"], metadata[n]) for n in ordered_names
+    ]
     embeddings: dict[str, dict[str, object]] = {}
     for model_id, model_cfg in EMBEDDING_MODELS.items():
         texts = [f"{model_cfg.document_prefix}{t}" for t in base_texts]
         embedder = TextEmbedding(
-            model_name=model_cfg.fastembed_model,
+            model_name=model_cfg.python_model,
             pooling=model_cfg.pooling,
         )
         vecs = list(embedder.embed(texts))
         embeddings[model_id] = dict(zip(ordered_names, vecs, strict=True))
         logger.info(
-            "Computed %d embeddings with %s", len(texts), model_cfg.fastembed_model
+            "Computed %d embeddings with %s", len(texts), model_cfg.python_model
         )
 
     _write_search_db(
@@ -732,6 +805,59 @@ def build_search_db(
     )
 
 
+def verify_search_db(search_db_path: pathlib.Path, icons_db_path: pathlib.Path) -> None:
+    """Check a built search DB is fit to publish for *icons_db_path*.
+
+    Args:
+        search_db_path: The built search database.
+        icons_db_path: The icons database it was built against.
+
+    Raises:
+        ValueError: Listing every problem found: missing file, wrong schema or
+            Lucide version, no descriptions, or a registry model without an
+            embedding for every described icon.
+    """
+    if not search_db_path.is_file():
+        raise ValueError(f"Search database not built: {search_db_path}")
+
+    _, icons_version = _read_icons_db_info(icons_db_path)
+    problems: list[str] = []
+    conn = sqlite3.connect(sqlite_ro_uri(search_db_path), uri=True)
+    try:
+        meta = dict(conn.execute("SELECT key, value FROM metadata").fetchall())
+        if meta.get("schema_version") != str(SEARCH_DB_SCHEMA_VERSION):
+            problems.append(
+                f"schema_version is {meta.get('schema_version')!r},"
+                f" expected {SEARCH_DB_SCHEMA_VERSION}"
+            )
+        if meta.get("version") != icons_version:
+            problems.append(
+                f"Lucide version is {meta.get('version')!r},"
+                f" icons DB has {icons_version!r}"
+            )
+        described = conn.execute("SELECT COUNT(*) FROM icon_descriptions").fetchone()[0]
+        if described == 0:
+            problems.append("no icon descriptions")
+        for model_id in EMBEDDING_MODELS:
+            embedded = conn.execute(
+                "SELECT COUNT(*) FROM icon_embeddings e"
+                " JOIN icon_descriptions d ON d.name = e.name WHERE e.model = ?",
+                (model_id,),
+            ).fetchone()[0]
+            if embedded != described:
+                problems.append(
+                    f"{model_id}: {embedded} embeddings for {described} descriptions"
+                )
+    finally:
+        conn.close()
+
+    if problems:
+        raise ValueError(
+            f"Search database {search_db_path} failed verification: "
+            + "; ".join(problems)
+        )
+
+
 # ---------------------------------------------------------------------------
 # Combined pipeline
 # ---------------------------------------------------------------------------
@@ -743,7 +869,6 @@ def build_search_data(  # noqa: PLR0913
     clusters_path: pathlib.Path,
     *,
     jsonl_path: pathlib.Path | None = None,
-    icons_dir: pathlib.Path | None = None,
     api_key: str | None = None,
     incremental: bool = True,
     verbose: bool = False,
@@ -756,7 +881,6 @@ def build_search_data(  # noqa: PLR0913
         clusters_path: JSON file with cluster assignments.
         jsonl_path: Path for the descriptions JSONL.  Defaults to
             ``gemini-icon-descriptions.jsonl`` alongside the search DB.
-        icons_dir: Optional Lucide repo ``icons/`` directory for metadata.
         api_key: Gemini API key.
         incremental: Only generate descriptions for new icons.
         verbose: Verbose logging.
@@ -767,7 +891,6 @@ def build_search_data(  # noqa: PLR0913
     generate_descriptions(
         main_db_path,
         jsonl_path,
-        icons_dir=icons_dir,
         api_key=api_key,
         incremental=incremental,
         verbose=verbose,

@@ -13,6 +13,7 @@ import pathlib
 import sqlite3
 import sys
 import tempfile
+from unittest import mock
 
 # Test icons: chosen so we can write queries with clear expected matches
 TEST_ICONS = [
@@ -96,7 +97,9 @@ def main() -> int:
         clusters_path = tmp_path / "clusters.json"
         clusters_path.write_text(json.dumps(clusters))
 
-        build_search_db(jsonl, search_db, clusters_path, verbose=True)
+        build_search_db(
+            jsonl, search_db, clusters_path, icons_db_path=small_db, verbose=True
+        )
 
         # Show descriptions
         conn = sqlite3.connect(f"file:{search_db}?mode=ro", uri=True)
@@ -120,7 +123,7 @@ def main() -> int:
         search._embedder_instances.clear()
 
         # Monkey-patch version check to return our test version
-        search._get_icons_version = lambda: "test"
+        mock.patch.object(search, "_get_icons_version", return_value="test").start()
 
         passed = 0
         failed = 0

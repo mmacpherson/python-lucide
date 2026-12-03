@@ -10,19 +10,14 @@ import logging
 import sqlite3
 import warnings
 import xml.etree.ElementTree as ET
+from collections.abc import Callable
+from typing import Any, ParamSpec, Protocol, cast
 from xml.sax.saxutils import escape as xml_escape
 
 from .config import DEFAULT_ICON_CACHE_SIZE
-from .db import get_db_connection, get_default_db_path
+from .db import get_db_connection
 
 logger = logging.getLogger(__name__)
-
-# Get the default database path
-# This DB_PATH is primarily for informational purposes or if other parts of core
-# needed it directly.
-# The functions lucide_icon and get_icon_list use get_db_connection(),
-# which itself calls get_default_db_path() if no specific path is provided.
-DB_PATH = get_default_db_path()
 
 SVG_NAMESPACE_URI = "http://www.w3.org/2000/svg"
 ET.register_namespace("", SVG_NAMESPACE_URI)
@@ -158,7 +153,50 @@ def _modify_svg(  # noqa: D417, PLR0917
         return original_svg_content
 
 
-@functools.lru_cache(maxsize=DEFAULT_ICON_CACHE_SIZE)
+_P = ParamSpec("_P")
+
+
+class _CachedRender(Protocol[_P]):
+    __name__: str
+    cache_info: Callable[[], Any]
+    cache_clear: Callable[[], None]
+
+    def __call__(self, *args: _P.args, **kwargs: _P.kwargs) -> str: ...
+
+
+class _UncacheableError(Exception):
+    """Carries a placeholder past the cache, which never stores a raised call."""
+
+    def __init__(self, placeholder: str) -> None:
+        super().__init__(placeholder)
+        self.placeholder = placeholder
+
+
+def _cache_successful_renders(render: Callable[_P, str]) -> _CachedRender[_P]:
+    """LRU-cache ``render``, except for calls that end in a placeholder.
+
+    A missing database or icon can be fixed while the process runs, so those
+    outcomes have to be retried rather than remembered.
+    """
+    cached = functools.lru_cache(maxsize=DEFAULT_ICON_CACHE_SIZE)(render)
+    # lru_cache's stub asks for Hashable arguments, which would erase _P.
+    call = cast("Callable[_P, str]", cached)
+
+    # A plain function, not a callable object, so lucide_icon stays picklable.
+    @functools.wraps(render)
+    def wrapper(*args: _P.args, **kwargs: _P.kwargs) -> str:
+        try:
+            return call(*args, **kwargs)
+        except _UncacheableError as e:
+            return e.placeholder
+
+    wrapper.__dict__.update(
+        cache_info=cached.cache_info, cache_clear=cached.cache_clear
+    )
+    return cast("_CachedRender[_P]", wrapper)
+
+
+@_cache_successful_renders
 def lucide_icon(  # noqa: PLR0917 -- public API; positional arguments are supported
     icon_name: str,
     cls: str = "",
@@ -172,6 +210,8 @@ def lucide_icon(  # noqa: PLR0917 -- public API; positional arguments are suppor
     stroke_linejoin: str | None = None,
 ) -> str:
     """Fetches a Lucide icon SVG from the database with caching.
+
+    Successful renders are cached; placeholders are not.
 
     Args:
         icon_name: Canonical name or alias of the Lucide icon to fetch.
@@ -193,7 +233,9 @@ def lucide_icon(  # noqa: PLR0917 -- public API; positional arguments are suppor
         with get_db_connection() as conn:
             if conn is None:
                 logger.error(f"Failed to connect to database for icon '{icon_name}'.")
-                return create_placeholder_svg(icon_name, fallback_text)
+                raise _UncacheableError(
+                    create_placeholder_svg(icon_name, fallback_text)
+                )
 
             # Query the database
             cursor = conn.cursor()
@@ -224,12 +266,14 @@ def lucide_icon(  # noqa: PLR0917 -- public API; positional arguments are suppor
                             f"Lucide icon '{icon_name}' is a deprecated alias; "
                             f"use '{row[1]}' instead.",
                             DeprecationWarning,
-                            stacklevel=2,
+                            stacklevel=3,  # skip the caching wrapper
                         )
 
             if not row or not row[0]:
                 logger.warning(f"Lucide icon '{icon_name}' not found in database.")
-                return create_placeholder_svg(icon_name, fallback_text)
+                raise _UncacheableError(
+                    create_placeholder_svg(icon_name, fallback_text)
+                )
 
             original_svg_content = row[0]
 
@@ -246,17 +290,21 @@ def lucide_icon(  # noqa: PLR0917 -- public API; positional arguments are suppor
                 stroke_linejoin=stroke_linejoin,
             )
 
-    except DeprecationWarning:
+    except (_UncacheableError, DeprecationWarning):
         # Respect applications that promote deprecation warnings to errors.
         raise
     except sqlite3.Error as e:
         logger.error(f"Database query error for icon '{icon_name}': {e}")
-        return create_placeholder_svg(icon_name, fallback_text, f"DB Error: {e}")
+        raise _UncacheableError(
+            create_placeholder_svg(icon_name, fallback_text, f"DB Error: {e}")
+        ) from e
     except Exception as e:  # Catch-all for unexpected issues
         logger.error(
             f"An unexpected error occurred while fetching icon '{icon_name}': {e}"
         )
-        return create_placeholder_svg(icon_name, fallback_text, f"Error: {e}")
+        raise _UncacheableError(
+            create_placeholder_svg(icon_name, fallback_text, f"Error: {e}")
+        ) from e
 
 
 def _escape_xml_attr(value: str) -> str:

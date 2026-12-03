@@ -1,16 +1,15 @@
 """Export icon data from SQLite databases to JSON/binary for the web SPA.
 
 Reads from:
-  - lucide-icons.db (SVGs)
+  - lucide-icons.db (SVGs, resolved tags and categories)
   - lucide-search.db (descriptions, clusters, embeddings)
-  - gemini-icon-descriptions.jsonl (tags, categories)
 
 Writes:
   - public/data/icons.json
   - public/data/umap-coords.json
   - public/data/embeddings-{model}.bin (one per embedding model)
 
-The embedding matrices are the exact vectors fastembed produced at build
+The embedding matrices are the exact vectors candle-embed produced at build
 time — the browser only embeds the query, so Python and web search score
 against identical document vectors.
 """
@@ -23,13 +22,13 @@ from pathlib import Path
 
 import numpy as np
 
+from lucide.build_search import read_icon_metadata
 from lucide.config import DEFAULT_SEARCH_MODEL_ID, EMBEDDING_MODELS
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = REPO_ROOT / "src" / "lucide" / "data"
 ICONS_DB = DATA_DIR / "lucide-icons.db"
 SEARCH_DB = DATA_DIR / "lucide-search.db"
-DESCRIPTIONS_JSONL = DATA_DIR / "gemini-icon-descriptions.jsonl"
 CLUSTERS_JSON = DATA_DIR / "lucide-icon-clusters.json"
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "public" / "data"
 
@@ -91,16 +90,7 @@ def export_icons(names: list[str]) -> None:
 
     svgs = dict(icons_conn.execute("SELECT name, svg FROM icons").fetchall())
     icons_conn.close()
-
-    tags: dict[str, list[str]] = {}
-    categories: dict[str, list[str]] = {}
-    for line in DESCRIPTIONS_JSONL.read_text().splitlines():
-        rec = json.loads(line)
-        name = rec["name"]
-        if rec.get("tags"):
-            tags[name] = rec["tags"]
-        if rec.get("categories"):
-            categories[name] = rec["categories"]
+    metadata = read_icon_metadata(ICONS_DB)
 
     descriptions: dict[str, str] = {}
     for name, desc in search_conn.execute(
@@ -121,8 +111,8 @@ def export_icons(names: list[str]) -> None:
                 "name": name,
                 "svg": svgs[name],
                 "description": descriptions[name],
-                "tags": tags.get(name, []),
-                "categories": categories.get(name, []),
+                "tags": metadata[name]["tags"],
+                "categories": metadata[name]["categories"],
                 "cluster": cluster_themes.get(name, ""),
             }
         )

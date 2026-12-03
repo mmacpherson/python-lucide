@@ -56,8 +56,19 @@ jobs:
           exit 1
         fi
         echo "Using release $TAG"
-        # Asset name must match config.SEARCH_DB_URL_TEMPLATE
-        gh release download "$TAG" --pattern lucide-search.db \
+        # Asset name must match config.SEARCH_DB_URL_TEMPLATE; releases made
+        # before schema-keyed names carry only the schema-2 lucide-search.db
+        SCHEMA=$(uv run --no-sync python -c "from lucide.config import SEARCH_DB_SCHEMA_VERSION; print(SEARCH_DB_SCHEMA_VERSION)")
+        ASSET="lucide-search-schema${SCHEMA}.db"
+        if ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qx "$ASSET"; then
+          if [ "$SCHEMA" = "2" ]; then
+            ASSET=lucide-search.db
+          else
+            echo "$TAG has no $ASSET" >&2
+            exit 1
+          fi
+        fi
+        gh release download "$TAG" --pattern "$ASSET" \
           --output src/lucide/data/lucide-search.db
 
     - name: Set up Node

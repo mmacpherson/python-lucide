@@ -7,13 +7,14 @@ dev = [
   { include-group = "test-core" },
   "cairosvg>=2.7.0",
   "candle-embed>=0.1.0",
-  "mypy-extensions>=1.0.0",
-  "mypy>=1.0.0",
+  # Only a build requirement, but ty needs it to check hatch_build.py.
+  "hatchling>=1.27,<2",
   "plotly>=5.0.0",
   "pre-commit>=3.0.0",
   "pydantic-ai-slim[google]>=1.0.0",
   "raso>=0.2.0",
   "ruff>=0.1.0",
+  "ty>=1.0.0",
   "types-setuptools>=80.9.0.20250529",
   "typing-extensions>=4.1.0"
 ]
@@ -65,31 +66,6 @@ include = ["src/", "tests/", "build_support.py", "hatch_build.py", "Makefile", "
 [tool.hatch.build.targets.wheel]
 exclude = ["*.db", "*.sql", "src/lucide/data/gemini-icon-descriptions.jsonl", "src/lucide/data/lucide-icon-clusters.json"]
 packages = ["src/lucide"]
-
-[tool.mypy]
-check_untyped_defs = true
-disallow_incomplete_defs = true
-disallow_untyped_calls = false
-disallow_untyped_decorators = true
-disallow_untyped_defs = true
-ignore_missing_imports = true
-no_implicit_optional = true
-python_version = "3.11"
-show_column_numbers = true
-show_error_context = true
-strict_optional = true
-warn_no_return = true
-warn_redundant_casts = true
-warn_return_any = true
-warn_unreachable = true
-warn_unused_configs = true
-warn_unused_ignores = true
-
-[[tool.mypy.overrides]]
-check_untyped_defs = true
-disallow_incomplete_defs = false
-disallow_untyped_defs = false
-module = "tests.*"
 
 [tool.pytest.ini_options]
 addopts = "--cov=lucide --cov-report=term-missing --cov-report=xml --cov-report=html"
@@ -151,6 +127,9 @@ section-order = [
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
+
+[tool.ty.environment]
+python-version = "3.11"
 
 [tool.uv]
 # SQL edits must invalidate uv's cached editable build too.

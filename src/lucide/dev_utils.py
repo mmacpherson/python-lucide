@@ -5,12 +5,15 @@ import contextlib
 import json
 import pathlib
 import sqlite3
+import urllib.error
 import urllib.request
 from datetime import datetime
 from typing import NamedTuple
 
 from .config import DEFAULT_LUCIDE_TAG
 from .db import get_default_db_path, sqlite_ro_uri
+
+UP_TO_DATE_MESSAGE = "All artifacts are up to date!"
 
 
 class VersionStatus(NamedTuple):
@@ -49,11 +52,14 @@ def get_database_metadata() -> tuple[str | None, datetime | None]:
         Tuple of (version, created_at) or (None, None) if not available
     """
     db_path = get_default_db_path()
-    if not db_path or not db_path.exists():
+    if not db_path.exists():
         return None, None
 
     try:
-        with sqlite3.connect(sqlite_ro_uri(db_path), uri=True) as conn:
+        # sqlite3's own context manager only ends the transaction.
+        with contextlib.closing(
+            sqlite3.connect(sqlite_ro_uri(db_path), uri=True)
+        ) as conn:
             cursor = conn.cursor()
 
             # Check if metadata table exists
@@ -117,7 +123,7 @@ def check_version_status() -> VersionStatus:
     latest_version = get_latest_lucide_version()
 
     db_path = get_default_db_path()
-    db_exists = db_path is not None and db_path.exists()
+    db_exists = db_path.exists()
     db_version, db_created_at = get_database_metadata()
     config_modified_at = get_config_modification_time()
 
@@ -159,7 +165,7 @@ def check_version_status() -> VersionStatus:
         )
 
     if not recommendations:
-        recommendations.append("All artifacts are up to date!")
+        recommendations.append(UP_TO_DATE_MESSAGE)
 
     return VersionStatus(
         current_config_version=current_version,
@@ -214,25 +220,10 @@ def print_version_status() -> int:
     print("💡 Recommendations")
     print("-" * 20)
     for rec in status.recommendations:
-        icon = (
-            "⚠️ " if status.needs_update and rec != status.recommendations[-1] else "✅ "
-        )
+        icon = "✅ " if rec == UP_TO_DATE_MESSAGE else "⚠️ "
         print(f"{icon} {rec}")
 
     return 1 if status.needs_update else 0
-
-
-def compare_versions(current: str, latest: str | None) -> bool:
-    """Compare current and latest versions to determine if update is needed.
-
-    Args:
-        current: Current version string
-        latest: Latest version string or None if fetch failed
-
-    Returns:
-        True if update is needed, False otherwise
-    """
-    return latest is not None and current != latest
 
 
 def get_icon_count_from_db(db_path: pathlib.Path | str | None = None) -> int:
@@ -247,11 +238,13 @@ def get_icon_count_from_db(db_path: pathlib.Path | str | None = None) -> int:
     if db_path is None:
         db_path = get_default_db_path()
 
-    if not db_path or not pathlib.Path(db_path).exists():
+    if not pathlib.Path(db_path).exists():
         return 0
 
     try:
-        with sqlite3.connect(sqlite_ro_uri(db_path), uri=True) as conn:
+        with contextlib.closing(
+            sqlite3.connect(sqlite_ro_uri(db_path), uri=True)
+        ) as conn:
             cursor = conn.cursor()
             cursor.execute("SELECT COUNT(*) FROM icons")
             result = cursor.fetchone()

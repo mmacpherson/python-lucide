@@ -1,3 +1,7 @@
+ci:
+  # The ty hook downloads through uv, and pre-commit.ci hooks have no network.
+  # The lint job in ci.yml runs it instead.
+  skip: [ty]
 repos:
 - repo: https://github.com/pre-commit/pre-commit-hooks
   rev: v6.0.0
@@ -35,9 +39,7 @@ repos:
     exclude: ^uv\.lock$
   - id: pretty-format-yaml
     args: [--autofix, --indent, '2']
-- repo: https://github.com/pre-commit/mirrors-mypy
-  rev: v2.4.1
+- repo: https://github.com/astral-sh/ty-pre-commit
+  rev: v1.0.0
   hooks:
-  - id: mypy
-    additional_dependencies: [mypy-extensions>=1.0.0, typing-extensions>=4.1.0, types-setuptools, pydantic>=2.0.0]
-    exclude: ^tests/
+  - id: ty
