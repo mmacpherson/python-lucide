@@ -5,8 +5,12 @@ import email.message
 import hashlib
 import io
 import json
+import os
+import pathlib
 import re
+import shutil
 import sqlite3
+import subprocess
 import urllib.error
 from typing import Any, ClassVar
 from unittest import mock
@@ -124,38 +128,6 @@ def sample_jsonl(jsonl_path):
 
 
 # --- Tests ---
-
-
-class TestEnsureSearchTables:
-    def test_creates_tables(self, search_db):
-        build_search.ensure_search_tables(search_db)
-
-        conn = sqlite3.connect(search_db)
-        tables = {
-            row[0]
-            for row in conn.execute(
-                "SELECT name FROM sqlite_master WHERE type='table'"
-            ).fetchall()
-        }
-        conn.close()
-
-        assert "icon_descriptions" in tables
-        assert "icon_embeddings" in tables
-        assert "metadata" in tables
-
-    def test_idempotent(self, search_db):
-        build_search.ensure_search_tables(search_db)
-        build_search.ensure_search_tables(search_db)
-
-        conn = sqlite3.connect(search_db)
-        tables = {
-            row[0]
-            for row in conn.execute(
-                "SELECT name FROM sqlite_master WHERE type='table'"
-            ).fetchall()
-        }
-        conn.close()
-        assert "icon_descriptions" in tables
 
 
 class TestReadIconMetadata:
@@ -981,3 +953,103 @@ class TestSearchDataCommands:
         assert report["descriptions"]["missing"] == 1
         assert report["descriptions"]["stale"] == 1
         assert report["layout_fitted"] is True
+
+    def test_data_check_lists_each_layout_problem_once(
+        self, data_dir, monkeypatch, capsys
+    ):
+        monkeypatch.setattr("lucide_data.build_clusters.name_clusters", _name_all)
+        assert _run("cluster", *self._paths(data_dir), "--allow-paid") == 0
+        clusters = data_dir / "lucide-icon-clusters.json"
+        layout = json.loads(clusters.read_text())
+        del layout["coords"]["icon-07"]
+        clusters.write_text(json.dumps(layout))
+        capsys.readouterr()
+
+        search_db = ["--search-db", str(data_dir / "lucide-search.db")]
+        assert _run("data", "check", *self._paths(data_dir), *search_db) == 1
+        out = capsys.readouterr().out
+        assert out.count("icons without map coordinates") == 1
+
+    def test_missing_clusters_file_is_the_only_layout_complaint(
+        self, data_dir, monkeypatch, capsys
+    ):
+        monkeypatch.setattr("lucide_data.build_clusters.name_clusters", _name_all)
+        assert _run("cluster", *self._paths(data_dir), "--allow-paid") == 0
+        (data_dir / "lucide-icon-clusters.json").unlink()
+        capsys.readouterr()
+
+        search_db = ["--search-db", str(data_dir / "lucide-search.db")]
+        assert _run("data", "check", *self._paths(data_dir), *search_db) == 1
+        out = capsys.readouterr().out
+        assert "clusters file not found" in out
+        assert "does not match the clusters file" not in out
+
+    def test_layout_is_not_fitted_without_its_fit_input(
+        self, data_dir, monkeypatch, capsys
+    ):
+        monkeypatch.setattr("lucide_data.build_clusters.name_clusters", _name_all)
+        assert _run("cluster", *self._paths(data_dir), "--allow-paid") == 0
+        (data_dir / "lucide-icon-clusters-fit.npy").unlink()
+        capsys.readouterr()
+
+        _run("data", "check", *self._paths(data_dir), "--json")
+        assert json.loads(capsys.readouterr().out)["layout_fitted"] is False
+
+    def test_rebuild_with_nothing_new_leaves_the_clusters_file_alone(
+        self, data_dir, monkeypatch
+    ):
+        monkeypatch.setattr("lucide_data.build_clusters.name_clusters", _name_all)
+        assert _run("cluster", *self._paths(data_dir), "--allow-paid") == 0
+        clusters = data_dir / "lucide-icon-clusters.json"
+        os.utime(clusters, ns=(0, 0))
+
+        assert _run("build-search", *self._paths(data_dir)) == 0
+        assert clusters.stat().st_mtime_ns == 0
+
+    def test_describe_help_matches_its_dry_run_exit_status(self, capsys):
+        with pytest.raises(SystemExit):
+            _run("describe", "--help")
+        help_text = " ".join(capsys.readouterr().out.split())
+        assert "exits 0" in help_text
+        assert "2 " not in help_text.split("Exit status:")[1]
+
+    def test_verbose_logs_the_traceback(self, data_dir, capsys, caplog):
+        args = ("build-search", *self._paths(data_dir))
+        assert _run(*args) == 1
+        assert "Run with --verbose" in capsys.readouterr().err
+        assert "Traceback" not in caplog.text
+
+        assert _run(*args, "--verbose") == 1
+        assert "Run with --verbose" not in capsys.readouterr().err
+        assert "FileNotFoundError" in caplog.text
+        assert "Traceback" in caplog.text
+
+
+_REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+@pytest.mark.skipif(shutil.which("make") is None, reason="needs make")
+@pytest.mark.parametrize(
+    ("allow_paid", "expected"),
+    [(None, False), ("1", True), ("0", None), ("false", None), ("yes", None)],
+)
+def test_makefile_passes_allow_paid_only_for_1(allow_paid, expected):
+    """ALLOW_PAID=1 alone turns paid calls on; other values are rejected."""
+    env = {k: v for k, v in os.environ.items() if k not in {"ALLOW_PAID", "MAKEFLAGS"}}
+    argv = ["make", "-n", "describe", "recluster", "DEFAULT_LUCIDE_TAG=0.0.0"]
+    if allow_paid is not None:
+        argv.append(f"ALLOW_PAID={allow_paid}")
+    result = subprocess.run(
+        argv, cwd=_REPO_ROOT, env=env, capture_output=True, text=True, check=False
+    )
+    if expected is None:
+        assert result.returncode != 0
+        assert "ALLOW_PAID must be 1 or unset" in result.stderr
+        assert "lucide_data" not in result.stdout
+    else:
+        assert result.returncode == 0, result.stderr
+        commands = [
+            line for line in result.stdout.splitlines() if "lucide_data" in line
+        ]
+        assert len(commands) == 2
+        assert all(("--allow-paid" in c) is expected for c in commands)

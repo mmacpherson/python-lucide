@@ -1,6 +1,7 @@
 """Tests for cluster naming and the shipped cluster data."""
 
 import json
+import os
 import pathlib
 
 import numpy as np
@@ -11,6 +12,7 @@ from pydantic_ai.models.test import TestModel
 
 from lucide_data.build_clusters import (
     MAX_THEME_LENGTH,
+    NOISE,
     PlacementError,
     _sanitize_theme,
     discover_clusters,
@@ -19,6 +21,7 @@ from lucide_data.build_clusters import (
     name_clusters,
     place_icons,
     placeholder_clusters,
+    placement_vote,
     save_clusters,
     theme_changes,
 )
@@ -221,12 +224,41 @@ class TestPlaceIcons:
         with pytest.raises(PlacementError, match="no stored fit"):
             place_icons(data, [*names, "new"], np.vstack([matrix, *_near(0, 1)]))
 
+    def test_no_op_leaves_the_clusters_file_untouched(self, fitted):
+        path, names, matrix = fitted
+        os.utime(path, ns=(0, 0))
+        data = load_clusters(path)
+        assert place_icons(data, names, matrix) == []
+        save_clusters(data, path)
+        assert path.stat().st_mtime_ns == 0
+
+        keep = names[1:]
+        place_icons(data, keep, matrix[1:])
+        save_clusters(data, path)
+        assert path.stat().st_mtime_ns != 0
+        assert names[0] not in json.loads(path.read_text())["coords"]
+
     def test_layout_that_no_longer_refits_is_refused(self, fitted):
         path, names, matrix = fitted
         data = load_clusters(path)
         data["coords"]["g0-00"] = [99.0, 99.0]
         with pytest.raises(PlacementError, match="moved icons"):
             place_icons(data, [*names, "new"], np.vstack([matrix, *_near(0, 1)]))
+
+
+class TestPlacementVote:
+    def test_majority_wins(self):
+        assert placement_vote(["3"] * 6 + ["4"] * 4) == "3"
+
+    def test_half_share_without_a_tie_wins(self):
+        assert placement_vote(["3"] * 5 + ["4"] * 3 + ["5"] * 2) == "3"
+
+    def test_tie_goes_to_noise(self):
+        assert placement_vote(["3"] * 5 + ["4"] * 5) == NOISE
+        assert placement_vote(["4"] * 5 + ["3"] * 5) == NOISE
+
+    def test_too_small_a_share_goes_to_noise(self):
+        assert placement_vote(["3"] * 4 + ["4"] * 3 + ["5"] * 3) == NOISE
 
 
 class TestReclusterSummaries:

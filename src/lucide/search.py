@@ -185,7 +185,14 @@ def _prune_cached_search_dbs(keep: pathlib.Path) -> None:
     """Delete cached search DBs for other versions that have aged out."""
     cutoff = time.time() - SEARCH_DB_CACHE_RETENTION_DAYS * 86400
     for path in keep.parent.glob("lucide-search-*.db"):
-        if path != keep and path.stat().st_mtime < cutoff:
+        if path == keep:
+            continue
+        # Another process may prune the same cache concurrently
+        try:
+            aged_out = path.stat().st_mtime < cutoff
+        except FileNotFoundError:
+            continue
+        if aged_out:
             path.unlink(missing_ok=True)
 
 

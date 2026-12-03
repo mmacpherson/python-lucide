@@ -1,12 +1,16 @@
 """Build-time pipeline for generating icon search data.
 
-Used by the ``lucide-db`` CLI and CI to produce descriptions (via a VLM) and
-embeddings (via candle-embed) for semantic icon search.  Not imported at runtime
-by library consumers.
+Run by maintainers and CI through ``python -m lucide_data`` (the Makefile's
+``describe``, ``build-search``, ``recluster`` and ``data-check`` targets).
+This dev-only package is not in the wheel.
 
 Pipeline:
-    1. ``generate_descriptions()`` — call VLM, write JSONL
-    2. ``build_search_db()`` — read JSONL, compute embeddings, write SQLite
+    1. ``generate_descriptions()`` — call the VLM for missing or stale
+       icons, append to the JSONL, then compact it
+    2. ``build_search_db()`` — read the JSONL, embed once per model, place
+       new icons into the fixed cluster layout (or, with ``recluster``,
+       re-fit and rename it), and write the SQLite search DB
+    3. ``check_search_data()`` — read-only report and release gate
 
 The JSONL file is the durable source of truth for descriptions.  The SQLite
 search DB is a derived artifact rebuilt from it.
@@ -1088,8 +1092,21 @@ def search_db_problems(
 
     icon_names, icons_version = _read_icons_db_info(icons_db_path)
     clusters_data = json.loads(clusters_path.read_text())
-    problems = cluster_layout_problems(clusters_data, icon_names)
+    return cluster_layout_problems(clusters_data, icon_names) + _built_db_problems(
+        search_db_path, clusters_data, icon_names, icons_version
+    )
 
+
+def _built_db_problems(
+    search_db_path: pathlib.Path,
+    clusters_data: dict,
+    icon_names: set[str],
+    icons_version: str | None,
+) -> list[str]:
+    """Problems with the search DB itself, beyond the cluster layout."""
+    if not search_db_path.is_file():
+        return [f"search database not built: {search_db_path}"]
+    problems: list[str] = []
     conn = sqlite3.connect(sqlite_ro_uri(search_db_path), uri=True)
     try:
         meta = dict(conn.execute("SELECT key, value FROM metadata").fetchall())
@@ -1136,7 +1153,9 @@ def search_db_problems(
         for name in cluster.get("icons", [])
         if name in icon_names
     }
-    if set(db_rows) != expected:
+    # With no clusters file there is nothing to match; its absence is
+    # reported by the caller
+    if clusters_data and set(db_rows) != expected:
         problems.append(
             "icon_clusters does not match the clusters file"
             f" ({len(set(db_rows) ^ expected)} differing rows)"
@@ -1180,8 +1199,8 @@ class DataReport:
         duplicate_lines: Extra JSONL lines beyond one per icon (compaction
             pending, e.g. after an interrupted describe run).
         placed: Icons placed into the layout since its last full fit.
-        layout_fitted: Whether the clusters file has a stored fit, which
-            placing new icons requires.
+        layout_fitted: Whether the clusters file has a stored fit and its
+            fit input file exists, which placing new icons requires.
         problems: Everything that should block publishing.
     """
 
@@ -1221,6 +1240,8 @@ def check_search_data(
     Returns:
         Counts per stage and the list of blocking problems.
     """
+    from .build_clusters import fit_matrix_path  # noqa: PLC0415
+
     statuses, _, inputs = description_plan(icons_db_path, jsonl_path)
     records = load_descriptions_jsonl(jsonl_path) if jsonl_path.exists() else {}
     lines = (
@@ -1251,7 +1272,11 @@ def check_search_data(
     else:
         problems += cluster_layout_problems(clusters_data, set(inputs))
     if search_db_path is not None:
-        problems += search_db_problems(search_db_path, icons_db_path, clusters_path)
+        # Layout problems are already listed above; only add the DB's own
+        icon_names, icons_version = _read_icons_db_info(icons_db_path)
+        problems += _built_db_problems(
+            search_db_path, clusters_data, icon_names, icons_version
+        )
 
     return DataReport(
         icons=len(statuses),
@@ -1259,20 +1284,7 @@ def check_search_data(
         orphaned=len(set(records) - set(statuses)),
         duplicate_lines=lines - len(records),
         placed=len(clusters_data.get("placed", [])),
-        layout_fitted=bool(clusters_data.get("fit")),
+        layout_fitted=bool(clusters_data.get("fit"))
+        and fit_matrix_path(clusters_path).is_file(),
         problems=problems,
     )
-
-
-# Keep this around for the test suite and backward compat with the CLI
-def ensure_search_tables(search_db_path: pathlib.Path) -> None:
-    """Create the search DB tables if they don't exist (idempotent).
-
-    Args:
-        search_db_path: Path to the search SQLite database file.
-    """
-    conn = sqlite3.connect(search_db_path)
-    try:
-        _ensure_search_tables(conn)
-    finally:
-        conn.close()

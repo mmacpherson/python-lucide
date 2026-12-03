@@ -11,7 +11,7 @@ LUCIDE_DATA_CMD := $(UV_CMD) run python -m lucide_data
 # Get default Lucide tag from the package's config.py
 PYTHON_CMD_FOR_TAG := $(UV_CMD) run python -c "from lucide.config import DEFAULT_LUCIDE_TAG; print(DEFAULT_LUCIDE_TAG)"
 DEFAULT_LUCIDE_TAG := $(shell $(PYTHON_CMD_FOR_TAG))
-# Allow overriding the tag via make argument, e.g., make db TAG=0.500.0
+# Allow overriding the tag via make argument, e.g., make lucide-db TAG=0.500.0
 TAG ?= $(DEFAULT_LUCIDE_TAG)
 DB_OUTPUT_PATH := src/lucide/data/lucide-icons.db
 SEARCH_DB_OUTPUT_PATH := src/lucide/data/lucide-search.db
@@ -19,7 +19,7 @@ DESCRIPTIONS_JSONL := src/lucide/data/gemini-icon-descriptions.jsonl
 VENV_DIR := .venv
 
 # Phony targets prevent conflicts with files of the same name.
-.PHONY: help default env lucide-db restore-db describe build-search recluster data-check search-data lucide-db-full test install-hooks run-hooks-all-files check-lucide-version clean nuke
+.PHONY: help default env lucide-db restore-db describe build-search recluster data-check search-data lucide-db-full test install-hooks update-hooks run-hooks-all-files check-lucide-version clean nuke
 
 # Default target
 default: help
@@ -67,9 +67,16 @@ restore-db:
 	$(UV_CMD) run python build_support.py restore
 
 # Paid steps (describe, recluster) only run with ALLOW_PAID=1; without it,
-# describe reports what it would do and recluster refuses.
+# describe reports what it would do and recluster refuses. Any other value is
+# an error, so ALLOW_PAID=0 or ALLOW_PAID=false can't turn paid calls on.
 ALLOW_PAID ?=
-PAID_FLAG := $(if $(ALLOW_PAID),--allow-paid,)
+ifeq ($(ALLOW_PAID),1)
+PAID_FLAG := --allow-paid
+else ifeq ($(ALLOW_PAID),)
+PAID_FLAG :=
+else
+$(error ALLOW_PAID must be 1 or unset, not "$(ALLOW_PAID)")
+endif
 
 describe:
 	@echo "Generating icon descriptions..."
