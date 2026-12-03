@@ -84,6 +84,41 @@ jobs:
     - name: Run tests
       run: make test
 
+  web:
+    name: Web app (check, test, build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Set up Node
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7
+      with:
+        node-version: '22'  # as deploy-search.yml; the tests need 22.18+
+        cache: npm
+        cache-dependency-path: web/package-lock.json
+
+    - name: Install Node dependencies
+      run: npm ci
+      env:
+        # See deploy-search.yml: the CUDA download the browser build never
+        # uses now 404s.
+        ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+
+    - name: Type-check
+      run: npm run check
+
+    - name: Test
+      run: npm test
+
+    - name: Build
+      run: npm run build
+
   dist:
     name: Build the package; import the installed wheel
     runs-on: ubuntu-latest

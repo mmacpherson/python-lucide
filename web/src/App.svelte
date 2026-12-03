@@ -59,10 +59,12 @@
 
   // Toast state
   let toastMsg = $state("");
+  let toastFailed = $state(false);
   let toastTimeout: ReturnType<typeof setTimeout> | null = null;
 
-  function showToast(msg: string) {
+  function showToast(msg: string, failed = false) {
     toastMsg = msg;
+    toastFailed = failed;
     if (toastTimeout) clearTimeout(toastTimeout);
     toastTimeout = setTimeout(() => { toastMsg = ""; }, 1700);
   }
@@ -123,7 +125,7 @@
 
 <div class="toast" class:show={!!toastMsg}>
   {#if toastMsg}
-    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d={toastFailed ? "M18 6 6 18M6 6l12 12" : "M20 6 9 17l-5-5"}/></svg>
     {toastMsg}
   {/if}
 </div>
