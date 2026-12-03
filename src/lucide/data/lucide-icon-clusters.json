@@ -1,46 +1,5 @@
 {
   "clusters": {
-    "37": {
-      "icons": [
-        "a-arrow-down",
-        "a-arrow-up",
-        "a-large-small",
-        "baseline",
-        "case-lower",
-        "case-sensitive",
-        "case-upper",
-        "italic",
-        "languages",
-        "letter-spacing",
-        "letters",
-        "line-height",
-        "spell-check",
-        "spell-check-2",
-        "text-initial",
-        "underline",
-        "whole-word"
-      ],
-      "theme": "Text Formatting & Language"
-    },
-    "57": {
-      "icons": [
-        "accessibility",
-        "atom",
-        "earth",
-        "globe",
-        "globe-ban",
-        "globe-check",
-        "globe-code",
-        "globe-lock",
-        "globe-off",
-        "monitor-activity",
-        "radiation",
-        "scan-heart",
-        "square-activity",
-        "stethoscope"
-      ],
-      "theme": "Global Systems Diagnostics"
-    },
     "-1": {
       "icons": [
         "activity",
@@ -449,78 +408,48 @@
       ],
       "theme": "Unclustered"
     },
-    "109": {
+    "0": {
       "icons": [
-        "ad",
-        "badge-minus",
-        "badge-x",
-        "bookmark-minus",
-        "bookmark-off",
-        "bookmark-x",
-        "heart-minus",
-        "heart-x",
-        "image-minus",
-        "mail-minus",
-        "mail-x",
-        "tag",
-        "user-minus",
-        "user-round-minus",
-        "user-round-x",
-        "user-x"
+        "mars",
+        "mars-stroke",
+        "non-binary",
+        "transgender",
+        "venus",
+        "venus-and-mars"
       ],
-      "theme": "Discard & Unmark"
+      "theme": "Gender Identity Symbols"
     },
-    "18": {
+    "1": {
       "icons": [
-        "alarm-clock",
-        "alarm-clock-plus",
-        "clipboard-clock",
-        "clock",
-        "clock-1",
-        "clock-10",
-        "clock-11",
-        "clock-12",
-        "clock-2",
-        "clock-3",
-        "clock-4",
-        "clock-5",
-        "clock-6",
-        "clock-7",
-        "clock-8",
-        "clock-9",
-        "clock-arrow-down",
-        "clock-arrow-left",
-        "clock-arrow-right",
-        "clock-check",
-        "clock-fading",
-        "clock-plus",
-        "file-clock",
-        "folder-clock",
-        "hourglass",
-        "list-clock",
-        "timer",
-        "timer-off",
-        "timer-reset",
-        "watch"
+        "zodiac-aquarius",
+        "zodiac-aries",
+        "zodiac-cancer",
+        "zodiac-capricorn",
+        "zodiac-gemini",
+        "zodiac-leo",
+        "zodiac-libra",
+        "zodiac-ophiuchus",
+        "zodiac-pisces",
+        "zodiac-sagittarius",
+        "zodiac-scorpio",
+        "zodiac-taurus",
+        "zodiac-virgo"
       ],
-      "theme": "Time Keeping Instruments"
+      "theme": "Zodiac Constellation Symbols"
     },
-    "77": {
+    "2": {
       "icons": [
-        "alarm-clock-minus",
-        "alarm-clock-off",
-        "bell",
-        "bell-check",
-        "bell-dot",
-        "bell-minus",
-        "bell-off",
-        "bell-plus",
-        "bell-ring",
-        "concierge-bell",
-        "lightbulb-off",
-        "whistle"
+        "square-text-align-bottom-center",
+        "square-text-align-bottom-left",
+        "square-text-align-bottom-right",
+        "square-text-align-middle-center",
+        "square-text-align-middle-left",
+        "square-text-align-middle-right",
+        "square-text-align-top-center",
+        "square-text-align-top-left",
+        "square-text-align-top-right"
       ],
-      "theme": "Sound & Alert Controls"
+      "theme": "Square Text Alignment"
     },
     "3": {
       "icons": [
@@ -551,6 +480,107 @@
       ],
       "theme": "Layout Alignment Controls"
     },
+    "4": {
+      "icons": [
+        "text-align-center",
+        "text-align-end",
+        "text-align-justify",
+        "text-align-justify-center",
+        "text-align-justify-end",
+        "text-align-justify-start",
+        "text-align-start"
+      ],
+      "theme": "Text Alignment Options"
+    },
+    "5": {
+      "icons": [
+        "ticket",
+        "ticket-check",
+        "ticket-minus",
+        "ticket-percent",
+        "ticket-plus",
+        "ticket-slash",
+        "ticket-x",
+        "tickets",
+        "tickets-plane"
+      ],
+      "theme": "Ticket Operations"
+    },
+    "6": {
+      "icons": [
+        "badge-exclamation-point",
+        "battery-exclamation-point",
+        "bomb",
+        "book-exclamation-point",
+        "circle-exclamation-point",
+        "clock-exclamation-point",
+        "cloud-exclamation-point",
+        "exclamation-mark",
+        "file-exclamation-point",
+        "mail-exclamation-point",
+        "message-circle-exclamation-point",
+        "message-square-exclamation-point",
+        "octagon-exclamation-point",
+        "search-exclamation-point",
+        "square-exclamation-point",
+        "triangle-exclamation-point",
+        "user-exclamation-point",
+        "user-round-clock",
+        "user-round-exclamation-point"
+      ],
+      "theme": "Critical Alerts"
+    },
+    "7": {
+      "icons": [
+        "folder-git",
+        "folder-git-2",
+        "folder-root",
+        "git-branch",
+        "git-branch-minus",
+        "git-branch-plus",
+        "git-commit-horizontal",
+        "git-commit-vertical",
+        "git-compare",
+        "git-compare-arrows",
+        "git-fork",
+        "git-graph",
+        "git-merge",
+        "git-merge-conflict",
+        "git-pull-request",
+        "git-pull-request-arrow",
+        "git-pull-request-closed",
+        "git-pull-request-create",
+        "git-pull-request-create-arrow",
+        "git-pull-request-draft"
+      ],
+      "theme": "Git Workflow Tools"
+    },
+    "8": {
+      "icons": [
+        "biohazard",
+        "brick-wall-shield",
+        "germ",
+        "germ-off",
+        "shield",
+        "shield-ban",
+        "shield-check",
+        "shield-cog",
+        "shield-cog-corner",
+        "shield-ellipsis",
+        "shield-exclamation-point",
+        "shield-half",
+        "shield-house",
+        "shield-keyhole",
+        "shield-minus",
+        "shield-off",
+        "shield-plus",
+        "shield-question-mark",
+        "shield-x",
+        "virus",
+        "virus-off"
+      ],
+      "theme": "Threat Protection Shields"
+    },
     "9": {
       "icons": [
         "amphora",
@@ -565,226 +595,169 @@
       ],
       "theme": "Lab Glassware"
     },
-    "67": {
+    "10": {
       "icons": [
-        "anchor",
-        "caravan",
-        "lighthouse",
-        "sailboat",
-        "ship",
-        "ship-cargo",
-        "ship-wheel",
-        "truck"
+        "arrows-from-axis-dashed-horizontal",
+        "arrows-from-axis-dashed-vertical",
+        "arrows-from-axis-horizontal",
+        "arrows-from-axis-vertical",
+        "arrows-to-axis-dashed-horizontal",
+        "arrows-to-axis-dashed-vertical",
+        "arrows-to-axis-horizontal",
+        "arrows-to-axis-vertical",
+        "carets-from-axis-dashed-horizontal",
+        "carets-from-axis-dashed-vertical",
+        "carets-from-axis-horizontal",
+        "carets-from-axis-vertical",
+        "carets-to-axis-dashed-horizontal",
+        "carets-to-axis-dashed-vertical",
+        "carets-to-axis-horizontal",
+        "carets-to-axis-vertical",
+        "chevrons-from-axis-dashed-horizontal",
+        "chevrons-from-axis-dashed-vertical",
+        "chevrons-from-axis-horizontal",
+        "chevrons-from-axis-vertical",
+        "chevrons-to-axis-dashed-horizontal",
+        "chevrons-to-axis-dashed-vertical",
+        "chevrons-to-axis-horizontal",
+        "chevrons-to-axis-vertical",
+        "square-axis-dashed-horizontal",
+        "square-axis-dashed-vertical",
+        "square-axis-horizontal",
+        "square-axis-vertical"
       ],
-      "theme": "Expedition & Freight"
+      "theme": "Axis Direction Markers"
     },
-    "89": {
+    "11": {
       "icons": [
-        "angle",
-        "diameter",
-        "drafting-compass",
-        "ellipse",
-        "hexagon",
-        "pencil-ruler",
-        "pentagon",
-        "pyramid",
-        "radius",
-        "ruler",
-        "ruler-dimension-line",
-        "shapes",
-        "square-dimensions",
-        "square-round-corner",
-        "square-square",
-        "squares-intersect",
-        "squircle",
-        "tangent",
-        "triangle",
-        "vector-polygon",
-        "vector-square"
+        "calendar-chevrons-left",
+        "calendar-chevrons-right",
+        "chevron-down",
+        "chevron-first",
+        "chevron-last",
+        "chevron-left",
+        "chevron-right",
+        "chevron-up",
+        "chevrons-down",
+        "chevrons-down-up",
+        "chevrons-down-up-offset",
+        "chevrons-left",
+        "chevrons-left-right",
+        "chevrons-left-right-ellipsis",
+        "chevrons-right",
+        "chevrons-right-left",
+        "chevrons-right-left-offset",
+        "chevrons-up",
+        "chevrons-up-down",
+        "circle-chevron-down",
+        "circle-chevron-left",
+        "circle-chevron-right",
+        "circle-chevron-up",
+        "circle-chevrons-down",
+        "circle-chevrons-left",
+        "circle-chevrons-right",
+        "circle-chevrons-up",
+        "list-chevrons-down-up",
+        "list-chevrons-up-down",
+        "list-collapse",
+        "rewind",
+        "rocket",
+        "square-chevron-down",
+        "square-chevron-left",
+        "square-chevron-right",
+        "square-chevron-up",
+        "square-chevrons-down",
+        "square-chevrons-left",
+        "square-chevrons-right",
+        "square-chevrons-up"
       ],
-      "theme": "Geometric Design Tools"
+      "theme": "Directional Navigation"
     },
-    "47": {
+    "12": {
       "icons": [
-        "anvil",
-        "axe",
-        "bandage",
-        "bolt",
-        "drill",
-        "gavel",
-        "hammer",
-        "mound-shovel",
-        "pickaxe",
-        "ribbon",
-        "robot-arm",
-        "screw",
-        "screwdriver",
-        "shovel",
-        "tool-case",
-        "toolbox",
-        "wrench",
-        "wrench-off"
+        "map-minus",
+        "map-pin",
+        "map-pin-check",
+        "map-pin-check-inside",
+        "map-pin-house",
+        "map-pin-minus",
+        "map-pin-minus-inside",
+        "map-pin-off",
+        "map-pin-pen",
+        "map-pin-plus",
+        "map-pin-plus-inside",
+        "map-pin-search",
+        "map-pin-x",
+        "map-pin-x-inside",
+        "map-pinned",
+        "map-plus",
+        "pin",
+        "pin-off"
       ],
-      "theme": "Tools & Project Essentials"
+      "theme": "Interactive Map Pins"
     },
-    "76": {
+    "13": {
       "icons": [
-        "aperture",
-        "binoculars",
-        "closed-caption",
-        "contrast",
-        "eye",
-        "eye-closed",
-        "eye-dashed",
-        "eye-off",
-        "focus",
-        "ghost",
-        "glasses",
-        "hat-glasses",
-        "lens",
-        "lens-concave",
-        "lens-convex",
-        "microscope",
-        "mirror-rectangular",
-        "mirror-round",
-        "opacity",
-        "scan-eye",
-        "telescope",
-        "venetian-mask",
-        "view"
+        "boxes-linked",
+        "diagram-flow-horizontal",
+        "diagram-flow-vertical",
+        "diagram-sankey",
+        "graph-hub",
+        "graph-path",
+        "graph-ring",
+        "graph-star",
+        "link",
+        "link-2",
+        "link-2-off",
+        "network",
+        "share",
+        "share-2",
+        "unlink",
+        "unlink-2",
+        "waypoints",
+        "workflow"
       ],
-      "theme": "Visual Perception & Optics"
+      "theme": "Flow and Relationship Mapping"
     },
-    "69": {
+    "14": {
       "icons": [
-        "app-window",
-        "app-window-mac",
-        "app-window-mac-minus",
-        "app-window-mac-plus",
-        "app-window-minus",
-        "app-window-plus",
-        "columns-2-plus-left",
-        "columns-2-plus-right",
-        "dock",
-        "globe-plus",
-        "grid-3x3-off",
-        "layout-grid-plus",
-        "rectangle-horizontal-plus",
-        "rows-2-plus-bottom",
-        "rows-2-plus-top",
-        "square-plus-corner"
+        "chart-bar-decreasing",
+        "chart-column-decreasing",
+        "chart-no-axes-column-decreasing",
+        "trending-down",
+        "trending-up",
+        "trending-up-down"
       ],
-      "theme": "Adjusting Window Layouts"
+      "theme": "Performance Trends"
     },
-    "106": {
+    "15": {
       "icons": [
-        "archive",
-        "database-plus",
-        "door-closed-package",
-        "file-archive",
-        "file-box",
-        "file-database",
-        "file-image",
-        "file-search-corner",
-        "folder",
-        "folder-archive",
-        "folder-closed",
-        "folder-code",
-        "folder-network",
-        "folder-open",
-        "folder-open-dot",
-        "folder-search",
-        "folder-tree",
-        "package",
-        "package-2",
-        "package-open"
+        "chart-area",
+        "chart-bar",
+        "chart-bar-big",
+        "chart-bar-increasing",
+        "chart-bar-stacked",
+        "chart-bell-curve",
+        "chart-candlestick",
+        "chart-column",
+        "chart-column-big",
+        "chart-column-increasing",
+        "chart-column-stacked",
+        "chart-line",
+        "chart-no-axes-column",
+        "chart-no-axes-column-increasing",
+        "chart-no-axes-combined",
+        "chart-pie",
+        "chart-quadrant",
+        "chart-radar",
+        "chart-scatter",
+        "chart-spline",
+        "file-chart-column",
+        "file-chart-column-increasing",
+        "file-chart-line",
+        "file-chart-pie"
       ],
-      "theme": "Managed Information Storage"
-    },
-    "35": {
-      "icons": [
-        "archive-arrow-down",
-        "arrow-down-to-line",
-        "arrow-up-from-line",
-        "book-down",
-        "book-up",
-        "book-up-2",
-        "forward",
-        "send-horizontal"
-      ],
-      "theme": "Send and Receive"
-    },
-    "107": {
-      "icons": [
-        "archive-x",
-        "copy",
-        "database-minus",
-        "database-x",
-        "file",
-        "file-diff",
-        "file-minus",
-        "file-minus-corner",
-        "file-plus",
-        "file-plus-corner",
-        "file-stack",
-        "file-x",
-        "file-x-corner",
-        "files",
-        "folder-minus",
-        "folder-plus",
-        "folder-plus-corner",
-        "folder-x",
-        "folders",
-        "funnel-plus",
-        "funnel-x",
-        "image-plus",
-        "layers-minus",
-        "layers-plus",
-        "list-filter-plus",
-        "list-minus",
-        "list-plus",
-        "list-x",
-        "package-minus",
-        "package-pen",
-        "package-plus",
-        "package-x",
-        "save",
-        "save-all",
-        "save-off",
-        "save-pen",
-        "save-plus",
-        "shredder",
-        "trash",
-        "trash-off"
-      ],
-      "theme": "Data Asset Management"
-    },
-    "64": {
-      "icons": [
-        "armchair",
-        "balcony",
-        "bed",
-        "bed-double",
-        "bed-single",
-        "blinds",
-        "fence",
-        "flame-kindling",
-        "heater",
-        "hotel",
-        "house",
-        "house-heart",
-        "house-plus",
-        "houses",
-        "lamp",
-        "lamp-ceiling",
-        "lamp-desk",
-        "lamp-floor",
-        "lamp-wall-down",
-        "lamp-wall-up",
-        "rocking-chair",
-        "sofa"
-      ],
-      "theme": "Cozy Home Living"
+      "theme": "Visual Data Analytics"
     },
     "16": {
       "icons": [
@@ -833,365 +806,6 @@
       ],
       "theme": "Global Currencies"
     },
-    "34": {
-      "icons": [
-        "arrow-big-down",
-        "arrow-big-left",
-        "arrow-big-left-dash",
-        "arrow-big-right",
-        "arrow-big-right-dash",
-        "arrow-big-up",
-        "arrow-big-up-dash",
-        "arrow-down",
-        "arrow-down-left",
-        "arrow-down-right",
-        "arrow-down-to-dot",
-        "arrow-down-up",
-        "arrow-left",
-        "arrow-left-from-line",
-        "arrow-left-right",
-        "arrow-left-to-line",
-        "arrow-right",
-        "arrow-right-from-line",
-        "arrow-right-left",
-        "arrow-right-to-line",
-        "arrow-up",
-        "arrow-up-down",
-        "arrow-up-from-dot",
-        "arrow-up-left",
-        "arrow-up-right",
-        "bow-arrow",
-        "bring-to-front",
-        "circle-arrow-down",
-        "circle-arrow-left",
-        "circle-arrow-right",
-        "circle-arrow-up",
-        "circle-fading-arrow-up",
-        "corner-down-left",
-        "corner-down-right",
-        "corner-left-down",
-        "corner-left-up",
-        "corner-right-down",
-        "corner-right-up",
-        "corner-up-left",
-        "corner-up-right",
-        "elevator",
-        "flag-triangle-left",
-        "flag-triangle-right",
-        "layer-arrow-up",
-        "layers-arrow-up",
-        "layout-arrow-down",
-        "layout-arrow-right",
-        "milestone",
-        "move-diagonal-2",
-        "move-down",
-        "move-down-left",
-        "move-down-right",
-        "move-horizontal",
-        "move-left",
-        "move-right",
-        "move-up",
-        "move-up-left",
-        "move-up-right",
-        "replace",
-        "replace-all",
-        "send-to-back",
-        "signpost",
-        "signpost-big",
-        "square-arrow-down",
-        "square-arrow-down-left",
-        "square-arrow-down-right",
-        "square-arrow-left",
-        "square-arrow-right",
-        "square-arrow-up",
-        "square-arrow-up-left",
-        "square-arrow-up-right",
-        "stairs-arrow-down-left",
-        "stairs-arrow-up-right",
-        "text-wrap",
-        "triangle-right"
-      ],
-      "theme": "Directional Arrows"
-    },
-    "27": {
-      "icons": [
-        "arrow-down-0-1",
-        "arrow-down-1-0",
-        "arrow-down-a-z",
-        "arrow-down-narrow-wide",
-        "arrow-down-wide-narrow",
-        "arrow-down-z-a",
-        "arrow-up-0-1",
-        "arrow-up-1-0",
-        "arrow-up-a-z",
-        "arrow-up-narrow-wide",
-        "arrow-up-wide-narrow",
-        "arrow-up-z-a",
-        "decimals-arrow-left",
-        "list-indent-increase",
-        "list-sort-ascending",
-        "list-sort-descending"
-      ],
-      "theme": "Sort and Arrange"
-    },
-    "10": {
-      "icons": [
-        "arrows-from-axis-dashed-horizontal",
-        "arrows-from-axis-dashed-vertical",
-        "arrows-from-axis-horizontal",
-        "arrows-from-axis-vertical",
-        "arrows-to-axis-dashed-horizontal",
-        "arrows-to-axis-dashed-vertical",
-        "arrows-to-axis-horizontal",
-        "arrows-to-axis-vertical",
-        "carets-from-axis-dashed-horizontal",
-        "carets-from-axis-dashed-vertical",
-        "carets-from-axis-horizontal",
-        "carets-from-axis-vertical",
-        "carets-to-axis-dashed-horizontal",
-        "carets-to-axis-dashed-vertical",
-        "carets-to-axis-horizontal",
-        "carets-to-axis-vertical",
-        "chevrons-from-axis-dashed-horizontal",
-        "chevrons-from-axis-dashed-vertical",
-        "chevrons-from-axis-horizontal",
-        "chevrons-from-axis-vertical",
-        "chevrons-to-axis-dashed-horizontal",
-        "chevrons-to-axis-dashed-vertical",
-        "chevrons-to-axis-horizontal",
-        "chevrons-to-axis-vertical",
-        "square-axis-dashed-horizontal",
-        "square-axis-dashed-vertical",
-        "square-axis-horizontal",
-        "square-axis-vertical"
-      ],
-      "theme": "Axis Direction Markers"
-    },
-    "100": {
-      "icons": [
-        "asterisk",
-        "asterism",
-        "calculator",
-        "circle-divide",
-        "circle-equal",
-        "divide",
-        "equal",
-        "equal-approximately",
-        "equal-approximately-not",
-        "equal-not",
-        "numbers",
-        "parentheses",
-        "radical",
-        "regex",
-        "square-divide",
-        "square-equal",
-        "variable"
-      ],
-      "theme": "Math & Logic Elements"
-    },
-    "48": {
-      "icons": [
-        "astroid",
-        "biceps-flexed",
-        "file-text-sparkles",
-        "image-sparkles",
-        "pencil-sparkles",
-        "sparkle",
-        "sparkles",
-        "square-sparkles",
-        "wand",
-        "wand-sparkles"
-      ],
-      "theme": "Magical Enhancements"
-    },
-    "108": {
-      "icons": [
-        "at-sign",
-        "badge-plus",
-        "heart-off",
-        "inbox",
-        "mail",
-        "mail-clock",
-        "mail-dot",
-        "mail-open",
-        "mail-pen",
-        "mail-plus",
-        "mailbox",
-        "mails"
-      ],
-      "theme": "Mail Management"
-    },
-    "104": {
-      "icons": [
-        "audio-lines",
-        "audio-lines-off",
-        "boom-box",
-        "headphone-off",
-        "headphones",
-        "headset",
-        "mic",
-        "mic-audio-lines",
-        "speaker",
-        "volume",
-        "volume-1",
-        "volume-2",
-        "volume-off"
-      ],
-      "theme": "Audio Devices and Controls"
-    },
-    "62": {
-      "icons": [
-        "avocado",
-        "bacon",
-        "bean",
-        "bean-off",
-        "beef",
-        "beef-off",
-        "bowl-chopsticks",
-        "broccoli",
-        "carrot",
-        "cheese",
-        "drumstick",
-        "egg",
-        "egg-fried",
-        "egg-off",
-        "fish",
-        "fish-off",
-        "fish-symbol",
-        "ham",
-        "hamburger",
-        "hand-platter",
-        "nut",
-        "nut-off",
-        "sandwich",
-        "shrimp-off",
-        "soup",
-        "torus",
-        "utensils",
-        "utensils-crossed",
-        "wheat",
-        "wheat-off"
-      ],
-      "theme": "Food & Dietary Choices"
-    },
-    "56": {
-      "icons": [
-        "award",
-        "crown",
-        "gift",
-        "medal",
-        "podium",
-        "trophy"
-      ],
-      "theme": "Victory & Recognition"
-    },
-    "29": {
-      "icons": [
-        "baby",
-        "face-angry",
-        "face-expressionless",
-        "face-grinning",
-        "face-neutral",
-        "face-slightly-frowning",
-        "face-slightly-smiling",
-        "face-slightly-smiling-plus",
-        "heart",
-        "heart-crack",
-        "sticker"
-      ],
-      "theme": "Emotions & Expressions"
-    },
-    "102": {
-      "icons": [
-        "badge-check",
-        "badge-question-mark",
-        "circle-question-mark",
-        "file-question-mark",
-        "mail-question-mark",
-        "package-question-mark",
-        "question-mark"
-      ],
-      "theme": "Question & Verification"
-    },
-    "6": {
-      "icons": [
-        "badge-exclamation-point",
-        "battery-exclamation-point",
-        "bomb",
-        "book-exclamation-point",
-        "circle-exclamation-point",
-        "clock-exclamation-point",
-        "cloud-exclamation-point",
-        "exclamation-mark",
-        "file-exclamation-point",
-        "mail-exclamation-point",
-        "message-circle-exclamation-point",
-        "message-square-exclamation-point",
-        "octagon-exclamation-point",
-        "search-exclamation-point",
-        "square-exclamation-point",
-        "triangle-exclamation-point",
-        "user-exclamation-point",
-        "user-round-clock",
-        "user-round-exclamation-point"
-      ],
-      "theme": "Critical Alerts"
-    },
-    "49": {
-      "icons": [
-        "ball-wave",
-        "baseball",
-        "basketball",
-        "bowling",
-        "cap",
-        "football",
-        "football-helmet",
-        "golf-ball",
-        "hockey-stick",
-        "ice-skate",
-        "rugby-ball",
-        "shuttlecock",
-        "sport-shoe",
-        "table-tennis",
-        "tennis-ball",
-        "tombstone",
-        "volleyball"
-      ],
-      "theme": "Sporting Gear & Games"
-    },
-    "86": {
-      "icons": [
-        "ban",
-        "binary",
-        "braces",
-        "circle-off",
-        "circle-slash",
-        "code",
-        "code-xml",
-        "command",
-        "copy-slash",
-        "file-braces",
-        "file-braces-corner",
-        "file-code-corner",
-        "file-terminal",
-        "form",
-        "layers",
-        "layers-2",
-        "layout-list",
-        "list",
-        "list-end",
-        "list-filter",
-        "list-ordered",
-        "list-start",
-        "logs",
-        "square-off",
-        "square-terminal",
-        "summary",
-        "table-of-contents",
-        "terminal"
-      ],
-      "theme": "Programming Logic & Layout"
-    },
     "17": {
       "icons": [
         "banknote",
@@ -1211,403 +825,40 @@
       ],
       "theme": "Cash & Cards"
     },
-    "71": {
+    "18": {
       "icons": [
-        "barcode",
-        "database",
-        "file-scan",
-        "qr-code",
-        "scan",
-        "scan-barcode",
-        "scan-box",
-        "scan-line",
-        "scan-qr-code"
+        "alarm-clock",
+        "alarm-clock-plus",
+        "clipboard-clock",
+        "clock",
+        "clock-1",
+        "clock-10",
+        "clock-11",
+        "clock-12",
+        "clock-2",
+        "clock-3",
+        "clock-4",
+        "clock-5",
+        "clock-6",
+        "clock-7",
+        "clock-8",
+        "clock-9",
+        "clock-arrow-down",
+        "clock-arrow-left",
+        "clock-arrow-right",
+        "clock-check",
+        "clock-fading",
+        "clock-plus",
+        "file-clock",
+        "folder-clock",
+        "hourglass",
+        "list-clock",
+        "timer",
+        "timer-off",
+        "timer-reset",
+        "watch"
       ],
-      "theme": "Code Scanning"
-    },
-    "61": {
-      "icons": [
-        "barrel",
-        "beer",
-        "beer-off",
-        "bottle-wine",
-        "can-soda",
-        "carton",
-        "carton-off",
-        "coffee",
-        "cup-soda",
-        "hop",
-        "hop-off",
-        "milk",
-        "milk-off",
-        "wine",
-        "wine-off"
-      ],
-      "theme": "Liquid Provisions"
-    },
-    "44": {
-      "icons": [
-        "bath",
-        "bubbles",
-        "perfume-bottle",
-        "shower-head",
-        "soap-dispenser-droplet",
-        "toilet",
-        "towel-rack",
-        "tube-lotion",
-        "washing-machine"
-      ],
-      "theme": "Bathroom & Laundry"
-    },
-    "78": {
-      "icons": [
-        "battery",
-        "battery-charging",
-        "battery-full",
-        "battery-low",
-        "battery-medium",
-        "battery-plus",
-        "car-battery",
-        "ev-charger",
-        "house-plug",
-        "plug",
-        "plug-2",
-        "plug-zap",
-        "smartphone-charging",
-        "utility-pole",
-        "zap",
-        "zap-off"
-      ],
-      "theme": "Electrical Power & Charging"
-    },
-    "66": {
-      "icons": [
-        "bike",
-        "bridge",
-        "bus",
-        "bus-front",
-        "cable-car",
-        "car",
-        "car-front",
-        "car-taxi-front",
-        "ferris-wheel",
-        "moped",
-        "motorbike",
-        "parking-meter",
-        "road",
-        "roller-coaster",
-        "scooter",
-        "steering-wheel",
-        "train-front",
-        "train-front-tunnel",
-        "train-high-speed",
-        "tram-front",
-        "van"
-      ],
-      "theme": "Roads, Rails, & Rides"
-    },
-    "8": {
-      "icons": [
-        "biohazard",
-        "brick-wall-shield",
-        "germ",
-        "germ-off",
-        "shield",
-        "shield-ban",
-        "shield-check",
-        "shield-cog",
-        "shield-cog-corner",
-        "shield-ellipsis",
-        "shield-exclamation-point",
-        "shield-half",
-        "shield-house",
-        "shield-keyhole",
-        "shield-minus",
-        "shield-off",
-        "shield-plus",
-        "shield-question-mark",
-        "shield-x",
-        "virus",
-        "virus-off"
-      ],
-      "theme": "Threat Protection Shields"
-    },
-    "84": {
-      "icons": [
-        "blend",
-        "blocks",
-        "boxes",
-        "circle-small",
-        "combine",
-        "component",
-        "cylinder",
-        "group",
-        "merge",
-        "octagon",
-        "puzzle",
-        "scale",
-        "scratch-blocks",
-        "squares-exclude",
-        "squares-unite",
-        "toy-brick"
-      ],
-      "theme": "Shape Assembly"
-    },
-    "92": {
-      "icons": [
-        "bluetooth",
-        "bluetooth-searching",
-        "radio",
-        "radio-off",
-        "radio-receiver",
-        "radio-tower",
-        "satellite-dish",
-        "wifi-off"
-      ],
-      "theme": "Wireless Signals"
-    },
-    "54": {
-      "icons": [
-        "bone",
-        "cat",
-        "dog",
-        "panda",
-        "paw-print",
-        "rabbit",
-        "rat",
-        "snail",
-        "squirrel",
-        "turtle"
-      ],
-      "theme": "Wildlife & Pets"
-    },
-    "90": {
-      "icons": [
-        "book",
-        "book-a",
-        "book-audio",
-        "book-bookmark",
-        "book-copy",
-        "book-heart",
-        "book-minus",
-        "book-open",
-        "book-open-check",
-        "book-open-text",
-        "book-plus",
-        "book-text",
-        "book-type",
-        "book-x",
-        "library",
-        "library-big",
-        "square-library"
-      ],
-      "theme": "Library & Book Management"
-    },
-    "42": {
-      "icons": [
-        "book-user",
-        "circle-user",
-        "circle-user-round",
-        "contact",
-        "contact-round",
-        "file-user",
-        "folder-user",
-        "folder-users",
-        "id-card",
-        "smartphone-user-round",
-        "square-user",
-        "square-user-round",
-        "user",
-        "user-group",
-        "user-pen",
-        "user-round",
-        "user-round-arrow-left",
-        "user-round-group",
-        "user-round-pen",
-        "users",
-        "users-collaboration",
-        "users-round",
-        "users-round-collaboration"
-      ],
-      "theme": "User Identity & Groups"
-    },
-    "20": {
-      "icons": [
-        "bot",
-        "bot-check",
-        "bot-minus",
-        "bot-off",
-        "bot-plus",
-        "bot-x"
-      ],
-      "theme": "Bot Management"
-    },
-    "24": {
-      "icons": [
-        "bot-message-square",
-        "circle-fading-plus",
-        "message-circle",
-        "message-circle-check",
-        "message-circle-code",
-        "message-circle-dashed",
-        "message-circle-dashed-check",
-        "message-circle-more",
-        "message-circle-off",
-        "message-circle-plus",
-        "message-circle-question-mark",
-        "message-circle-reply",
-        "message-circle-text",
-        "message-circle-x",
-        "message-square",
-        "message-square-check",
-        "message-square-code",
-        "message-square-dashed",
-        "message-square-diff",
-        "message-square-dot",
-        "message-square-heart",
-        "message-square-lock",
-        "message-square-more",
-        "message-square-off",
-        "message-square-plus",
-        "message-square-quote",
-        "message-square-reply",
-        "message-square-share",
-        "message-square-text",
-        "message-square-x",
-        "messages-circle",
-        "messages-square",
-        "reply-all"
-      ],
-      "theme": "Chat & Communication"
-    },
-    "13": {
-      "icons": [
-        "boxes-linked",
-        "diagram-flow-horizontal",
-        "diagram-flow-vertical",
-        "diagram-sankey",
-        "graph-hub",
-        "graph-path",
-        "graph-ring",
-        "graph-star",
-        "link",
-        "link-2",
-        "link-2-off",
-        "network",
-        "share",
-        "share-2",
-        "unlink",
-        "unlink-2",
-        "waypoints",
-        "workflow"
-      ],
-      "theme": "Flow and Relationship Mapping"
-    },
-    "101": {
-      "icons": [
-        "braces-sigma",
-        "pi",
-        "sigma",
-        "square-function",
-        "square-pi",
-        "square-sigma",
-        "subscript",
-        "superscript"
-      ],
-      "theme": "Formula & Notation"
-    },
-    "81": {
-      "icons": [
-        "brain",
-        "brain-circuit",
-        "brain-cog",
-        "brain-off",
-        "cpu-ai",
-        "tv"
-      ],
-      "theme": "Thinking Machines"
-    },
-    "63": {
-      "icons": [
-        "brick-wall",
-        "brick-wall-fire",
-        "briefcase-plus",
-        "building",
-        "building-complex",
-        "building-complex-plus",
-        "castle",
-        "church",
-        "dome",
-        "factory",
-        "flame",
-        "graduation-cap",
-        "hospital",
-        "landmark",
-        "mosque",
-        "school",
-        "university",
-        "warehouse"
-      ],
-      "theme": "Global Establishments"
-    },
-    "45": {
-      "icons": [
-        "broom",
-        "broom-sparkles",
-        "brush",
-        "brush-cleaning",
-        "mop",
-        "mop-sparkles",
-        "paint-bucket",
-        "paint-gun",
-        "paint-roller",
-        "paintbrush",
-        "paintbrush-vertical",
-        "palette",
-        "robot-vacuum",
-        "spray-can",
-        "toothbrush",
-        "toothbrush-sparkles"
-      ],
-      "theme": "Clean & Create"
-    },
-    "79": {
-      "icons": [
-        "cable",
-        "circle-power",
-        "circuit-board",
-        "ethernet-port",
-        "hdmi-port",
-        "power",
-        "power-off",
-        "square-power",
-        "toggle-left",
-        "toggle-right",
-        "unplug",
-        "usb",
-        "usb-c-port"
-      ],
-      "theme": "Power & Data Connections"
-    },
-    "58": {
-      "icons": [
-        "cake",
-        "cake-slice",
-        "candy",
-        "candy-cane",
-        "chocolate-bar",
-        "cookie",
-        "croissant",
-        "cupcake",
-        "dessert",
-        "donut",
-        "ice-cream-bowl",
-        "ice-cream-cone",
-        "lollipop",
-        "popcorn",
-        "popsicle"
-      ],
-      "theme": "Sweet Treats and Desserts"
+      "theme": "Time Keeping Instruments"
     },
     "19": {
       "icons": [
@@ -1632,275 +883,39 @@
       ],
       "theme": "Calendar & Events"
     },
-    "25": {
+    "20": {
       "icons": [
-        "calendar-arrow-left",
-        "calendar-arrow-right",
-        "circle-arrow-down-left-exit",
-        "circle-arrow-down-right-exit",
-        "circle-arrow-up-left-exit",
-        "circle-arrow-up-right-exit",
-        "house-arrow-left",
-        "house-arrow-right",
-        "log-in",
-        "log-out",
-        "package-arrow-bend-up-left",
-        "route-arrow-right",
-        "square-arrow-down-enter",
-        "square-arrow-down-exit",
-        "square-arrow-down-left-enter",
-        "square-arrow-down-left-exit",
-        "square-arrow-down-right-enter",
-        "square-arrow-down-right-exit",
-        "square-arrow-left-enter",
-        "square-arrow-left-exit",
-        "square-arrow-right-enter",
-        "square-arrow-right-exit",
-        "square-arrow-up-enter",
-        "square-arrow-up-exit",
-        "square-arrow-up-left-enter",
-        "square-arrow-up-left-exit",
-        "square-arrow-up-right-enter",
-        "square-arrow-up-right-exit"
+        "bot",
+        "bot-check",
+        "bot-minus",
+        "bot-off",
+        "bot-plus",
+        "bot-x"
       ],
-      "theme": "Movement & Transitions"
+      "theme": "Bot Management"
     },
-    "11": {
+    "21": {
       "icons": [
-        "calendar-chevrons-left",
-        "calendar-chevrons-right",
-        "chevron-down",
-        "chevron-first",
-        "chevron-last",
-        "chevron-left",
-        "chevron-right",
-        "chevron-up",
-        "chevrons-down",
-        "chevrons-down-up",
-        "chevrons-down-up-offset",
-        "chevrons-left",
-        "chevrons-left-right",
-        "chevrons-left-right-ellipsis",
-        "chevrons-right",
-        "chevrons-right-left",
-        "chevrons-right-left-offset",
-        "chevrons-up",
-        "chevrons-up-down",
-        "circle-chevron-down",
-        "circle-chevron-left",
-        "circle-chevron-right",
-        "circle-chevron-up",
-        "circle-chevrons-down",
-        "circle-chevrons-left",
-        "circle-chevrons-right",
-        "circle-chevrons-up",
-        "list-chevrons-down-up",
-        "list-chevrons-up-down",
-        "list-collapse",
-        "rewind",
-        "rocket",
-        "square-chevron-down",
-        "square-chevron-left",
-        "square-chevron-right",
-        "square-chevron-up",
-        "square-chevrons-down",
-        "square-chevrons-left",
-        "square-chevrons-right",
-        "square-chevrons-up"
+        "sticky-note",
+        "sticky-note-check",
+        "sticky-note-minus",
+        "sticky-note-off",
+        "sticky-note-plus",
+        "sticky-note-x",
+        "sticky-notes"
       ],
-      "theme": "Directional Navigation"
+      "theme": "Note Management"
     },
-    "31": {
+    "22": {
       "icons": [
-        "calendar-sync",
-        "list-restart",
-        "refresh-ccw",
-        "refresh-ccw-dot",
-        "refresh-cw",
-        "refresh-cw-off",
-        "rotate-ccw",
-        "rotate-ccw-clock",
-        "rotate-ccw-key",
-        "rotate-ccw-square",
-        "rotate-cw",
-        "rotate-cw-clock",
-        "rotate-cw-fading-clock",
-        "rotate-cw-square"
+        "heading-1",
+        "heading-2",
+        "heading-3",
+        "heading-4",
+        "heading-5",
+        "heading-6"
       ],
-      "theme": "Synchronization & Rotation"
-    },
-    "72": {
-      "icons": [
-        "camera-off",
-        "cctv",
-        "cctv-off",
-        "cinema",
-        "clapperboard",
-        "drama",
-        "file-play",
-        "file-video-camera",
-        "film",
-        "list-video",
-        "picture-in-picture",
-        "projector",
-        "switch-camera",
-        "theater",
-        "video",
-        "video-off",
-        "videotape",
-        "webcam",
-        "webcam-off"
-      ],
-      "theme": "Cinema & Video Production"
-    },
-    "52": {
-      "icons": [
-        "cannabis",
-        "flower",
-        "flower-2",
-        "leaf",
-        "paper-bag",
-        "plant-pot",
-        "refrigerator",
-        "rose",
-        "sprout",
-        "trash-leaf"
-      ],
-      "theme": "Green Growth Essentials"
-    },
-    "85": {
-      "icons": [
-        "card-sim",
-        "cast",
-        "phone",
-        "phone-incoming",
-        "phone-outgoing",
-        "smartphone-nfc"
-      ],
-      "theme": "Mobile Communication Tools"
-    },
-    "15": {
-      "icons": [
-        "chart-area",
-        "chart-bar",
-        "chart-bar-big",
-        "chart-bar-increasing",
-        "chart-bar-stacked",
-        "chart-bell-curve",
-        "chart-candlestick",
-        "chart-column",
-        "chart-column-big",
-        "chart-column-increasing",
-        "chart-column-stacked",
-        "chart-line",
-        "chart-no-axes-column",
-        "chart-no-axes-column-increasing",
-        "chart-no-axes-combined",
-        "chart-pie",
-        "chart-quadrant",
-        "chart-radar",
-        "chart-scatter",
-        "chart-spline",
-        "file-chart-column",
-        "file-chart-column-increasing",
-        "file-chart-line",
-        "file-chart-pie"
-      ],
-      "theme": "Visual Data Analytics"
-    },
-    "14": {
-      "icons": [
-        "chart-bar-decreasing",
-        "chart-column-decreasing",
-        "chart-no-axes-column-decreasing",
-        "trending-down",
-        "trending-up",
-        "trending-up-down"
-      ],
-      "theme": "Performance Trends"
-    },
-    "65": {
-      "icons": [
-        "check",
-        "check-check",
-        "check-line",
-        "circle-check",
-        "circle-check-big",
-        "circle-dashed-check",
-        "circle-fading-check",
-        "clipboard-check",
-        "cloud-check",
-        "database-check",
-        "file-check",
-        "file-check-corner",
-        "folder-check",
-        "laptop-minimal-check",
-        "list-check",
-        "list-checks",
-        "list-todo",
-        "mail-check",
-        "package-check",
-        "printer-check",
-        "save-check",
-        "square-check",
-        "square-check-big",
-        "user-check",
-        "user-round-check",
-        "vote"
-      ],
-      "theme": "Confirmation Checks"
-    },
-    "55": {
-      "icons": [
-        "chess-bishop",
-        "chess-king",
-        "chess-knight",
-        "chess-pawn",
-        "chess-queen",
-        "chess-rook"
-      ],
-      "theme": "Chess Pieces"
-    },
-    "95": {
-      "icons": [
-        "circle-dashed",
-        "circle-dot",
-        "circle-dot-dashed",
-        "line-squiggle",
-        "pocket-knife",
-        "slice",
-        "squircle-dashed"
-      ],
-      "theme": "Definition & Segmentation"
-    },
-    "88": {
-      "icons": [
-        "circle-ellipsis",
-        "circle-speed-lines",
-        "ellipsis",
-        "ellipsis-vertical",
-        "loader",
-        "loader-circle",
-        "loader-pinwheel",
-        "rectangle-ellipsis",
-        "scale-3d",
-        "spool"
-      ],
-      "theme": "Loading and Progress"
-    },
-    "83": {
-      "icons": [
-        "circle-fading-play",
-        "circle-pause",
-        "circle-play",
-        "circle-stop",
-        "octagon-pause",
-        "pause",
-        "play",
-        "square-pause",
-        "square-play"
-      ],
-      "theme": "Play Pause Stop"
+      "theme": "Text Heading Levels"
     },
     "23": {
       "icons": [
@@ -1989,73 +1004,386 @@
       ],
       "theme": "Alphabetical Identifiers"
     },
-    "94": {
+    "24": {
       "icons": [
-        "circle-minus",
-        "circle-x",
-        "copy-minus",
-        "copy-x",
-        "diamond-minus",
-        "file-type",
-        "minus",
-        "octagon-minus",
-        "octagon-x",
-        "square-minus",
-        "square-x",
-        "strikethrough",
-        "x"
+        "bot-message-square",
+        "circle-fading-plus",
+        "message-circle",
+        "message-circle-check",
+        "message-circle-code",
+        "message-circle-dashed",
+        "message-circle-dashed-check",
+        "message-circle-more",
+        "message-circle-off",
+        "message-circle-plus",
+        "message-circle-question-mark",
+        "message-circle-reply",
+        "message-circle-text",
+        "message-circle-x",
+        "message-square",
+        "message-square-check",
+        "message-square-code",
+        "message-square-dashed",
+        "message-square-diff",
+        "message-square-dot",
+        "message-square-heart",
+        "message-square-lock",
+        "message-square-more",
+        "message-square-off",
+        "message-square-plus",
+        "message-square-quote",
+        "message-square-reply",
+        "message-square-share",
+        "message-square-text",
+        "message-square-x",
+        "messages-circle",
+        "messages-square",
+        "reply-all"
       ],
-      "theme": "Cancel & Delete"
+      "theme": "Chat & Communication"
     },
-    "103": {
+    "25": {
       "icons": [
-        "clef-alto",
-        "clef-bass",
-        "clef-treble",
-        "eighth-note",
-        "eighth-notes",
-        "file-headphone",
-        "file-music",
-        "file-signal",
-        "file-volume",
-        "guitar",
-        "guitar-electric",
-        "half-note",
-        "keyboard-music",
-        "piano",
-        "sixteenth-notes"
+        "calendar-arrow-left",
+        "calendar-arrow-right",
+        "circle-arrow-down-left-exit",
+        "circle-arrow-down-right-exit",
+        "circle-arrow-up-left-exit",
+        "circle-arrow-up-right-exit",
+        "house-arrow-left",
+        "house-arrow-right",
+        "log-in",
+        "log-out",
+        "package-arrow-bend-up-left",
+        "route-arrow-right",
+        "square-arrow-down-enter",
+        "square-arrow-down-exit",
+        "square-arrow-down-left-enter",
+        "square-arrow-down-left-exit",
+        "square-arrow-down-right-enter",
+        "square-arrow-down-right-exit",
+        "square-arrow-left-enter",
+        "square-arrow-left-exit",
+        "square-arrow-right-enter",
+        "square-arrow-right-exit",
+        "square-arrow-up-enter",
+        "square-arrow-up-exit",
+        "square-arrow-up-left-enter",
+        "square-arrow-up-left-exit",
+        "square-arrow-up-right-enter",
+        "square-arrow-up-right-exit"
       ],
-      "theme": "Music Notation & Sound"
+      "theme": "Movement & Transitions"
     },
-    "70": {
+    "26": {
       "icons": [
-        "clipboard",
-        "clipboard-copy",
-        "clipboard-list",
-        "clipboard-paste",
-        "clipboard-pen",
-        "clipboard-pen-line",
-        "clipboard-plus",
-        "clipboard-type",
-        "copyleft",
-        "creative-commons",
-        "file-pen-line",
-        "highlighter",
-        "paperclip",
-        "pen",
-        "pen-line",
-        "pen-off",
-        "pen-tool",
-        "pencil",
-        "pencil-line",
-        "pencil-off",
-        "presentation",
-        "signature",
-        "square-pen",
-        "stamp",
-        "text-pen"
+        "gap-vertical",
+        "margin",
+        "margin-bottom",
+        "margin-horizontal",
+        "margin-left",
+        "margin-right",
+        "margin-top",
+        "margin-vertical",
+        "space",
+        "square-padding",
+        "square-padding-bottom",
+        "square-padding-horizontal",
+        "square-padding-left",
+        "square-padding-right",
+        "square-padding-top",
+        "square-padding-vertical"
       ],
-      "theme": "Content Editing & Mark-up"
+      "theme": "Layout Spacing Controls"
+    },
+    "27": {
+      "icons": [
+        "arrow-down-0-1",
+        "arrow-down-1-0",
+        "arrow-down-a-z",
+        "arrow-down-narrow-wide",
+        "arrow-down-wide-narrow",
+        "arrow-down-z-a",
+        "arrow-up-0-1",
+        "arrow-up-1-0",
+        "arrow-up-a-z",
+        "arrow-up-narrow-wide",
+        "arrow-up-wide-narrow",
+        "arrow-up-z-a",
+        "decimals-arrow-left",
+        "list-indent-increase",
+        "list-sort-ascending",
+        "list-sort-descending"
+      ],
+      "theme": "Sort and Arrange"
+    },
+    "28": {
+      "icons": [
+        "panel-bottom-close",
+        "panel-bottom-open",
+        "panel-left-close",
+        "panel-left-open",
+        "panel-right-close",
+        "panel-right-open",
+        "panel-top-close",
+        "panel-top-open"
+      ],
+      "theme": "Panel Display Controls"
+    },
+    "29": {
+      "icons": [
+        "baby",
+        "face-angry",
+        "face-expressionless",
+        "face-grinning",
+        "face-neutral",
+        "face-slightly-frowning",
+        "face-slightly-smiling",
+        "face-slightly-smiling-plus",
+        "heart",
+        "heart-crack",
+        "sticker"
+      ],
+      "theme": "Emotions & Expressions"
+    },
+    "30": {
+      "icons": [
+        "hand",
+        "hand-grab",
+        "hand-heart",
+        "hand-helping",
+        "hand-metal",
+        "handshake",
+        "heart-handshake",
+        "heart-plus",
+        "thumbs-up"
+      ],
+      "theme": "Heartfelt Interactions"
+    },
+    "31": {
+      "icons": [
+        "calendar-sync",
+        "list-restart",
+        "refresh-ccw",
+        "refresh-ccw-dot",
+        "refresh-cw",
+        "refresh-cw-off",
+        "rotate-ccw",
+        "rotate-ccw-clock",
+        "rotate-ccw-key",
+        "rotate-ccw-square",
+        "rotate-cw",
+        "rotate-cw-clock",
+        "rotate-cw-fading-clock",
+        "rotate-cw-square"
+      ],
+      "theme": "Synchronization & Rotation"
+    },
+    "32": {
+      "icons": [
+        "iteration-ccw",
+        "iteration-cw",
+        "recycle",
+        "repeat",
+        "repeat-1",
+        "repeat-2",
+        "repeat-off",
+        "shuffle"
+      ],
+      "theme": "Loop & Repeat Controls"
+    },
+    "33": {
+      "icons": [
+        "fast-forward",
+        "redo",
+        "redo-2",
+        "redo-dot",
+        "skip-back",
+        "undo",
+        "undo-2",
+        "undo-dot"
+      ],
+      "theme": "History Navigation"
+    },
+    "34": {
+      "icons": [
+        "arrow-big-down",
+        "arrow-big-left",
+        "arrow-big-left-dash",
+        "arrow-big-right",
+        "arrow-big-right-dash",
+        "arrow-big-up",
+        "arrow-big-up-dash",
+        "arrow-down",
+        "arrow-down-left",
+        "arrow-down-right",
+        "arrow-down-to-dot",
+        "arrow-down-up",
+        "arrow-left",
+        "arrow-left-from-line",
+        "arrow-left-right",
+        "arrow-left-to-line",
+        "arrow-right",
+        "arrow-right-from-line",
+        "arrow-right-left",
+        "arrow-right-to-line",
+        "arrow-up",
+        "arrow-up-down",
+        "arrow-up-from-dot",
+        "arrow-up-left",
+        "arrow-up-right",
+        "bow-arrow",
+        "bring-to-front",
+        "circle-arrow-down",
+        "circle-arrow-left",
+        "circle-arrow-right",
+        "circle-arrow-up",
+        "circle-fading-arrow-up",
+        "corner-down-left",
+        "corner-down-right",
+        "corner-left-down",
+        "corner-left-up",
+        "corner-right-down",
+        "corner-right-up",
+        "corner-up-left",
+        "corner-up-right",
+        "elevator",
+        "flag-triangle-left",
+        "flag-triangle-right",
+        "layer-arrow-up",
+        "layers-arrow-up",
+        "layout-arrow-down",
+        "layout-arrow-right",
+        "milestone",
+        "move-diagonal-2",
+        "move-down",
+        "move-down-left",
+        "move-down-right",
+        "move-horizontal",
+        "move-left",
+        "move-right",
+        "move-up",
+        "move-up-left",
+        "move-up-right",
+        "replace",
+        "replace-all",
+        "send-to-back",
+        "signpost",
+        "signpost-big",
+        "square-arrow-down",
+        "square-arrow-down-left",
+        "square-arrow-down-right",
+        "square-arrow-left",
+        "square-arrow-right",
+        "square-arrow-up",
+        "square-arrow-up-left",
+        "square-arrow-up-right",
+        "stairs-arrow-down-left",
+        "stairs-arrow-up-right",
+        "text-wrap",
+        "triangle-right"
+      ],
+      "theme": "Directional Arrows"
+    },
+    "35": {
+      "icons": [
+        "archive-arrow-down",
+        "arrow-down-to-line",
+        "arrow-up-from-line",
+        "book-down",
+        "book-up",
+        "book-up-2",
+        "forward",
+        "send-horizontal"
+      ],
+      "theme": "Send and Receive"
+    },
+    "36": {
+      "icons": [
+        "cloud-download",
+        "cloud-upload",
+        "database-arrow-down",
+        "database-arrow-up",
+        "download",
+        "file-down",
+        "file-input",
+        "file-output",
+        "file-up",
+        "folder-down",
+        "folder-input",
+        "folder-output",
+        "folder-symlink",
+        "folder-up",
+        "hard-drive-download",
+        "hard-drive-upload",
+        "image-up",
+        "import",
+        "upload"
+      ],
+      "theme": "Data Transfer"
+    },
+    "37": {
+      "icons": [
+        "a-arrow-down",
+        "a-arrow-up",
+        "a-large-small",
+        "baseline",
+        "case-lower",
+        "case-sensitive",
+        "case-upper",
+        "italic",
+        "languages",
+        "letter-spacing",
+        "letters",
+        "line-height",
+        "spell-check",
+        "spell-check-2",
+        "text-initial",
+        "underline",
+        "whole-word"
+      ],
+      "theme": "Text Formatting & Language"
+    },
+    "38": {
+      "icons": [
+        "star",
+        "star-check",
+        "star-half",
+        "star-minus",
+        "star-off",
+        "star-plus",
+        "star-x",
+        "user-plus",
+        "user-round-plus"
+      ],
+      "theme": "Interactive State Modifiers"
+    },
+    "39": {
+      "icons": [
+        "earth-lock",
+        "file-lock",
+        "lock",
+        "lock-keyhole",
+        "lock-keyhole-open",
+        "lock-open",
+        "shield-lock",
+        "user-lock",
+        "vault",
+        "wifi-lock"
+      ],
+      "theme": "Digital Security"
+    },
+    "40": {
+      "icons": [
+        "fan",
+        "waves-arrow-down",
+        "waves-arrow-up",
+        "waves-vertical",
+        "wind",
+        "wind-arrow-down",
+        "wind-arrow-up"
+      ],
+      "theme": "Wind & Wave Controls"
     },
     "41": {
       "icons": [
@@ -2093,92 +1421,78 @@
       ],
       "theme": "Weather & Forecast"
     },
-    "74": {
+    "42": {
       "icons": [
-        "cloud-cog",
-        "cog",
-        "database-cog",
-        "file-cog",
-        "folder-cog",
-        "hourglass-cog",
-        "house-cog",
-        "monitor-cog",
-        "server-cog",
-        "settings",
-        "user-cog",
-        "wifi-cog"
+        "book-user",
+        "circle-user",
+        "circle-user-round",
+        "contact",
+        "contact-round",
+        "file-user",
+        "folder-user",
+        "folder-users",
+        "id-card",
+        "smartphone-user-round",
+        "square-user",
+        "square-user-round",
+        "user",
+        "user-group",
+        "user-pen",
+        "user-round",
+        "user-round-arrow-left",
+        "user-round-group",
+        "user-round-pen",
+        "users",
+        "users-collaboration",
+        "users-round",
+        "users-round-collaboration"
       ],
-      "theme": "Configuration Controls"
+      "theme": "User Identity & Groups"
     },
-    "36": {
+    "43": {
       "icons": [
-        "cloud-download",
-        "cloud-upload",
-        "database-arrow-down",
-        "database-arrow-up",
-        "download",
-        "file-down",
-        "file-input",
-        "file-output",
-        "file-up",
-        "folder-down",
-        "folder-input",
-        "folder-output",
-        "folder-symlink",
-        "folder-up",
-        "hard-drive-download",
-        "hard-drive-upload",
-        "image-up",
-        "import",
-        "upload"
+        "fingerprint-pattern",
+        "id-card-lanyard",
+        "key-round",
+        "user-key",
+        "user-round-key"
       ],
-      "theme": "Data Transfer"
+      "theme": "Access & Identity"
     },
-    "51": {
+    "44": {
       "icons": [
-        "club",
-        "diamond",
-        "dice-1",
-        "dice-2",
-        "dice-3",
-        "dice-4",
-        "dice-5",
-        "dice-6",
-        "dices",
-        "playing-card",
-        "playing-cards",
-        "playing-cards-fan",
-        "spade",
-        "tic-tac-toe"
+        "bath",
+        "bubbles",
+        "perfume-bottle",
+        "shower-head",
+        "soap-dispenser-droplet",
+        "toilet",
+        "towel-rack",
+        "tube-lotion",
+        "washing-machine"
       ],
-      "theme": "Games of Chance"
+      "theme": "Bathroom & Laundry"
     },
-    "97": {
+    "45": {
       "icons": [
-        "columns-2",
-        "columns-3",
-        "columns-3-cog",
-        "columns-4",
-        "file-spreadsheet",
-        "grid-3x3",
-        "rows-2",
-        "rows-3",
-        "rows-4",
-        "separator-horizontal",
-        "separator-vertical",
-        "sheet",
-        "split",
-        "square-split-horizontal",
-        "square-split-vertical",
-        "table",
-        "table-2",
-        "table-cells-merge",
-        "table-cells-split",
-        "table-columns-split",
-        "table-properties",
-        "table-rows-split"
+        "broom",
+        "broom-sparkles",
+        "brush",
+        "brush-cleaning",
+        "mop",
+        "mop-sparkles",
+        "paint-bucket",
+        "paint-gun",
+        "paint-roller",
+        "paintbrush",
+        "paintbrush-vertical",
+        "palette",
+        "robot-vacuum",
+        "spray-can",
+        "toothbrush",
+        "toothbrush-sparkles"
       ],
-      "theme": "Grid and Table Management"
+      "theme": "Clean & Create"
     },
     "46": {
       "icons": [
@@ -2200,182 +1514,65 @@
       ],
       "theme": "Directional Guidance"
     },
-    "80": {
+    "47": {
       "icons": [
-        "computer",
-        "cpu",
-        "gpu",
-        "hd",
-        "laptop",
-        "laptop-minimal",
-        "memory-stick",
-        "microchip",
-        "monitor",
-        "monitor-check",
-        "monitor-cloud",
-        "monitor-dot",
-        "monitor-pc",
-        "monitor-play",
-        "monitor-stop",
-        "monitor-x",
-        "pc-case"
+        "anvil",
+        "axe",
+        "bandage",
+        "bolt",
+        "drill",
+        "gavel",
+        "hammer",
+        "mound-shovel",
+        "pickaxe",
+        "ribbon",
+        "robot-arm",
+        "screw",
+        "screwdriver",
+        "shovel",
+        "tool-case",
+        "toolbox",
+        "wrench",
+        "wrench-off"
       ],
-      "theme": "Core Computer Hardware"
+      "theme": "Tools & Project Essentials"
     },
-    "59": {
+    "48": {
       "icons": [
-        "dam",
-        "fishing-rod",
-        "shirt",
-        "shopping-bag",
-        "shopping-basket",
-        "shopping-cart",
-        "shopping-cart-minus",
-        "shopping-cart-plus",
-        "store"
+        "astroid",
+        "biceps-flexed",
+        "file-text-sparkles",
+        "image-sparkles",
+        "pencil-sparkles",
+        "sparkle",
+        "sparkles",
+        "square-sparkles",
+        "wand",
+        "wand-sparkles"
       ],
-      "theme": "Shopping & Wares"
+      "theme": "Magical Enhancements"
     },
-    "82": {
+    "49": {
       "icons": [
-        "disc",
-        "disc-2",
-        "disc-3",
-        "disc-album",
-        "eject",
-        "turntable"
+        "ball-wave",
+        "baseball",
+        "basketball",
+        "bowling",
+        "cap",
+        "football",
+        "football-helmet",
+        "golf-ball",
+        "hockey-stick",
+        "ice-skate",
+        "rugby-ball",
+        "shuttlecock",
+        "sport-shoe",
+        "table-tennis",
+        "tennis-ball",
+        "tombstone",
+        "volleyball"
       ],
-      "theme": "Album Playback"
-    },
-    "60": {
-      "icons": [
-        "dot",
-        "expand",
-        "line-dot-bottom-vertical",
-        "line-dot-left-horizontal",
-        "line-dot-right-horizontal",
-        "line-dot-top-vertical",
-        "maximize",
-        "maximize-2",
-        "minimize",
-        "minimize-2",
-        "shrink"
-      ],
-      "theme": "Window Sizing Controls"
-    },
-    "68": {
-      "icons": [
-        "drone",
-        "engine",
-        "fuel",
-        "hand-truck",
-        "helicopter",
-        "plane",
-        "plane-landing",
-        "tower-control",
-        "tractor",
-        "trailer",
-        "truck-electric"
-      ],
-      "theme": "Logistics Fleet"
-    },
-    "39": {
-      "icons": [
-        "earth-lock",
-        "file-lock",
-        "lock",
-        "lock-keyhole",
-        "lock-keyhole-open",
-        "lock-open",
-        "shield-lock",
-        "user-lock",
-        "vault",
-        "wifi-lock"
-      ],
-      "theme": "Digital Security"
-    },
-    "40": {
-      "icons": [
-        "fan",
-        "waves-arrow-down",
-        "waves-arrow-up",
-        "waves-vertical",
-        "wind",
-        "wind-arrow-down",
-        "wind-arrow-up"
-      ],
-      "theme": "Wind & Wave Controls"
-    },
-    "33": {
-      "icons": [
-        "fast-forward",
-        "redo",
-        "redo-2",
-        "redo-dot",
-        "skip-back",
-        "undo",
-        "undo-2",
-        "undo-dot"
-      ],
-      "theme": "History Navigation"
-    },
-    "105": {
-      "icons": [
-        "file-search",
-        "package-search",
-        "search",
-        "search-check",
-        "search-code",
-        "search-slash",
-        "search-x",
-        "text-search"
-      ],
-      "theme": "Search Variations & Outcomes"
-    },
-    "43": {
-      "icons": [
-        "fingerprint-pattern",
-        "id-card-lanyard",
-        "key-round",
-        "user-key",
-        "user-round-key"
-      ],
-      "theme": "Access & Identity"
-    },
-    "75": {
-      "icons": [
-        "flashlight",
-        "laser",
-        "lightbulb",
-        "siren",
-        "spotlight"
-      ],
-      "theme": "Illumination & Alarms"
-    },
-    "7": {
-      "icons": [
-        "folder-git",
-        "folder-git-2",
-        "folder-root",
-        "git-branch",
-        "git-branch-minus",
-        "git-branch-plus",
-        "git-commit-horizontal",
-        "git-commit-vertical",
-        "git-compare",
-        "git-compare-arrows",
-        "git-fork",
-        "git-graph",
-        "git-merge",
-        "git-merge-conflict",
-        "git-pull-request",
-        "git-pull-request-arrow",
-        "git-pull-request-closed",
-        "git-pull-request-create",
-        "git-pull-request-create-arrow",
-        "git-pull-request-draft"
-      ],
-      "theme": "Git Workflow Tools"
+      "theme": "Sporting Gear & Games"
     },
     "50": {
       "icons": [
@@ -2406,78 +1603,437 @@
       ],
       "theme": "Input Devices & Pointers"
     },
-    "26": {
+    "51": {
       "icons": [
-        "gap-vertical",
-        "margin",
-        "margin-bottom",
-        "margin-horizontal",
-        "margin-left",
-        "margin-right",
-        "margin-top",
-        "margin-vertical",
-        "space",
-        "square-padding",
-        "square-padding-bottom",
-        "square-padding-horizontal",
-        "square-padding-left",
-        "square-padding-right",
-        "square-padding-top",
-        "square-padding-vertical"
+        "club",
+        "diamond",
+        "dice-1",
+        "dice-2",
+        "dice-3",
+        "dice-4",
+        "dice-5",
+        "dice-6",
+        "dices",
+        "playing-card",
+        "playing-cards",
+        "playing-cards-fan",
+        "spade",
+        "tic-tac-toe"
       ],
-      "theme": "Layout Spacing Controls"
+      "theme": "Games of Chance"
     },
-    "96": {
+    "52": {
       "icons": [
-        "grid-2x2-check",
-        "grid-2x2-x",
-        "grid-3x2",
-        "layout-freeform",
-        "layout-grid-circles"
+        "cannabis",
+        "flower",
+        "flower-2",
+        "leaf",
+        "paper-bag",
+        "plant-pot",
+        "refrigerator",
+        "rose",
+        "sprout",
+        "trash-leaf"
       ],
-      "theme": "Grid & Freeform Layouts"
+      "theme": "Green Growth Essentials"
     },
-    "30": {
+    "53": {
       "icons": [
-        "hand",
-        "hand-grab",
-        "hand-heart",
-        "hand-helping",
-        "hand-metal",
-        "handshake",
-        "heart-handshake",
-        "heart-plus",
-        "thumbs-up"
+        "park",
+        "shrub",
+        "tent-tree",
+        "tree-deciduous",
+        "tree-palm",
+        "tree-pine",
+        "trees"
       ],
-      "theme": "Heartfelt Interactions"
+      "theme": "Forest Flora"
     },
-    "22": {
+    "54": {
       "icons": [
-        "heading-1",
-        "heading-2",
-        "heading-3",
-        "heading-4",
-        "heading-5",
-        "heading-6"
+        "bone",
+        "cat",
+        "dog",
+        "panda",
+        "paw-print",
+        "rabbit",
+        "rat",
+        "snail",
+        "squirrel",
+        "turtle"
       ],
-      "theme": "Text Heading Levels"
+      "theme": "Wildlife & Pets"
     },
-    "93": {
+    "55": {
       "icons": [
-        "house-wifi",
-        "signal",
-        "signal-high",
-        "signal-low",
-        "signal-medium",
-        "signal-zero",
-        "wifi",
-        "wifi-high",
-        "wifi-low",
-        "wifi-pen",
-        "wifi-sync",
-        "wifi-zero"
+        "chess-bishop",
+        "chess-king",
+        "chess-knight",
+        "chess-pawn",
+        "chess-queen",
+        "chess-rook"
       ],
-      "theme": "Wireless Signal Strength"
+      "theme": "Chess Pieces"
+    },
+    "56": {
+      "icons": [
+        "award",
+        "crown",
+        "gift",
+        "medal",
+        "podium",
+        "trophy"
+      ],
+      "theme": "Victory & Recognition"
+    },
+    "57": {
+      "icons": [
+        "accessibility",
+        "atom",
+        "earth",
+        "globe",
+        "globe-ban",
+        "globe-check",
+        "globe-code",
+        "globe-lock",
+        "globe-off",
+        "monitor-activity",
+        "radiation",
+        "scan-heart",
+        "square-activity",
+        "stethoscope"
+      ],
+      "theme": "Global Systems Diagnostics"
+    },
+    "58": {
+      "icons": [
+        "cake",
+        "cake-slice",
+        "candy",
+        "candy-cane",
+        "chocolate-bar",
+        "cookie",
+        "croissant",
+        "cupcake",
+        "dessert",
+        "donut",
+        "ice-cream-bowl",
+        "ice-cream-cone",
+        "lollipop",
+        "popcorn",
+        "popsicle"
+      ],
+      "theme": "Sweet Treats and Desserts"
+    },
+    "59": {
+      "icons": [
+        "dam",
+        "fishing-rod",
+        "shirt",
+        "shopping-bag",
+        "shopping-basket",
+        "shopping-cart",
+        "shopping-cart-minus",
+        "shopping-cart-plus",
+        "store"
+      ],
+      "theme": "Shopping & Wares"
+    },
+    "60": {
+      "icons": [
+        "dot",
+        "expand",
+        "line-dot-bottom-vertical",
+        "line-dot-left-horizontal",
+        "line-dot-right-horizontal",
+        "line-dot-top-vertical",
+        "maximize",
+        "maximize-2",
+        "minimize",
+        "minimize-2",
+        "shrink"
+      ],
+      "theme": "Window Sizing Controls"
+    },
+    "61": {
+      "icons": [
+        "barrel",
+        "beer",
+        "beer-off",
+        "bottle-wine",
+        "can-soda",
+        "carton",
+        "carton-off",
+        "coffee",
+        "cup-soda",
+        "hop",
+        "hop-off",
+        "milk",
+        "milk-off",
+        "wine",
+        "wine-off"
+      ],
+      "theme": "Liquid Provisions"
+    },
+    "62": {
+      "icons": [
+        "avocado",
+        "bacon",
+        "bean",
+        "bean-off",
+        "beef",
+        "beef-off",
+        "bowl-chopsticks",
+        "broccoli",
+        "carrot",
+        "cheese",
+        "drumstick",
+        "egg",
+        "egg-fried",
+        "egg-off",
+        "fish",
+        "fish-off",
+        "fish-symbol",
+        "ham",
+        "hamburger",
+        "hand-platter",
+        "nut",
+        "nut-off",
+        "sandwich",
+        "shrimp-off",
+        "soup",
+        "torus",
+        "utensils",
+        "utensils-crossed",
+        "wheat",
+        "wheat-off"
+      ],
+      "theme": "Food & Dietary Choices"
+    },
+    "63": {
+      "icons": [
+        "brick-wall",
+        "brick-wall-fire",
+        "briefcase-plus",
+        "building",
+        "building-complex",
+        "building-complex-plus",
+        "castle",
+        "church",
+        "dome",
+        "factory",
+        "flame",
+        "graduation-cap",
+        "hospital",
+        "landmark",
+        "mosque",
+        "school",
+        "university",
+        "warehouse"
+      ],
+      "theme": "Global Establishments"
+    },
+    "64": {
+      "icons": [
+        "armchair",
+        "balcony",
+        "bed",
+        "bed-double",
+        "bed-single",
+        "blinds",
+        "fence",
+        "flame-kindling",
+        "heater",
+        "hotel",
+        "house",
+        "house-heart",
+        "house-plus",
+        "houses",
+        "lamp",
+        "lamp-ceiling",
+        "lamp-desk",
+        "lamp-floor",
+        "lamp-wall-down",
+        "lamp-wall-up",
+        "rocking-chair",
+        "sofa"
+      ],
+      "theme": "Cozy Home Living"
+    },
+    "65": {
+      "icons": [
+        "check",
+        "check-check",
+        "check-line",
+        "circle-check",
+        "circle-check-big",
+        "circle-dashed-check",
+        "circle-fading-check",
+        "clipboard-check",
+        "cloud-check",
+        "database-check",
+        "file-check",
+        "file-check-corner",
+        "folder-check",
+        "laptop-minimal-check",
+        "list-check",
+        "list-checks",
+        "list-todo",
+        "mail-check",
+        "package-check",
+        "printer-check",
+        "save-check",
+        "square-check",
+        "square-check-big",
+        "user-check",
+        "user-round-check",
+        "vote"
+      ],
+      "theme": "Confirmation Checks"
+    },
+    "66": {
+      "icons": [
+        "bike",
+        "bridge",
+        "bus",
+        "bus-front",
+        "cable-car",
+        "car",
+        "car-front",
+        "car-taxi-front",
+        "ferris-wheel",
+        "moped",
+        "motorbike",
+        "parking-meter",
+        "road",
+        "roller-coaster",
+        "scooter",
+        "steering-wheel",
+        "train-front",
+        "train-front-tunnel",
+        "train-high-speed",
+        "tram-front",
+        "van"
+      ],
+      "theme": "Roads, Rails, & Rides"
+    },
+    "67": {
+      "icons": [
+        "anchor",
+        "caravan",
+        "lighthouse",
+        "sailboat",
+        "ship",
+        "ship-cargo",
+        "ship-wheel",
+        "truck"
+      ],
+      "theme": "Expedition & Freight"
+    },
+    "68": {
+      "icons": [
+        "drone",
+        "engine",
+        "fuel",
+        "hand-truck",
+        "helicopter",
+        "plane",
+        "plane-landing",
+        "tower-control",
+        "tractor",
+        "trailer",
+        "truck-electric"
+      ],
+      "theme": "Logistics Fleet"
+    },
+    "69": {
+      "icons": [
+        "app-window",
+        "app-window-mac",
+        "app-window-mac-minus",
+        "app-window-mac-plus",
+        "app-window-minus",
+        "app-window-plus",
+        "columns-2-plus-left",
+        "columns-2-plus-right",
+        "dock",
+        "globe-plus",
+        "grid-3x3-off",
+        "layout-grid-plus",
+        "rectangle-horizontal-plus",
+        "rows-2-plus-bottom",
+        "rows-2-plus-top",
+        "square-plus-corner"
+      ],
+      "theme": "Adjusting Window Layouts"
+    },
+    "70": {
+      "icons": [
+        "clipboard",
+        "clipboard-copy",
+        "clipboard-list",
+        "clipboard-paste",
+        "clipboard-pen",
+        "clipboard-pen-line",
+        "clipboard-plus",
+        "clipboard-type",
+        "copyleft",
+        "creative-commons",
+        "file-pen-line",
+        "highlighter",
+        "paperclip",
+        "pen",
+        "pen-line",
+        "pen-off",
+        "pen-tool",
+        "pencil",
+        "pencil-line",
+        "pencil-off",
+        "presentation",
+        "signature",
+        "square-pen",
+        "stamp",
+        "text-pen"
+      ],
+      "theme": "Content Editing & Mark-up"
+    },
+    "71": {
+      "icons": [
+        "barcode",
+        "database",
+        "file-scan",
+        "qr-code",
+        "scan",
+        "scan-barcode",
+        "scan-box",
+        "scan-line",
+        "scan-qr-code"
+      ],
+      "theme": "Code Scanning"
+    },
+    "72": {
+      "icons": [
+        "camera-off",
+        "cctv",
+        "cctv-off",
+        "cinema",
+        "clapperboard",
+        "drama",
+        "file-play",
+        "file-video-camera",
+        "film",
+        "list-video",
+        "picture-in-picture",
+        "projector",
+        "switch-camera",
+        "theater",
+        "video",
+        "video-off",
+        "videotape",
+        "webcam",
+        "webcam-off"
+      ],
+      "theme": "Cinema & Video Production"
     },
     "73": {
       "icons": [
@@ -2488,6 +2044,240 @@
         "server"
       ],
       "theme": "Image Management & Display"
+    },
+    "74": {
+      "icons": [
+        "cloud-cog",
+        "cog",
+        "database-cog",
+        "file-cog",
+        "folder-cog",
+        "hourglass-cog",
+        "house-cog",
+        "monitor-cog",
+        "server-cog",
+        "settings",
+        "user-cog",
+        "wifi-cog"
+      ],
+      "theme": "Configuration Controls"
+    },
+    "75": {
+      "icons": [
+        "flashlight",
+        "laser",
+        "lightbulb",
+        "siren",
+        "spotlight"
+      ],
+      "theme": "Illumination & Alarms"
+    },
+    "76": {
+      "icons": [
+        "aperture",
+        "binoculars",
+        "closed-caption",
+        "contrast",
+        "eye",
+        "eye-closed",
+        "eye-dashed",
+        "eye-off",
+        "focus",
+        "ghost",
+        "glasses",
+        "hat-glasses",
+        "lens",
+        "lens-concave",
+        "lens-convex",
+        "microscope",
+        "mirror-rectangular",
+        "mirror-round",
+        "opacity",
+        "scan-eye",
+        "telescope",
+        "venetian-mask",
+        "view"
+      ],
+      "theme": "Visual Perception & Optics"
+    },
+    "77": {
+      "icons": [
+        "alarm-clock-minus",
+        "alarm-clock-off",
+        "bell",
+        "bell-check",
+        "bell-dot",
+        "bell-minus",
+        "bell-off",
+        "bell-plus",
+        "bell-ring",
+        "concierge-bell",
+        "lightbulb-off",
+        "whistle"
+      ],
+      "theme": "Sound & Alert Controls"
+    },
+    "78": {
+      "icons": [
+        "battery",
+        "battery-charging",
+        "battery-full",
+        "battery-low",
+        "battery-medium",
+        "battery-plus",
+        "car-battery",
+        "ev-charger",
+        "house-plug",
+        "plug",
+        "plug-2",
+        "plug-zap",
+        "smartphone-charging",
+        "utility-pole",
+        "zap",
+        "zap-off"
+      ],
+      "theme": "Electrical Power & Charging"
+    },
+    "79": {
+      "icons": [
+        "cable",
+        "circle-power",
+        "circuit-board",
+        "ethernet-port",
+        "hdmi-port",
+        "power",
+        "power-off",
+        "square-power",
+        "toggle-left",
+        "toggle-right",
+        "unplug",
+        "usb",
+        "usb-c-port"
+      ],
+      "theme": "Power & Data Connections"
+    },
+    "80": {
+      "icons": [
+        "computer",
+        "cpu",
+        "gpu",
+        "hd",
+        "laptop",
+        "laptop-minimal",
+        "memory-stick",
+        "microchip",
+        "monitor",
+        "monitor-check",
+        "monitor-cloud",
+        "monitor-dot",
+        "monitor-pc",
+        "monitor-play",
+        "monitor-stop",
+        "monitor-x",
+        "pc-case"
+      ],
+      "theme": "Core Computer Hardware"
+    },
+    "81": {
+      "icons": [
+        "brain",
+        "brain-circuit",
+        "brain-cog",
+        "brain-off",
+        "cpu-ai",
+        "tv"
+      ],
+      "theme": "Thinking Machines"
+    },
+    "82": {
+      "icons": [
+        "disc",
+        "disc-2",
+        "disc-3",
+        "disc-album",
+        "eject",
+        "turntable"
+      ],
+      "theme": "Album Playback"
+    },
+    "83": {
+      "icons": [
+        "circle-fading-play",
+        "circle-pause",
+        "circle-play",
+        "circle-stop",
+        "octagon-pause",
+        "pause",
+        "play",
+        "square-pause",
+        "square-play"
+      ],
+      "theme": "Play Pause Stop"
+    },
+    "84": {
+      "icons": [
+        "blend",
+        "blocks",
+        "boxes",
+        "circle-small",
+        "combine",
+        "component",
+        "cylinder",
+        "group",
+        "merge",
+        "octagon",
+        "puzzle",
+        "scale",
+        "scratch-blocks",
+        "squares-exclude",
+        "squares-unite",
+        "toy-brick"
+      ],
+      "theme": "Shape Assembly"
+    },
+    "85": {
+      "icons": [
+        "card-sim",
+        "cast",
+        "phone",
+        "phone-incoming",
+        "phone-outgoing",
+        "smartphone-nfc"
+      ],
+      "theme": "Mobile Communication Tools"
+    },
+    "86": {
+      "icons": [
+        "ban",
+        "binary",
+        "braces",
+        "circle-off",
+        "circle-slash",
+        "code",
+        "code-xml",
+        "command",
+        "copy-slash",
+        "file-braces",
+        "file-braces-corner",
+        "file-code-corner",
+        "file-terminal",
+        "form",
+        "layers",
+        "layers-2",
+        "layout-list",
+        "list",
+        "list-end",
+        "list-filter",
+        "list-ordered",
+        "list-start",
+        "logs",
+        "square-off",
+        "square-terminal",
+        "summary",
+        "table-of-contents",
+        "terminal"
+      ],
+      "theme": "Programming Logic & Layout"
     },
     "87": {
       "icons": [
@@ -2509,18 +2299,189 @@
       ],
       "theme": "Panel Layout Configurations"
     },
-    "32": {
+    "88": {
       "icons": [
-        "iteration-ccw",
-        "iteration-cw",
-        "recycle",
-        "repeat",
-        "repeat-1",
-        "repeat-2",
-        "repeat-off",
-        "shuffle"
+        "circle-ellipsis",
+        "circle-speed-lines",
+        "ellipsis",
+        "ellipsis-vertical",
+        "loader",
+        "loader-circle",
+        "loader-pinwheel",
+        "rectangle-ellipsis",
+        "scale-3d",
+        "spool"
       ],
-      "theme": "Loop & Repeat Controls"
+      "theme": "Loading and Progress"
+    },
+    "89": {
+      "icons": [
+        "angle",
+        "diameter",
+        "drafting-compass",
+        "ellipse",
+        "hexagon",
+        "pencil-ruler",
+        "pentagon",
+        "pyramid",
+        "radius",
+        "ruler",
+        "ruler-dimension-line",
+        "shapes",
+        "square-dimensions",
+        "square-round-corner",
+        "square-square",
+        "squares-intersect",
+        "squircle",
+        "tangent",
+        "triangle",
+        "vector-polygon",
+        "vector-square"
+      ],
+      "theme": "Geometric Design Tools"
+    },
+    "90": {
+      "icons": [
+        "book",
+        "book-a",
+        "book-audio",
+        "book-bookmark",
+        "book-copy",
+        "book-heart",
+        "book-minus",
+        "book-open",
+        "book-open-check",
+        "book-open-text",
+        "book-plus",
+        "book-text",
+        "book-type",
+        "book-x",
+        "library",
+        "library-big",
+        "square-library"
+      ],
+      "theme": "Library & Book Management"
+    },
+    "91": {
+      "icons": [
+        "notebook",
+        "notebook-dot",
+        "notebook-pen",
+        "notebook-tabs",
+        "notebook-text",
+        "notepad-text"
+      ],
+      "theme": "Written Notebook Content"
+    },
+    "92": {
+      "icons": [
+        "bluetooth",
+        "bluetooth-searching",
+        "radio",
+        "radio-off",
+        "radio-receiver",
+        "radio-tower",
+        "satellite-dish",
+        "wifi-off"
+      ],
+      "theme": "Wireless Signals"
+    },
+    "93": {
+      "icons": [
+        "house-wifi",
+        "signal",
+        "signal-high",
+        "signal-low",
+        "signal-medium",
+        "signal-zero",
+        "wifi",
+        "wifi-high",
+        "wifi-low",
+        "wifi-pen",
+        "wifi-sync",
+        "wifi-zero"
+      ],
+      "theme": "Wireless Signal Strength"
+    },
+    "94": {
+      "icons": [
+        "circle-minus",
+        "circle-x",
+        "copy-minus",
+        "copy-x",
+        "diamond-minus",
+        "file-type",
+        "minus",
+        "octagon-minus",
+        "octagon-x",
+        "square-minus",
+        "square-x",
+        "strikethrough",
+        "x"
+      ],
+      "theme": "Cancel & Delete"
+    },
+    "95": {
+      "icons": [
+        "circle-dashed",
+        "circle-dot",
+        "circle-dot-dashed",
+        "line-squiggle",
+        "pocket-knife",
+        "slice",
+        "squircle-dashed"
+      ],
+      "theme": "Definition & Segmentation"
+    },
+    "96": {
+      "icons": [
+        "grid-2x2-check",
+        "grid-2x2-x",
+        "grid-3x2",
+        "layout-freeform",
+        "layout-grid-circles"
+      ],
+      "theme": "Grid & Freeform Layouts"
+    },
+    "97": {
+      "icons": [
+        "columns-2",
+        "columns-3",
+        "columns-3-cog",
+        "columns-4",
+        "file-spreadsheet",
+        "grid-3x3",
+        "rows-2",
+        "rows-3",
+        "rows-4",
+        "separator-horizontal",
+        "separator-vertical",
+        "sheet",
+        "split",
+        "square-split-horizontal",
+        "square-split-vertical",
+        "table",
+        "table-2",
+        "table-cells-merge",
+        "table-cells-split",
+        "table-columns-split",
+        "table-properties",
+        "table-rows-split"
+      ],
+      "theme": "Grid and Table Management"
+    },
+    "98": {
+      "icons": [
+        "scissors-line-dashed",
+        "stroke-line-cap-butt",
+        "stroke-line-cap-round",
+        "stroke-line-cap-square",
+        "stroke-line-join-bevel",
+        "stroke-line-join-miter",
+        "stroke-line-join-round",
+        "stroke-width"
+      ],
+      "theme": "Stroke Property Settings"
     },
     "99": {
       "icons": [
@@ -2539,172 +2500,211 @@
       ],
       "theme": "Dashed Boundaries"
     },
-    "12": {
+    "100": {
       "icons": [
-        "map-minus",
-        "map-pin",
-        "map-pin-check",
-        "map-pin-check-inside",
-        "map-pin-house",
-        "map-pin-minus",
-        "map-pin-minus-inside",
-        "map-pin-off",
-        "map-pin-pen",
-        "map-pin-plus",
-        "map-pin-plus-inside",
-        "map-pin-search",
-        "map-pin-x",
-        "map-pin-x-inside",
-        "map-pinned",
-        "map-plus",
-        "pin",
-        "pin-off"
+        "asterisk",
+        "asterism",
+        "calculator",
+        "circle-divide",
+        "circle-equal",
+        "divide",
+        "equal",
+        "equal-approximately",
+        "equal-approximately-not",
+        "equal-not",
+        "numbers",
+        "parentheses",
+        "radical",
+        "regex",
+        "square-divide",
+        "square-equal",
+        "variable"
       ],
-      "theme": "Interactive Map Pins"
+      "theme": "Math & Logic Elements"
     },
-    "0": {
+    "101": {
       "icons": [
-        "mars",
-        "mars-stroke",
-        "non-binary",
-        "transgender",
-        "venus",
-        "venus-and-mars"
+        "braces-sigma",
+        "pi",
+        "sigma",
+        "square-function",
+        "square-pi",
+        "square-sigma",
+        "subscript",
+        "superscript"
       ],
-      "theme": "Gender Identity Symbols"
+      "theme": "Formula & Notation"
     },
-    "91": {
+    "102": {
       "icons": [
-        "notebook",
-        "notebook-dot",
-        "notebook-pen",
-        "notebook-tabs",
-        "notebook-text",
-        "notepad-text"
+        "badge-check",
+        "badge-question-mark",
+        "circle-question-mark",
+        "file-question-mark",
+        "mail-question-mark",
+        "package-question-mark",
+        "question-mark"
       ],
-      "theme": "Written Notebook Content"
+      "theme": "Question & Verification"
     },
-    "28": {
+    "103": {
       "icons": [
-        "panel-bottom-close",
-        "panel-bottom-open",
-        "panel-left-close",
-        "panel-left-open",
-        "panel-right-close",
-        "panel-right-open",
-        "panel-top-close",
-        "panel-top-open"
+        "clef-alto",
+        "clef-bass",
+        "clef-treble",
+        "eighth-note",
+        "eighth-notes",
+        "file-headphone",
+        "file-music",
+        "file-signal",
+        "file-volume",
+        "guitar",
+        "guitar-electric",
+        "half-note",
+        "keyboard-music",
+        "piano",
+        "sixteenth-notes"
       ],
-      "theme": "Panel Display Controls"
+      "theme": "Music Notation & Sound"
     },
-    "53": {
+    "104": {
       "icons": [
-        "park",
-        "shrub",
-        "tent-tree",
-        "tree-deciduous",
-        "tree-palm",
-        "tree-pine",
-        "trees"
+        "audio-lines",
+        "audio-lines-off",
+        "boom-box",
+        "headphone-off",
+        "headphones",
+        "headset",
+        "mic",
+        "mic-audio-lines",
+        "speaker",
+        "volume",
+        "volume-1",
+        "volume-2",
+        "volume-off"
       ],
-      "theme": "Forest Flora"
+      "theme": "Audio Devices and Controls"
     },
-    "98": {
+    "105": {
       "icons": [
-        "scissors-line-dashed",
-        "stroke-line-cap-butt",
-        "stroke-line-cap-round",
-        "stroke-line-cap-square",
-        "stroke-line-join-bevel",
-        "stroke-line-join-miter",
-        "stroke-line-join-round",
-        "stroke-width"
+        "file-search",
+        "package-search",
+        "search",
+        "search-check",
+        "search-code",
+        "search-slash",
+        "search-x",
+        "text-search"
       ],
-      "theme": "Stroke Property Settings"
+      "theme": "Search Variations & Outcomes"
     },
-    "2": {
+    "106": {
       "icons": [
-        "square-text-align-bottom-center",
-        "square-text-align-bottom-left",
-        "square-text-align-bottom-right",
-        "square-text-align-middle-center",
-        "square-text-align-middle-left",
-        "square-text-align-middle-right",
-        "square-text-align-top-center",
-        "square-text-align-top-left",
-        "square-text-align-top-right"
+        "archive",
+        "database-plus",
+        "door-closed-package",
+        "file-archive",
+        "file-box",
+        "file-database",
+        "file-image",
+        "file-search-corner",
+        "folder",
+        "folder-archive",
+        "folder-closed",
+        "folder-code",
+        "folder-network",
+        "folder-open",
+        "folder-open-dot",
+        "folder-search",
+        "folder-tree",
+        "package",
+        "package-2",
+        "package-open"
       ],
-      "theme": "Square Text Alignment"
+      "theme": "Managed Information Storage"
     },
-    "38": {
+    "107": {
       "icons": [
-        "star",
-        "star-check",
-        "star-half",
-        "star-minus",
-        "star-off",
-        "star-plus",
-        "star-x",
-        "user-plus",
-        "user-round-plus"
+        "archive-x",
+        "copy",
+        "database-minus",
+        "database-x",
+        "file",
+        "file-diff",
+        "file-minus",
+        "file-minus-corner",
+        "file-plus",
+        "file-plus-corner",
+        "file-stack",
+        "file-x",
+        "file-x-corner",
+        "files",
+        "folder-minus",
+        "folder-plus",
+        "folder-plus-corner",
+        "folder-x",
+        "folders",
+        "funnel-plus",
+        "funnel-x",
+        "image-plus",
+        "layers-minus",
+        "layers-plus",
+        "list-filter-plus",
+        "list-minus",
+        "list-plus",
+        "list-x",
+        "package-minus",
+        "package-pen",
+        "package-plus",
+        "package-x",
+        "save",
+        "save-all",
+        "save-off",
+        "save-pen",
+        "save-plus",
+        "shredder",
+        "trash",
+        "trash-off"
       ],
-      "theme": "Interactive State Modifiers"
+      "theme": "Data Asset Management"
     },
-    "21": {
+    "108": {
       "icons": [
-        "sticky-note",
-        "sticky-note-check",
-        "sticky-note-minus",
-        "sticky-note-off",
-        "sticky-note-plus",
-        "sticky-note-x",
-        "sticky-notes"
+        "at-sign",
+        "badge-plus",
+        "heart-off",
+        "inbox",
+        "mail",
+        "mail-clock",
+        "mail-dot",
+        "mail-open",
+        "mail-pen",
+        "mail-plus",
+        "mailbox",
+        "mails"
       ],
-      "theme": "Note Management"
+      "theme": "Mail Management"
     },
-    "4": {
+    "109": {
       "icons": [
-        "text-align-center",
-        "text-align-end",
-        "text-align-justify",
-        "text-align-justify-center",
-        "text-align-justify-end",
-        "text-align-justify-start",
-        "text-align-start"
+        "ad",
+        "badge-minus",
+        "badge-x",
+        "bookmark-minus",
+        "bookmark-off",
+        "bookmark-x",
+        "heart-minus",
+        "heart-x",
+        "image-minus",
+        "mail-minus",
+        "mail-x",
+        "tag",
+        "user-minus",
+        "user-round-minus",
+        "user-round-x",
+        "user-x"
       ],
-      "theme": "Text Alignment Options"
-    },
-    "5": {
-      "icons": [
-        "ticket",
-        "ticket-check",
-        "ticket-minus",
-        "ticket-percent",
-        "ticket-plus",
-        "ticket-slash",
-        "ticket-x",
-        "tickets",
-        "tickets-plane"
-      ],
-      "theme": "Ticket Operations"
-    },
-    "1": {
-      "icons": [
-        "zodiac-aquarius",
-        "zodiac-aries",
-        "zodiac-cancer",
-        "zodiac-capricorn",
-        "zodiac-gemini",
-        "zodiac-leo",
-        "zodiac-libra",
-        "zodiac-ophiuchus",
-        "zodiac-pisces",
-        "zodiac-sagittarius",
-        "zodiac-scorpio",
-        "zodiac-taurus",
-        "zodiac-virgo"
-      ],
-      "theme": "Zodiac Constellation Symbols"
+      "theme": "Discard & Unmark"
     }
   },
   "coords": {
@@ -11313,6 +11313,7 @@
       1.17059
     ]
   },
+  "placed": [],
   "generated_at": "2026-11-30T17:58:36.553561+00:00",
   "naming_model": "gemini-2.5-flash"
 }

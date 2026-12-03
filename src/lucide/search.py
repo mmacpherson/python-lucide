@@ -27,6 +27,8 @@ from .db import get_db_connection, sqlite_ro_uri
 
 SEARCH_DB_DOWNLOAD_TIMEOUT = 60.0
 
+PathArg = str | os.PathLike[str]
+
 logger = logging.getLogger(__name__)
 
 
@@ -123,7 +125,8 @@ def _download_search_db(url: str, dest: pathlib.Path) -> None:
             raise SearchNotAvailableError(
                 f"Failed to download search database: {e}\n"
                 f"URL: {url}\n"
-                "Build search data locally with: lucide build-search"
+                "Check your connection and try again, or point"
+                " LUCIDE_SEARCH_DB_PATH at a downloaded copy of that file."
             ) from e
 
         downloaded_schema = _read_schema_version(tmp_path)
@@ -133,26 +136,61 @@ def _download_search_db(url: str, dest: pathlib.Path) -> None:
                 f"but this version of python-lucide requires "
                 f"{SEARCH_DB_SCHEMA_VERSION}. The published search data may "
                 "not match this package version yet.\n"
-                "Build search data locally with: lucide build-search"
+                "Upgrade python-lucide (pip install -U 'python-lucide[search]'),"
+                " or try again after the next release."
             )
         tmp_path.replace(dest)
     finally:
         tmp_path.unlink(missing_ok=True)
 
 
-def _resolve_search_db(*, allow_download: bool = False) -> pathlib.Path | None:
+def _validate_explicit_search_db(
+    path: pathlib.Path, source: str | None = None
+) -> pathlib.Path:
+    """Check a caller-chosen search DB instead of silently looking elsewhere.
+
+    Falling through to the cache or a download when an explicit path is
+    wrong would search data the caller never asked for.
+    """
+    label = f"Search database {path}" + (f" (from {source})" if source else "")
+    if not path.is_file():
+        raise SearchNotAvailableError(f"{label} not found")
+    schema = _read_schema_version(path)
+    if schema != SEARCH_DB_SCHEMA_VERSION:
+        raise SearchNotAvailableError(
+            f"{label} has schema {schema}, but "
+            f"this version of python-lucide requires {SEARCH_DB_SCHEMA_VERSION}. "
+            "Use a search database published for this version, or unset the"
+            " path to download the matching one."
+        )
+    return path
+
+
+def _cached_search_db_path(version: str) -> pathlib.Path:
+    return (
+        _get_cache_dir()
+        / f"lucide-search-{version}-schema{SEARCH_DB_SCHEMA_VERSION}.db"
+    )
+
+
+def _resolve_search_db(
+    db_path: PathArg | None = None, *, allow_download: bool = False
+) -> pathlib.Path | None:
     """Locate the search database file.
 
     Resolution order:
-        1. ``LUCIDE_SEARCH_DB_PATH`` environment variable
-        2. Cached file in ``~/.cache/python-lucide/``
-        3. Download from GitHub release (only when *allow_download* is True)
+        1. *db_path*, when given
+        2. ``LUCIDE_SEARCH_DB_PATH`` environment variable
+        3. Cached file in ``~/.cache/python-lucide/``
+        4. Download from GitHub release (only when *allow_download* is True)
 
-    A cached file whose self-declared schema version doesn't match this
-    package's ``SEARCH_DB_SCHEMA_VERSION`` (e.g. left behind by a different
-    package version, or corrupted) is deleted and re-downloaded.
+    An explicit path (1 or 2) must exist and carry this package's schema;
+    it never falls through to the cache or a download. A cached file whose
+    self-declared schema doesn't match (e.g. corrupted) is deleted and
+    re-downloaded.
 
     Args:
+        db_path: Explicit search database to use.
         allow_download: If True, download the search DB when no local copy
             exists.
 
@@ -160,24 +198,29 @@ def _resolve_search_db(*, allow_download: bool = False) -> pathlib.Path | None:
         Path to the search database, or None if unavailable.
 
     Raises:
-        SearchNotAvailableError: If *allow_download* is True but the download
-            fails or yields a DB with an incompatible schema.
+        SearchNotAvailableError: If an explicit path is missing or has the
+            wrong schema, or *allow_download* is True but the download fails
+            or yields a DB with an incompatible schema.
     """
+    if db_path is not None:
+        return _validate_explicit_search_db(pathlib.Path(db_path))
     env_path = os.environ.get("LUCIDE_SEARCH_DB_PATH")
     if env_path:
-        path = pathlib.Path(env_path)
-        if path.exists():
-            return path
+        return _validate_explicit_search_db(
+            pathlib.Path(env_path), "LUCIDE_SEARCH_DB_PATH"
+        )
 
     version = _get_icons_version()
-    cached = _get_cache_dir() / f"lucide-search-{version}.db"
+    cached = _cached_search_db_path(version)
     if cached.exists():
         if _read_schema_version(cached) == SEARCH_DB_SCHEMA_VERSION:
             return cached
         cached.unlink()
 
     if allow_download:
-        url = SEARCH_DB_URL_TEMPLATE.format(version=version)
+        url = SEARCH_DB_URL_TEMPLATE.format(
+            version=version, schema=SEARCH_DB_SCHEMA_VERSION
+        )
         logger.info("Downloading search database from %s", url)
         _download_search_db(url, cached)
         return cached
@@ -190,7 +233,9 @@ def _resolve_search_db(*, allow_download: bool = False) -> pathlib.Path | None:
 # ---------------------------------------------------------------------------
 
 _embedder_instances: dict[str, Any] = {}
-_search_indexes: dict[str, dict[str, Any]] = {}
+# Keyed by (model, resolved DB path, mtime) so a different or replaced DB
+# file is never answered from a stale index
+_search_indexes: dict[tuple[str, str, int], dict[str, Any]] = {}
 
 
 def _resolve_model(model: str) -> str:
@@ -211,7 +256,7 @@ def _get_embedder(model: str) -> Any:
 
         cfg = EMBEDDING_MODELS[model]
         _embedder_instances[model] = TextEmbedding(
-            model_name=cfg.fastembed_model,
+            model_name=cfg.python_model,
             pooling=cfg.pooling,
         )
     return _embedder_instances[model]
@@ -226,7 +271,7 @@ def _embed_query(model: str, query: str) -> Any:
     return np.array(next(iter(embedder.embed([prefixed]))), dtype=np.float32)
 
 
-def _load_search_index(model: str) -> dict[str, Any]:
+def _load_search_index(model: str, db_path: PathArg | None = None) -> dict[str, Any]:
     """Load and cache the search index for one embedding model.
 
     The index contains pre-normalized embedding vectors for fast cosine
@@ -234,19 +279,18 @@ def _load_search_index(model: str) -> dict[str, Any]:
     """
     import numpy as np  # noqa: PLC0415
 
-    version = _get_icons_version()
-    cached_index = _search_indexes.get(model)
-    if cached_index is not None and cached_index["version"] == version:
+    resolved = _resolve_search_db(db_path, allow_download=True)
+    if resolved is None:
+        raise SearchNotAvailableError(
+            "Search database not found and could not be downloaded."
+            " Try again, or set LUCIDE_SEARCH_DB_PATH to a local copy."
+        )
+    key = (model, str(resolved.resolve()), resolved.stat().st_mtime_ns)
+    cached_index = _search_indexes.get(key)
+    if cached_index is not None:
         return cached_index
 
-    db_path = _resolve_search_db(allow_download=True)
-    if db_path is None:
-        raise SearchNotAvailableError(
-            "Search database not found. "
-            "Build search data locally with: lucide build-search"
-        )
-
-    conn = sqlite3.connect(sqlite_ro_uri(db_path), uri=True)
+    conn = sqlite3.connect(sqlite_ro_uri(resolved), uri=True)
     try:
         cursor = conn.cursor()
         cursor.execute(
@@ -275,13 +319,12 @@ def _load_search_index(model: str) -> dict[str, Any]:
     norms = np.where(norms == 0, 1, norms)
     matrix = (matrix / norms).astype(np.float32)
 
-    _search_indexes[model] = {
-        "version": version,
+    _search_indexes[key] = {
         "names": names,
         "matrix": matrix,
         "descriptions": descriptions,
     }
-    return _search_indexes[model]
+    return _search_indexes[key]
 
 
 # ---------------------------------------------------------------------------
@@ -294,18 +337,22 @@ def search_icons(
     limit: int = 10,
     threshold: float = 0.0,
     model: str = DEFAULT_SEARCH_MODEL_ID,
+    db_path: PathArg | None = None,
 ) -> list[SearchResult]:
     """Search for icons by natural language query.
 
     On the first call the search database is downloaded and cached in
-    ``~/.cache/python-lucide/``.  The embedding model (~67-220 MB depending
-    on *model*) is also downloaded once by *fastembed*.
+    ``~/.cache/python-lucide/``.  The embedding model's weights are also
+    downloaded once by *candle-embed* (about 133 MB for ``bge-small``,
+    471 MB for ``multilingual``).
 
     Args:
         query: Natural language search query (e.g. "payment", "hard work").
         limit: Maximum number of results to return.
         threshold: Minimum cosine-similarity score (0.0-1.0) to include.
         model: Embedding model id from ``EMBEDDING_MODELS``.
+        db_path: Search database to use instead of ``LUCIDE_SEARCH_DB_PATH``
+            or the downloaded cache.
 
     Returns:
         Results ordered by descending similarity score.
@@ -313,13 +360,15 @@ def search_icons(
     Raises:
         ImportError: If the ``search`` extra is not installed.
         ValueError: If *model* is not a known embedding model id.
-        SearchNotAvailableError: If search data cannot be loaded.
+        SearchNotAvailableError: If search data cannot be loaded, or an
+            explicit *db_path* / ``LUCIDE_SEARCH_DB_PATH`` is missing or has
+            the wrong schema.
     """
     _check_search_deps()
     import numpy as np  # noqa: PLC0415
 
     model = _resolve_model(model)
-    index = _load_search_index(model)
+    index = _load_search_index(model, db_path)
 
     query_vec = _embed_query(model, query)
     norm = np.linalg.norm(query_vec)
@@ -341,7 +390,7 @@ def search_icons(
     return results[:limit]
 
 
-def get_icon_description(icon_name: str) -> str | None:
+def get_icon_description(icon_name: str, db_path: PathArg | None = None) -> str | None:
     """Get the VLM-generated text description for an icon.
 
     Does not trigger a download — returns None if the search database is
@@ -349,16 +398,22 @@ def get_icon_description(icon_name: str) -> str | None:
 
     Args:
         icon_name: The icon name (e.g. "heart", "credit-card").
+        db_path: Search database to use instead of ``LUCIDE_SEARCH_DB_PATH``
+            or the downloaded cache.
 
     Returns:
         The description string, or None if not available.
+
+    Raises:
+        SearchNotAvailableError: If an explicit *db_path* or
+            ``LUCIDE_SEARCH_DB_PATH`` is missing or has the wrong schema.
     """
-    db_path = _resolve_search_db(allow_download=False)
-    if db_path is None:
+    resolved = _resolve_search_db(db_path, allow_download=False)
+    if resolved is None:
         return None
 
     try:
-        conn = sqlite3.connect(sqlite_ro_uri(db_path), uri=True)
+        conn = sqlite3.connect(sqlite_ro_uri(resolved), uri=True)
         try:
             cursor = conn.cursor()
             cursor.execute(
@@ -373,18 +428,26 @@ def get_icon_description(icon_name: str) -> str | None:
         return None
 
 
-def search_available() -> bool:
-    """Check whether search data is cached locally (without downloading).
+def search_available(db_path: PathArg | None = None) -> bool:
+    """Check whether search data is available locally (without downloading).
+
+    Args:
+        db_path: Search database to check instead of ``LUCIDE_SEARCH_DB_PATH``
+            or the downloaded cache.
 
     Returns:
-        True if the search database exists and contains embeddings.
+        True if the search database exists, has this package's schema, and
+        contains embeddings.
     """
-    db_path = _resolve_search_db(allow_download=False)
-    if db_path is None:
+    try:
+        resolved = _resolve_search_db(db_path, allow_download=False)
+    except SearchNotAvailableError:
+        return False
+    if resolved is None:
         return False
 
     try:
-        conn = sqlite3.connect(sqlite_ro_uri(db_path), uri=True)
+        conn = sqlite3.connect(sqlite_ro_uri(resolved), uri=True)
         try:
             cursor = conn.cursor()
             cursor.execute("SELECT COUNT(*) FROM icon_embeddings")

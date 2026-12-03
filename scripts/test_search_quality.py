@@ -13,6 +13,7 @@ import pathlib
 import sqlite3
 import sys
 import tempfile
+from unittest import mock
 
 # Test icons: chosen so we can write queries with clear expected matches
 TEST_ICONS = [
@@ -65,6 +66,8 @@ def main() -> int:
             "CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)"
         )
         conn_dst.execute("INSERT INTO metadata VALUES ('version', 'test')")
+        conn_dst.execute("CREATE TABLE icon_tags (name TEXT, tag TEXT)")
+        conn_dst.execute("CREATE TABLE icon_categories (name TEXT, category TEXT)")
 
         for name in TEST_ICONS:
             row = conn_src.execute(
@@ -72,6 +75,17 @@ def main() -> int:
             ).fetchone()
             if row:
                 conn_dst.execute("INSERT INTO icons VALUES (?, ?)", (name, row[0]))
+                for table, column in (
+                    ("icon_tags", "tag"),
+                    ("icon_categories", "category"),
+                ):
+                    conn_dst.executemany(
+                        f"INSERT INTO {table} VALUES (?, ?)",
+                        conn_src.execute(
+                            f"SELECT name, {column} FROM {table} WHERE name = ?",
+                            (name,),
+                        ),
+                    )
             else:
                 print(f"  WARNING: icon '{name}' not in DB, skipping")
 
@@ -85,18 +99,23 @@ def main() -> int:
         # Generate descriptions via VLM
         search_db = tmp_path / "test-search.db"
 
-        from lucide.build_search import build_search_db, generate_descriptions
+        from lucide_data.build_search import build_search_db, generate_descriptions
 
         print("Generating descriptions + embeddings...")
         jsonl = tmp_path / "test-descriptions.jsonl"
         generate_descriptions(small_db, jsonl, verbose=True)
 
-        # Create a minimal clusters file
-        clusters = {"clusters": {"-1": {"icons": [], "theme": "Unclustered"}}}
+        # A layout that already covers every icon needs no fit or paid naming
+        clusters = {
+            "clusters": {"-1": {"icons": TEST_ICONS, "theme": "Unclustered"}},
+            "coords": {name: [0.0, 0.0] for name in TEST_ICONS},
+        }
         clusters_path = tmp_path / "clusters.json"
         clusters_path.write_text(json.dumps(clusters))
 
-        build_search_db(jsonl, search_db, clusters_path, verbose=True)
+        build_search_db(
+            jsonl, search_db, clusters_path, icons_db_path=small_db, verbose=True
+        )
 
         # Show descriptions
         conn = sqlite3.connect(f"file:{search_db}?mode=ro", uri=True)
@@ -120,7 +139,7 @@ def main() -> int:
         search._embedder_instances.clear()
 
         # Monkey-patch version check to return our test version
-        search._get_icons_version = lambda: "test"
+        mock.patch.object(search, "_get_icons_version", return_value="test").start()
 
         passed = 0
         failed = 0

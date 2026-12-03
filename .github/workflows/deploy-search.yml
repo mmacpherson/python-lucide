@@ -37,27 +37,53 @@ jobs:
     - name: Install uv
       uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78  # v7.6.0
 
-    - name: Install Python dependencies
-      run: uv sync --no-dev
-
-      # The web app consumes the released search DB — the same asset pip
-      # users download — so browser search scores against byte-identical
-      # vectors and the deploy computes no embeddings at all. The latest
-      # search-v* release may lag the repo's data files; that staleness
-      # matches what installed packages see and heals on the next release.
-    - name: Download latest released search DB
+      # The web app shows one released snapshot: icons and map coordinates from
+      # the latest package release's tag, paired with the search DB that
+      # release published. main's data may be ahead of both until the next
+      # release, which redeploys this site.
+    - name: Check out the released data
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        TAG=$(gh release list --limit 100 --json tagName \
-          --jq '[.[] | select(.tagName | startswith("search-v"))][0].tagName')
+        TAG=$(gh release list --limit 100 --exclude-drafts --exclude-pre-releases --json tagName \
+          --jq '[.[].tagName | select(test("^v[0-9]+[.][0-9]+[.][0-9]+$"))][0] // empty')
         if [ -z "$TAG" ]; then
-          echo "No search-v* release found" >&2
+          echo "No v* release found" >&2
           exit 1
         fi
+        echo "Using data from $TAG"
+        git fetch --depth 1 origin "refs/tags/$TAG"
+        git checkout FETCH_HEAD -- \
+          src/lucide/data/lucide-icons.sql \
+          src/lucide/data/lucide-icon-clusters.json
+
+    - name: Install Python dependencies
+      run: |
+        uv sync --no-dev
+        uv run --no-sync python build_support.py restore
+
+      # The same asset pip users download, so browser search scores against
+      # byte-identical vectors and the deploy computes no embeddings at all.
+    - name: Download the matching search DB
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        VERSION=$(sqlite3 src/lucide/data/lucide-icons.db "SELECT value FROM metadata WHERE key='version';")
+        TAG="search-v${VERSION}"
         echo "Using release $TAG"
-        # Asset name must match config.SEARCH_DB_URL_TEMPLATE
-        gh release download "$TAG" --pattern lucide-search.db \
+        # Asset name must match config.SEARCH_DB_URL_TEMPLATE; releases made
+        # before schema-keyed names carry only the schema-2 lucide-search.db
+        SCHEMA=$(uv run --no-sync python -c "from lucide.config import SEARCH_DB_SCHEMA_VERSION; print(SEARCH_DB_SCHEMA_VERSION)")
+        ASSET="lucide-search-schema${SCHEMA}.db"
+        if ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qx "$ASSET"; then
+          if [ "$SCHEMA" = "2" ]; then
+            ASSET=lucide-search.db
+          else
+            echo "$TAG has no $ASSET" >&2
+            exit 1
+          fi
+        fi
+        gh release download "$TAG" --pattern "$ASSET" \
           --output src/lucide/data/lucide-search.db
 
     - name: Set up Node

@@ -1,0 +1,116 @@
+# Re-fit and rename every semantic cluster, then open a PR for review.
+#
+# Run by hand before tagging a release. The weekly update only places new
+# icons into the existing layout, and release.yml makes no Gemini calls.
+name: Re-cluster icons
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: recluster
+
+jobs:
+  recluster:
+    # The PR targets main, so anything else would drag a branch's commits along
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read  # the branch is pushed with the CI bot's token
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78  # v7.6.0
+      with:
+        python-version: '3.13'
+
+    - name: Install the project
+      run: |
+        uv sync --dev
+        make restore-db
+
+    - name: Re-fit and name clusters
+      env:
+        GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      # Fails, so no PR, if any cluster is left with a placeholder name
+      run: make recluster ALLOW_PAID=1 RECLUSTER_FLAGS="--summary-json $RUNNER_TEMP/recluster.json"
+
+    - name: Check the data
+      run: make data-check
+
+    - name: Describe the changes
+      # Theme names are model output: they reach the PR only through files
+      run: |
+        uv run --no-sync python - "$RUNNER_TEMP/recluster.json" "$RUNNER_TEMP/body.md" <<'PY'
+        import json
+        import sys
+        from pathlib import Path
+
+        summary = json.loads(Path(sys.argv[1]).read_text())
+        if summary["placeholders"]:
+            sys.exit(f"Clusters left with placeholder names: {summary['placeholders']}")
+
+
+        def code(theme):
+            # Backticks keep a name from mentioning anyone or injecting markup
+            return "`" + " ".join(theme.replace("`", "'").split()) + "`"
+
+
+        renamed = [c for c in summary["changes"] if c["theme"] != c["previous_theme"]]
+        lines = [
+            "Full re-fit and rename of the semantic clusters.",
+            "",
+            f"{summary['clusters']} clusters, {summary['unclustered']} icons unclustered;"
+            f" **{len(renamed)} clusters changed name**.",
+            "",
+            "Review the names before tagging a release. Each new cluster is compared"
+            " with the old one sharing the most icons (overlap is the Jaccard index).",
+            "",
+        ]
+        for c in renamed:
+            old = code(c["previous_theme"]) if c["previous_theme"] else "(none)"
+            lines.append(
+                f"- {old} → {code(c['theme'])}"
+                f" ({c['size']} icons, overlap {c['overlap']:.2f})"
+            )
+        body = "\n".join(lines) + "\n"
+        # GitHub rejects bodies over 65536 characters
+        if len(body) > 60000:
+            body = body[:60000].rsplit("\n", 1)[0] + "\n- … list truncated\n"
+        Path(sys.argv[2]).write_text(body)
+        PY
+        cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Mint the CI bot's token
+      # Pushes and PRs made with the built-in token don't trigger workflows, so
+      # the PR would get no CI; ones made with this GitHub App's token do.
+      # Minted just before use: App tokens last an hour.
+      id: bot
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+      with:
+        client-id: ${{ vars.CI_BOT_CLIENT_ID }}
+        private-key: ${{ secrets.CI_BOT_PRIVATE_KEY }}
+        permission-contents: write
+        permission-pull-requests: write
+
+    - name: Open a pull request
+      env:
+        GH_TOKEN: ${{ steps.bot.outputs.token }}
+        BOT_TOKEN: ${{ steps.bot.outputs.token }}
+      run: |
+        branch="chore/recluster-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git checkout -b "$branch"
+        git add src/lucide/data/lucide-icon-clusters.json src/lucide/data/lucide-icon-clusters-fit.npy
+        git commit -m "chore: re-cluster and rename icon themes"
+        git push "https://x-access-token:${BOT_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch"
+        gh pr create --base main --head "$branch" \
+          --title "chore: re-cluster and rename icon themes" \
+          --body-file "$RUNNER_TEMP/body.md"

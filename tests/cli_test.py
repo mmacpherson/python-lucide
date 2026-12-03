@@ -3,13 +3,18 @@ import json
 import pathlib
 import sqlite3
 import subprocess
+import sys
 from unittest import mock
 
 import numpy as np
 import pytest
 
 from lucide import cli, search
-from lucide.config import DEFAULT_SEARCH_MODEL_ID, EMBEDDING_MODELS
+from lucide.config import (
+    DEFAULT_SEARCH_MODEL_ID,
+    EMBEDDING_MODELS,
+    SEARCH_DB_SCHEMA_VERSION,
+)
 
 
 @pytest.fixture
@@ -74,6 +79,124 @@ def test_database_build_rejects_ambiguous_aliases(tmp_path, caplog):
         )
     assert not cli._create_database(tmp_path / "icons.db", icons_dir, set())
     assert "UNIQUE constraint failed: icon_aliases.alias" in caplog.text
+
+
+def _write_lucide_checkout(
+    root: pathlib.Path, icons: dict, groups: dict
+) -> pathlib.Path:
+    icons_dir = root / "icons"
+    icons_dir.mkdir()
+    for name, metadata in icons.items():
+        (icons_dir / f"{name}.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg"/>'
+        )
+        (icons_dir / f"{name}.json").write_text(json.dumps(metadata))
+    if groups:
+        groups_dir = root / "groups"
+        groups_dir.mkdir()
+        for name, tags in groups.items():
+            (groups_dir / f"{name}.json").write_text(
+                json.dumps({"description": name, "tags": tags})
+            )
+    return icons_dir
+
+
+def test_resolve_metadata_directives_expands_in_place():
+    metadata = {
+        "wifi": {"tags": ["connection", "$group:signal"], "categories": ["devices"]},
+        "wifi-low": {"tags": ["$extends:wifi"], "categories": ["$extends:wifi"]},
+        "wifi-off": {
+            "tags": ["disabled", "$extends:wifi-low", "signal"],
+            "categories": ["$extends:wifi", "connectivity"],
+            "aliases": ["wifi-disabled"],
+        },
+    }
+    groups = {"signal": ["signal", "network"]}
+
+    resolved = cli.resolve_metadata_directives(metadata, groups)
+
+    assert resolved["wifi"]["tags"] == ["connection", "signal", "network"]
+    assert resolved["wifi-low"]["tags"] == ["connection", "signal", "network"]
+    assert resolved["wifi-low"]["categories"] == ["devices"]
+    # Order follows marker position; duplicates keep the first occurrence.
+    assert resolved["wifi-off"]["tags"] == [
+        "disabled",
+        "connection",
+        "signal",
+        "network",
+    ]
+    assert resolved["wifi-off"]["categories"] == ["devices", "connectivity"]
+    assert resolved["wifi-off"]["aliases"] == ["wifi-disabled"]
+    assert metadata["wifi-low"]["tags"] == ["$extends:wifi"]
+
+
+@pytest.mark.parametrize(
+    ("metadata", "message"),
+    [
+        ({"a": {"tags": ["$extends:missing"]}}, "unknown icon 'missing'"),
+        ({"a": {"tags": ["$group:missing"]}}, "unknown group 'missing'"),
+        ({"a": {"categories": ["$group:g"]}}, "only allowed in tags"),
+        (
+            {"a": {"tags": ["$extends:b"]}, "b": {"tags": ["$extends:a"]}},
+            "Circular",
+        ),
+        ({"a": {"tags": ["$extends:a"]}}, "Circular"),
+    ],
+)
+def test_resolve_metadata_directives_rejects_bad_references(metadata, message):
+    with pytest.raises(ValueError, match=message):
+        cli.resolve_metadata_directives(metadata, {"g": ["x"]})
+
+
+@pytest.mark.parametrize("included", [set(), {"wifi-low"}])
+def test_database_build_resolves_directives(tmp_path, included):
+    icons_dir = _write_lucide_checkout(
+        tmp_path,
+        {
+            "wifi": {"tags": ["$group:signal", "wireless"], "categories": ["net"]},
+            "wifi-low": {"tags": ["$extends:wifi"], "categories": ["$extends:wifi"]},
+        },
+        {"signal": ["signal", "network"]},
+    )
+    output = tmp_path / "icons.db"
+    assert cli._create_database(output, icons_dir, included, tag="test")
+    with contextlib.closing(sqlite3.connect(output)) as conn:
+        tags = conn.execute(
+            "SELECT tag FROM icon_tags WHERE name = 'wifi-low' ORDER BY tag"
+        ).fetchall()
+        categories = conn.execute(
+            "SELECT category FROM icon_categories WHERE name = 'wifi-low'"
+        ).fetchall()
+    assert tags == [("network",), ("signal",), ("wireless",)]
+    assert categories == [("net",)]
+
+
+def test_database_build_fails_on_unresolvable_directive(tmp_path, caplog):
+    icons_dir = _write_lucide_checkout(
+        tmp_path, {"wifi-low": {"tags": ["$extends:wifi"]}}, {}
+    )
+    assert not cli._create_database(tmp_path / "icons.db", icons_dir, set())
+    assert "unknown icon 'wifi'" in caplog.text
+
+
+def test_bundled_icon_sql_has_no_unresolved_directives():
+    sql_source = (
+        pathlib.Path(cli.__file__).parent / "data" / "lucide-icons.sql"
+    ).read_text(encoding="utf-8")
+    with contextlib.closing(sqlite3.connect(":memory:")) as conn:
+        conn.executescript(sql_source)
+        leftovers = conn.execute(
+            # Upstream markers are "$" + a letter; a bare "$" tag is real data.
+            "SELECT name, tag FROM icon_tags WHERE tag GLOB '$[a-zA-Z]*'"
+            " UNION ALL "
+            "SELECT name, category FROM icon_categories"
+            " WHERE category GLOB '$[a-zA-Z]*'"
+        ).fetchall()
+        tagless = conn.execute(
+            "SELECT COUNT(*) FROM icons WHERE name NOT IN (SELECT name FROM icon_tags)"
+        ).fetchone()[0]
+    assert leftovers == []
+    assert tagless == 0
 
 
 def test_download_and_build_db_basic(temp_output_path):
@@ -244,6 +367,10 @@ class TestMainSubcommands:
             ("heart", emb.tobytes(), DEFAULT_SEARCH_MODEL_ID),
         )
         conn.execute("INSERT INTO metadata VALUES ('version', 'test')")
+        conn.execute(
+            "INSERT INTO metadata VALUES ('schema_version', ?)",
+            (str(SEARCH_DB_SCHEMA_VERSION),),
+        )
         conn.commit()
         conn.close()
 
@@ -268,7 +395,7 @@ class TestMainSubcommands:
             search._search_indexes.clear()
         assert result == 0
 
-    def test_search_subcommand_no_db(self, monkeypatch):
+    def test_search_subcommand_no_db(self, monkeypatch, capsys):
         monkeypatch.delenv("LUCIDE_SEARCH_DB_PATH", raising=False)
         search._search_indexes.clear()
         search._embedder_instances.clear()
@@ -285,6 +412,36 @@ class TestMainSubcommands:
         ):
             result = cli.main()
         assert result == 1
+        out, err = capsys.readouterr()
+        assert out == ""
+        assert "Error: Search database /nonexistent/search.db not found" in err
+        assert "downloading" not in err
+
+    RESULTS = (search.SearchResult("heart", 0.91, "A heart shape."),)
+
+    def test_results_are_plain_when_piped(self, capsys, monkeypatch):
+        monkeypatch.delenv("NO_COLOR", raising=False)
+        graphics = mock.Mock(return_value=(True, None))
+        monkeypatch.setattr(cli, "_graphics_support", graphics)
+        cli._print_search_results(list(self.RESULTS), verbose=True)
+        out = capsys.readouterr().out
+        assert out == "  heart  91%\n    A heart shape.\n"
+        graphics.assert_not_called()
+
+    @pytest.mark.parametrize(("no_color", "coloured"), [(None, True), ("1", False)])
+    def test_results_colour_on_tty_unless_no_color(
+        self, capsys, monkeypatch, no_color, coloured
+    ):
+        if no_color is None:
+            monkeypatch.delenv("NO_COLOR", raising=False)
+        else:
+            monkeypatch.setenv("NO_COLOR", no_color)
+        monkeypatch.setattr(cli, "_graphics_support", lambda: (False, None))
+        monkeypatch.setattr(sys.stdout, "isatty", lambda: True)
+        cli._print_search_results(list(self.RESULTS), verbose=False)
+        out = capsys.readouterr().out
+        assert ("\033[" in out) is coloured
+        assert "heart" in out
 
 
 class TestInlineIcons:
@@ -319,6 +476,7 @@ class TestInlineIcons:
         with mock.patch.object(cli, "_tmux_allows_passthrough", return_value=False):
             show, tip = cli._graphics_support()
         assert show is False
+        assert tip is not None
         assert "allow-passthrough" in tip
 
     def test_tmux_with_passthrough_enables_icons(self, monkeypatch):
@@ -334,6 +492,7 @@ class TestInlineIcons:
         with mock.patch.dict("sys.modules", {"cairosvg": None}):
             show, tip = cli._graphics_support()
         assert show is False
+        assert tip is not None
         assert "cairosvg" in tip
 
     def test_tmux_passthrough_query_handles_missing_tmux(self):
@@ -389,6 +548,7 @@ class TestInlineIcons:
         monkeypatch.setattr(builtins, "__import__", fake_import)
         show, tip = cli._graphics_support()
         assert show is False
+        assert tip is not None
         assert "cairo system library" in tip
 
 

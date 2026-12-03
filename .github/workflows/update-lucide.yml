@@ -36,19 +36,39 @@ jobs:
 
     - name: Check for Lucide version updates
       id: version-check
+      shell: bash
       run: |
         # Get current and latest versions
         CURRENT_VERSION=$(uv run python -c "from lucide.config import DEFAULT_LUCIDE_TAG; print(DEFAULT_LUCIDE_TAG)")
         LATEST_VERSION=$(uv run python -c "from lucide.dev_utils import get_latest_lucide_version; print(get_latest_lucide_version() or '')")
 
-        echo "current-version=$CURRENT_VERSION" >> $GITHUB_OUTPUT
-        echo "latest-version=$LATEST_VERSION" >> $GITHUB_OUTPUT
+        # LATEST_VERSION is a third-party release tag that later steps use in
+        # branch names, sed and commit text: accept plain semver only, and
+        # hand it on through GITHUB_ENV rather than inline expressions in
+        # run: blocks, so a hostile tag can't inject shell.
+        SEMVER='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+        if [ -n "$LATEST_VERSION" ] && ! [[ "$LATEST_VERSION" =~ $SEMVER ]]; then
+          echo "::error::Upstream Lucide tag is not plain semver; refusing to use it"
+          exit 1
+        fi
+        if ! [[ "$CURRENT_VERSION" =~ $SEMVER ]]; then
+          echo "::error::DEFAULT_LUCIDE_TAG in config.py is not plain semver"
+          exit 1
+        fi
+
+        echo "current-version=$CURRENT_VERSION" >> "$GITHUB_OUTPUT"
+        echo "latest-version=$LATEST_VERSION" >> "$GITHUB_OUTPUT"
+        {
+          echo "CURRENT_VERSION=$CURRENT_VERSION"
+          echo "LATEST_VERSION=$LATEST_VERSION"
+          echo "BRANCH_NAME=update/lucide-$LATEST_VERSION"
+        } >> "$GITHUB_ENV"
 
         if [ "$CURRENT_VERSION" != "$LATEST_VERSION" ] && [ -n "$LATEST_VERSION" ]; then
-          echo "needs-update=true" >> $GITHUB_OUTPUT
+          echo "needs-update=true" >> "$GITHUB_OUTPUT"
           echo "📍 Update available: $CURRENT_VERSION → $LATEST_VERSION"
         else
-          echo "needs-update=false" >> $GITHUB_OUTPUT
+          echo "needs-update=false" >> "$GITHUB_OUTPUT"
           echo "✅ Already up to date: $CURRENT_VERSION"
         fi
 
@@ -56,22 +76,19 @@ jobs:
       if: steps.version-check.outputs.needs-update == 'true'
       id: check-pr
       run: |
-        BRANCH_NAME="update/lucide-${{ steps.version-check.outputs.latest-version }}"
-
         # Check if branch already exists
-        if git show-ref --verify --quiet refs/remotes/origin/$BRANCH_NAME; then
-          echo "pr-exists=true" >> $GITHUB_OUTPUT
+        if git show-ref --verify --quiet "refs/remotes/origin/$BRANCH_NAME"; then
+          echo "pr-exists=true" >> "$GITHUB_OUTPUT"
           echo "⚠️ Update branch already exists: $BRANCH_NAME"
         else
-          echo "pr-exists=false" >> $GITHUB_OUTPUT
+          echo "pr-exists=false" >> "$GITHUB_OUTPUT"
           echo "✅ No existing update branch found"
         fi
 
     - name: Create update branch
       if: steps.version-check.outputs.needs-update == 'true' && steps.check-pr.outputs.pr-exists == 'false'
       run: |
-        BRANCH_NAME="update/lucide-${{ steps.version-check.outputs.latest-version }}"
-        git checkout -b $BRANCH_NAME
+        git checkout -b "$BRANCH_NAME"
         echo "Created branch: $BRANCH_NAME"
 
     - name: Bump version and update config
@@ -80,7 +97,7 @@ jobs:
       run: |
         # Save original package version before modifying
         CURRENT_PKG_VERSION=$(grep "^version = " pyproject.toml | sed 's/version = "\(.*\)"/\1/')
-        echo "current-pkg-version=$CURRENT_PKG_VERSION" >> $GITHUB_OUTPUT
+        echo "current-pkg-version=$CURRENT_PKG_VERSION" >> "$GITHUB_OUTPUT"
 
         # Get current icon count before rebuilding
         if [ -f "src/lucide/data/lucide-icons.db" ]; then
@@ -88,26 +105,26 @@ jobs:
         else
           OLD_ICON_COUNT="0"
         fi
-        echo "old-icon-count=$OLD_ICON_COUNT" >> $GITHUB_OUTPUT
+        echo "old-icon-count=$OLD_ICON_COUNT" >> "$GITHUB_OUTPUT"
 
         # Update Lucide tag in config.py
-        NEW_LUCIDE_VERSION="${{ steps.version-check.outputs.latest-version }}"
-        sed -i "s/DEFAULT_LUCIDE_TAG = \".*\"/DEFAULT_LUCIDE_TAG = \"$NEW_LUCIDE_VERSION\"/" src/lucide/config.py
-        echo "✅ Updated config.py to Lucide version $NEW_LUCIDE_VERSION"
+        # LATEST_VERSION was validated as digits and dots in version-check
+        sed -i "s/DEFAULT_LUCIDE_TAG = \".*\"/DEFAULT_LUCIDE_TAG = \"$LATEST_VERSION\"/" src/lucide/config.py
+        echo "✅ Updated config.py to Lucide version $LATEST_VERSION"
 
         # Update badge JSON file
-        echo "{\"schemaVersion\": 1, \"label\": \"Lucide\", \"message\": \"$NEW_LUCIDE_VERSION\", \"color\": \"blue\"}" > .github/lucide-version.json
-        echo "✅ Updated badge JSON to Lucide version $NEW_LUCIDE_VERSION"
+        echo "{\"schemaVersion\": 1, \"label\": \"Lucide\", \"message\": \"$LATEST_VERSION\", \"color\": \"blue\"}" > .github/lucide-version.json
+        echo "✅ Updated badge JSON to Lucide version $LATEST_VERSION"
 
         # Bump package version in pyproject.toml
-        NEW_PKG_VERSION=$(uv run python -c "v = '$CURRENT_PKG_VERSION'.split('.'); v[-1] = str(int(v[-1]) + 1); print('.'.join(v))")
+        NEW_PKG_VERSION=$(CURRENT_PKG_VERSION="$CURRENT_PKG_VERSION" uv run python -c "import os; v = os.environ['CURRENT_PKG_VERSION'].split('.'); v[-1] = str(int(v[-1]) + 1); print('.'.join(v))")
 
         sed -i "s/^version = \".*\"/version = \"$NEW_PKG_VERSION\"/" pyproject.toml
         echo "✅ Bumped package version from $CURRENT_PKG_VERSION to $NEW_PKG_VERSION"
         # -- uv.lock records the project's version; CI runs with UV_LOCKED=1
         uv lock
 
-        echo "new-pkg-version=$NEW_PKG_VERSION" >> $GITHUB_OUTPUT
+        echo "new-pkg-version=$NEW_PKG_VERSION" >> "$GITHUB_OUTPUT"
 
     - name: Rebuild database
       if: steps.version-check.outputs.needs-update == 'true' && steps.check-pr.outputs.pr-exists == 'false'
@@ -119,17 +136,36 @@ jobs:
         # Get new icon count and save it
         ICON_COUNT=$(sqlite3 src/lucide/data/lucide-icons.db "SELECT COUNT(*) FROM icons;")
         echo "✅ Database rebuilt with $ICON_COUNT icons"
-        echo "new-icon-count=$ICON_COUNT" >> $GITHUB_OUTPUT
+        echo "new-icon-count=$ICON_COUNT" >> "$GITHUB_OUTPUT"
+
+    - name: Update README icon count
+      if: steps.version-check.outputs.needs-update == 'true' && steps.check-pr.outputs.pr-exists == 'false'
+      run: |
+        uv run python - <<'PY'
+        import pathlib
+        import re
+        import sqlite3
+
+        with sqlite3.connect("src/lucide/data/lucide-icons.db") as conn:
+            count = conn.execute("SELECT COUNT(*) FROM icons").fetchone()[0]
+        phrase = f"Access {count // 100 * 100:,}+ Lucide icons"
+        readme = pathlib.Path("README.md")
+        text, n = re.subn(r"Access [0-9,]*\+ Lucide icons", phrase, readme.read_text())
+        if n == 0:
+            raise SystemExit("README.md has no 'Access N+ Lucide icons' phrase")
+        readme.write_text(text)
+        print(f"✅ README: {phrase}")
+        PY
 
     - name: Verify database integrity
       if: steps.version-check.outputs.needs-update == 'true' && steps.check-pr.outputs.pr-exists == 'false'
       run: |
         # Verify database was created and has the right metadata
         DB_VERSION=$(sqlite3 src/lucide/data/lucide-icons.db "SELECT value FROM metadata WHERE key='version';")
-        if [ "$DB_VERSION" = "${{ steps.version-check.outputs.latest-version }}" ]; then
+        if [ "$DB_VERSION" = "$LATEST_VERSION" ]; then
           echo "✅ Database version verified: $DB_VERSION"
         else
-          echo "❌ Database version mismatch! Expected: ${{ steps.version-check.outputs.latest-version }}, Got: $DB_VERSION"
+          echo "❌ Database version mismatch! Expected: $LATEST_VERSION, Got: $DB_VERSION"
           exit 1
         fi
 
@@ -140,32 +176,29 @@ jobs:
         GH_TOKEN: ${{ github.token }}
       run: |
         if [ -z "$GEMINI_API_KEY" ]; then
-          echo "::warning::GEMINI_API_KEY not set — skipping search data so the icon update can still land. New icons will be missing from semantic search until the key is restored."
+          echo "::warning::GEMINI_API_KEY not set — new icons get no description, so the icon update can still land. They will be missing from semantic search until the key is restored."
           # A green run with a buried warning is how the last outage stayed
           # invisible for 5 weeks — file the ci-failure issue even on success.
-          title="CI failure: ${{ github.workflow }} (GEMINI_API_KEY missing)"
-          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          existing=$(gh issue list --repo "${{ github.repository }}" --label ci-failure --state open \
+          title="CI failure: $GITHUB_WORKFLOW (GEMINI_API_KEY missing)"
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label ci-failure --state open \
             --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
-            gh issue comment "$existing" --repo "${{ github.repository }}" --body "Still missing: $run_url"
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "Still missing: $run_url"
           else
-            gh issue create --repo "${{ github.repository }}" --label ci-failure --title "$title" \
+            gh issue create --repo "$GITHUB_REPOSITORY" --label ci-failure --title "$title" \
               --body "GEMINI_API_KEY repo secret is not set. Icon updates still land, but new icons are skipped from semantic search. Restore from sops key PYTHON_LUCIDE_CI_GEMINI_API_KEY (secrets/infrastructure/llm-providers.sops.yaml). Run: $run_url"
           fi
+          # Free: drops removed icons from the cluster layout
+          make build-search
+          make data-check CHECK_FLAGS=--report-only
         else
           echo "🔍 Generating semantic search data for new icons..."
-          make search-data
-        fi
-        SEARCH_DB=src/lucide/data/lucide-search.db
-        if [ -f "$SEARCH_DB" ]; then
-          DESC_COUNT=$(sqlite3 "$SEARCH_DB" "SELECT COUNT(*) FROM icon_descriptions;")
-          EMB_COUNT=$(sqlite3 "$SEARCH_DB" "SELECT COUNT(*) FROM icon_embeddings;")
-          ICON_COUNT=$(sqlite3 src/lucide/data/lucide-icons.db "SELECT COUNT(*) FROM icons;")
-          echo "✅ Search data: $DESC_COUNT descriptions, $EMB_COUNT embeddings (of $ICON_COUNT icons)"
-          echo "search-db-size=$(du -h "$SEARCH_DB" | cut -f1)" >> $GITHUB_OUTPUT
-        else
-          echo "⚠️ Search database not created (GEMINI_API_KEY may not be set)"
+          # Describes new and stale icons, then places new ones into the
+          # existing cluster layout. Re-fitting is the Re-cluster workflow's
+          # job; if placement isn't possible this fails rather than skips it.
+          make search-data ALLOW_PAID=1
+          make data-check
         fi
 
     - name: Run tests
@@ -177,22 +210,25 @@ jobs:
 
     - name: Commit changes
       if: steps.version-check.outputs.needs-update == 'true' && steps.check-pr.outputs.pr-exists == 'false'
+      env:
+        NEW_PKG_VERSION: ${{ steps.version-bump.outputs.new-pkg-version }}
       run: |
         git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
         git config --local user.name "github-actions[bot]"
 
-        git add src/lucide/config.py src/lucide/data/lucide-icons.sql pyproject.toml uv.lock .github/lucide-version.json
-        # Include descriptions JSONL and refreshed clusters if generated
+        git add src/lucide/config.py src/lucide/data/lucide-icons.sql pyproject.toml uv.lock .github/lucide-version.json README.md
+        # Include descriptions JSONL and the cluster layout if they changed
         # (search DB is built at publish time)
         [ -f src/lucide/data/gemini-icon-descriptions.jsonl ] && git add src/lucide/data/gemini-icon-descriptions.jsonl
         [ -f src/lucide/data/lucide-icon-clusters.json ] && git add src/lucide/data/lucide-icon-clusters.json
-        git commit -m "feat: Update Lucide icons to v${{ steps.version-check.outputs.latest-version }}
+        [ -f src/lucide/data/lucide-icon-clusters-fit.npy ] && git add src/lucide/data/lucide-icon-clusters-fit.npy
+        git commit -m "feat: Update Lucide icons to v$LATEST_VERSION
 
-        Bumps package version to ${{ steps.version-bump.outputs.new-pkg-version }}.
+        Bumps package version to $NEW_PKG_VERSION.
 
-        - **Lucide**: Updates icons to version `${{ steps.version-check.outputs.latest-version }}`
+        - **Lucide**: Updates icons to version \`$LATEST_VERSION\`
         - **Database**: Rebuilt with the latest icon set
-        - **Package**: Version bumped to `${{ steps.version-bump.outputs.new-pkg-version }}`
+        - **Package**: Version bumped to \`$NEW_PKG_VERSION\`
 
         🤖 Automated update via GitHub Actions"
 
@@ -212,21 +248,22 @@ jobs:
       env:
         BOT_TOKEN: ${{ steps.bot.outputs.token }}
       run: |
-        BRANCH_NAME="update/lucide-${{ steps.version-check.outputs.latest-version }}"
-        git push "https://x-access-token:${BOT_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" $BRANCH_NAME
+        git push "https://x-access-token:${BOT_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH_NAME"
         echo "✅ Pushed branch: $BRANCH_NAME"
 
     - name: Create Pull Request
       if: steps.version-check.outputs.needs-update == 'true' && steps.check-pr.outputs.pr-exists == 'false'
       env:
         GH_TOKEN: ${{ steps.bot.outputs.token }}
+        CURRENT_PKG_VERSION: ${{ steps.version-bump.outputs.current-pkg-version }}
+        NEW_PKG_VERSION: ${{ steps.version-bump.outputs.new-pkg-version }}
+        OLD_ICON_COUNT: ${{ steps.version-bump.outputs.old-icon-count }}
+        NEW_ICON_COUNT: ${{ steps.rebuild-db.outputs.new-icon-count }}
       run: |
         # Gather information for PR description
-        RELEASE_URL="https://github.com/lucide-icons/lucide/releases/tag/${{ steps.version-check.outputs.latest-version }}"
+        RELEASE_URL="https://github.com/lucide-icons/lucide/releases/tag/$LATEST_VERSION"
         DB_SIZE=$(du -h src/lucide/data/lucide-icons.db | cut -f1)
 
-        OLD_ICON_COUNT="${{ steps.version-bump.outputs.old-icon-count }}"
-        NEW_ICON_COUNT="${{ steps.rebuild-db.outputs.new-icon-count }}"
         ICON_DIFF=$((NEW_ICON_COUNT - OLD_ICON_COUNT))
 
         # Format icon count change
@@ -239,15 +276,15 @@ jobs:
         fi
 
         # Create PR with detailed description
-        gh pr create --head "update/lucide-${{ steps.version-check.outputs.latest-version }}" \
-          --title "feat(icons): Update Lucide to v${{ steps.version-check.outputs.latest-version }} and bump version" \
+        gh pr create --head "$BRANCH_NAME" \
+          --title "feat(icons): Update Lucide to v$LATEST_VERSION and bump version" \
           --body "## 📦 Lucide Icon and Version Update
 
         This PR automatically updates the Lucide icon database and bumps the package version.
 
         ### 🔄 Changes Summary
-        - **Lucide Version**: \`${{ steps.version-check.outputs.current-version }}\` → **\`${{ steps.version-check.outputs.latest-version }}\`**
-        - **Package Version**: \`${{ steps.version-bump.outputs.current-pkg-version }}\` → **\`${{ steps.version-bump.outputs.new-pkg-version }}\`**
+        - **Lucide Version**: \`$CURRENT_VERSION\` → **\`$LATEST_VERSION\`**
+        - **Package Version**: \`$CURRENT_PKG_VERSION\` → **\`$NEW_PKG_VERSION\`**
         - **Icon Count**: $OLD_ICON_COUNT → **$NEW_ICON_COUNT** ($ICON_CHANGE)
         - **Database Size**: $DB_SIZE
         - **Database**: Rebuilt with latest icon set and metadata
@@ -280,20 +317,24 @@ jobs:
 
     - name: Summary
       if: always()
+      env:
+        NEEDS_UPDATE: ${{ steps.version-check.outputs.needs-update }}
+        PR_EXISTS: ${{ steps.check-pr.outputs.pr-exists }}
       run: |
-        echo "## 📋 Update Summary" >> $GITHUB_STEP_SUMMARY
-        echo "- **Current Version**: ${{ steps.version-check.outputs.current-version }}" >> $GITHUB_STEP_SUMMARY
-        echo "- **Latest Version**: ${{ steps.version-check.outputs.latest-version }}" >> $GITHUB_STEP_SUMMARY
-        echo "- **Update Needed**: ${{ steps.version-check.outputs.needs-update }}" >> $GITHUB_STEP_SUMMARY
+        # Version vars come from GITHUB_ENV, set only once validated
+        echo "## 📋 Update Summary" >> "$GITHUB_STEP_SUMMARY"
+        echo "- **Current Version**: ${CURRENT_VERSION:-unknown}" >> "$GITHUB_STEP_SUMMARY"
+        echo "- **Latest Version**: ${LATEST_VERSION:-unknown}" >> "$GITHUB_STEP_SUMMARY"
+        echo "- **Update Needed**: $NEEDS_UPDATE" >> "$GITHUB_STEP_SUMMARY"
 
-        if [ "${{ steps.version-check.outputs.needs-update }}" = "true" ]; then
-          if [ "${{ steps.check-pr.outputs.pr-exists }}" = "true" ]; then
-            echo "- **Status**: ⚠️ Update branch already exists" >> $GITHUB_STEP_SUMMARY
+        if [ "$NEEDS_UPDATE" = "true" ]; then
+          if [ "$PR_EXISTS" = "true" ]; then
+            echo "- **Status**: ⚠️ Update branch already exists" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "- **Status**: ✅ Update PR created successfully" >> $GITHUB_STEP_SUMMARY
+            echo "- **Status**: ✅ Update PR created successfully" >> "$GITHUB_STEP_SUMMARY"
           fi
         else
-          echo "- **Status**: ✅ Already up to date" >> $GITHUB_STEP_SUMMARY
+          echo "- **Status**: ✅ Already up to date" >> "$GITHUB_STEP_SUMMARY"
         fi
 
     - name: Open issue on failure
@@ -301,14 +342,14 @@ jobs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
-        title="CI failure: ${{ github.workflow }}"
-        run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-        existing=$(gh issue list --repo "${{ github.repository }}" --label ci-failure --state open \
+        title="CI failure: $GITHUB_WORKFLOW"
+        run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+        existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --label ci-failure --state open \
           --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
         if [ -n "$existing" ]; then
-          gh issue comment "$existing" --repo "${{ github.repository }}" --body "Still failing: $run_url"
+          gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "Still failing: $run_url"
         else
-          gh issue create --repo "${{ github.repository }}" --label ci-failure --title "$title" \
+          gh issue create --repo "$GITHUB_REPOSITORY" --label ci-failure --title "$title" \
             --body "Automated housekeeping workflow failed. Latest run: $run_url
 
         Surfaced by the /prs weekly review. Close when the workflow is green again."

@@ -1,5 +1,6 @@
 """Tests for the semantic search module."""
 
+import contextlib
 import io
 import sqlite3
 from unittest import mock
@@ -15,6 +16,7 @@ from lucide.config import (
 )
 
 DIM = EMBEDDING_MODELS[DEFAULT_SEARCH_MODEL_ID].dim
+CACHED_NAME = f"lucide-search-0.577.0-schema{SEARCH_DB_SCHEMA_VERSION}.db"
 
 # --- Fixtures ---
 
@@ -100,7 +102,7 @@ def mock_main_db(tmp_path):
 
 
 class FakeEmbedder:
-    """Mock fastembed TextEmbedding that returns deterministic vectors."""
+    """Mock candle-embed TextEmbedding that returns deterministic vectors."""
 
     def __init__(self, **_kwargs):
         self.rng = np.random.default_rng(99)
@@ -216,9 +218,21 @@ class TestGetIconDescription:
         desc = search.get_icon_description("nonexistent-icon")
         assert desc is None
 
-    def test_returns_none_when_no_db(self, tmp_path, monkeypatch):
-        monkeypatch.setenv("LUCIDE_SEARCH_DB_PATH", str(tmp_path / "nope.db"))
+    def test_returns_none_when_nothing_cached(self, tmp_path, monkeypatch):
+        monkeypatch.delenv("LUCIDE_SEARCH_DB_PATH", raising=False)
+        monkeypatch.setattr(search, "_get_cache_dir", lambda: tmp_path)
+        monkeypatch.setattr(search, "_get_icons_version", lambda: "0.577.0")
         assert search.get_icon_description("heart") is None
+
+    def test_explicit_missing_path_raises(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("LUCIDE_SEARCH_DB_PATH", str(tmp_path / "nope.db"))
+        with pytest.raises(search.SearchNotAvailableError, match="not found"):
+            search.get_icon_description("heart")
+
+    def test_db_path_argument(self, search_db, monkeypatch):
+        db_path, _ = search_db
+        monkeypatch.delenv("LUCIDE_SEARCH_DB_PATH", raising=False)
+        assert "love" in (search.get_icon_description("heart", db_path) or "")
 
 
 class TestSearchNotAvailableError:
@@ -301,7 +315,7 @@ class TestResolveSearchDb:
 
         cache_dir = tmp_path / "cache"
         cache_dir.mkdir()
-        cached = cache_dir / "lucide-search-0.577.0.db"
+        cached = cache_dir / CACHED_NAME
         # Copy the test DB to the cache location
         cached.write_bytes(db_path.read_bytes())
 
@@ -316,7 +330,7 @@ class TestResolveSearchDb:
 
         cache_dir = tmp_path / "cache"
         cache_dir.mkdir()
-        cached = cache_dir / "lucide-search-0.577.0.db"
+        cached = cache_dir / CACHED_NAME
         conn = sqlite3.connect(cached)
         conn.execute("CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT)")
         # No schema_version key: a pre-versioning (v1) database
@@ -358,7 +372,7 @@ class TestResolveSearchDb:
             pytest.raises(search.SearchNotAvailableError, match="schema"),
         ):
             search._resolve_search_db(allow_download=True)
-        assert not (cache_dir / "lucide-search-0.577.0.db").exists()
+        assert not (cache_dir / CACHED_NAME).exists()
         assert list(cache_dir.iterdir()) == []
 
     def test_valid_download_atomically_populates_cache(
@@ -373,9 +387,11 @@ class TestResolveSearchDb:
         monkeypatch.setattr(search, "_get_icons_version", lambda: "0.577.0")
 
         db_bytes = db_path.read_bytes()
+        urls = []
 
-        def fake_urlopen(_url, *, timeout=None):
+        def fake_urlopen(url, *, timeout=None):
             assert timeout == search.SEARCH_DB_DOWNLOAD_TIMEOUT
+            urls.append(url)
             return io.BytesIO(db_bytes)
 
         with mock.patch.object(
@@ -383,10 +399,73 @@ class TestResolveSearchDb:
         ):
             result = search._resolve_search_db(allow_download=True)
 
-        expected = cache_dir / "lucide-search-0.577.0.db"
+        expected = cache_dir / CACHED_NAME
         assert result == expected
         assert expected.exists()
         assert list(cache_dir.iterdir()) == [expected]
+        assert urls == [
+            "https://github.com/mmacpherson/python-lucide/releases/download/"
+            f"search-v0.577.0/lucide-search-schema{SEARCH_DB_SCHEMA_VERSION}.db"
+        ]
+
+    @pytest.mark.parametrize("via", ["argument", "env"])
+    def test_explicit_missing_path_raises_without_fallback(
+        self, search_db, tmp_path, monkeypatch, via
+    ):
+        db_path, _ = search_db
+        cache_dir = tmp_path / "cache"
+        cache_dir.mkdir()
+        # A valid cached DB exists, but an explicit path must not fall back to it
+        (cache_dir / CACHED_NAME).write_bytes(db_path.read_bytes())
+        monkeypatch.setattr(search, "_get_cache_dir", lambda: cache_dir)
+        monkeypatch.setattr(search, "_get_icons_version", lambda: "0.577.0")
+        missing = tmp_path / "missing.db"
+        if via == "env":
+            monkeypatch.setenv("LUCIDE_SEARCH_DB_PATH", str(missing))
+            kwargs = {}
+        else:
+            monkeypatch.delenv("LUCIDE_SEARCH_DB_PATH", raising=False)
+            kwargs = {"db_path": missing}
+
+        with (
+            mock.patch.object(search.urllib.request, "urlopen") as urlopen,
+            pytest.raises(search.SearchNotAvailableError, match="not found"),
+        ):
+            search._resolve_search_db(allow_download=True, **kwargs)
+        urlopen.assert_not_called()
+
+    def test_explicit_wrong_schema_raises(self, tmp_path, monkeypatch):
+        old = tmp_path / "old.db"
+        with contextlib.closing(sqlite3.connect(old)) as conn, conn:
+            conn.execute("CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT)")
+        monkeypatch.setenv("LUCIDE_SEARCH_DB_PATH", str(old))
+        with pytest.raises(search.SearchNotAvailableError, match="schema 1"):
+            search._resolve_search_db()
+
+    def test_argument_overrides_env(self, search_db, tmp_path, monkeypatch):
+        db_path, _ = search_db
+        monkeypatch.setenv("LUCIDE_SEARCH_DB_PATH", str(tmp_path / "missing.db"))
+        assert search._resolve_search_db(db_path) == db_path
+
+
+class TestSearchDbPathArgument:
+    def test_search_icons_uses_db_path_and_keys_cache_by_file(
+        self, search_db, tmp_path, monkeypatch
+    ):
+        db_path, _ = search_db
+        monkeypatch.delenv("LUCIDE_SEARCH_DB_PATH", raising=False)
+        other = tmp_path / "other.db"
+        other.write_bytes(db_path.read_bytes())
+        with contextlib.closing(sqlite3.connect(other)) as conn, conn:
+            conn.execute("DELETE FROM icon_embeddings WHERE name != 'bird'")
+
+        with mock.patch.dict("sys.modules", {"candle_embed": mock.MagicMock()}):
+            search._embedder_instances[DEFAULT_SEARCH_MODEL_ID] = FakeEmbedder()
+            first = search.search_icons("x", threshold=-1.0, db_path=db_path)
+            second = search.search_icons("x", threshold=-1.0, db_path=other)
+
+        assert {r.name for r in first} == {"heart", "credit-card", "bird"}
+        assert [r.name for r in second] == ["bird"]
 
 
 class TestModelSelection:

@@ -4,11 +4,11 @@
 Entry points::
 
     lucide db            Build the icon database from the Lucide repo
-    lucide describe      Generate icon descriptions via VLM (Gemini)
-    lucide build-search  Build the search SQLite DB from a descriptions JSONL
     lucide search        Semantic search for icons
-    lucide cluster       Discover semantic clusters in embedding space
     lucide version       Check for Lucide version updates
+
+The maintainer-only search-data commands live in the dev-only
+``lucide_data`` package (``python -m lucide_data``).
 
 The legacy ``lucide-db`` command is preserved as an alias for ``lucide db``.
 """
@@ -23,12 +23,16 @@ import subprocess
 import sys
 import tempfile
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from .config import (
     DEFAULT_LUCIDE_TAG,
     DEFAULT_SEARCH_MODEL_ID,
     EMBEDDING_MODELS,
 )
+
+if TYPE_CHECKING:
+    from .search import SearchResult
 
 logger = logging.getLogger(__name__)
 
@@ -46,7 +50,7 @@ class DatabaseReportData:
 
 
 # ---------------------------------------------------------------------------
-# DB-build internals (unchanged)
+# DB-build internals
 # ---------------------------------------------------------------------------
 
 
@@ -286,6 +290,103 @@ def _add_icons_to_db(
     return added_count, skipped_count
 
 
+_EXTENDS_PREFIX = "$extends:"
+_GROUP_PREFIX = "$group:"
+_DIRECTIVE_FIELDS = ("tags", "categories")
+
+
+def _load_tag_groups(groups_dir: pathlib.Path) -> dict[str, list[str]]:
+    """Read Lucide's reusable tag groups (``groups/<name>.json``).
+
+    Args:
+        groups_dir: The ``groups/`` directory of a Lucide checkout.
+
+    Returns:
+        Map of group name to its tags; empty when the directory is absent
+        (Lucide releases before tag groups existed).
+
+    Raises:
+        ValueError: If a group file has no ``tags`` list.
+    """
+    if not groups_dir.is_dir():
+        return {}
+    groups: dict[str, list[str]] = {}
+    for group_file in sorted(groups_dir.glob("*.json")):
+        tags = json.loads(group_file.read_text()).get("tags")
+        if not isinstance(tags, list):
+            raise ValueError(f"Tag group {group_file.stem!r} has no 'tags' list")
+        groups[group_file.stem] = tags
+    return groups
+
+
+def resolve_metadata_directives(
+    all_metadata: dict[str, dict],
+    groups: dict[str, list[str]],
+) -> dict[str, dict]:
+    """Expand Lucide's inline ``$extends:`` and ``$group:`` metadata markers.
+
+    Mirrors upstream ``tools/build-helpers/src/resolveMetadataExtends.ts``:
+    ``$extends:<icon>`` in tags or categories is replaced in place by that
+    icon's resolved values for the same field (recursively);
+    ``$group:<name>`` is allowed only in tags and is replaced by the tags of
+    ``groups/<name>.json``. Each field is then de-duplicated, keeping the
+    first occurrence. Upstream fails its build on a bad reference, so this
+    raises rather than dropping markers silently.
+
+    Args:
+        all_metadata: Raw sidecar JSON keyed by icon name.
+        groups: Tag groups keyed by group name.
+
+    Returns:
+        New metadata dicts with tags and categories fully resolved.
+
+    Raises:
+        ValueError: On a reference to an unknown icon or group, a
+            ``$group:`` outside tags, or an ``$extends:`` cycle.
+    """
+    resolved: dict[str, dict] = {}
+
+    def resolve(name: str, stack: tuple[str, ...]) -> dict:
+        if name in resolved:
+            return resolved[name]
+        if name in stack:
+            cycle = " -> ".join((*stack, name))
+            raise ValueError(f"Circular $extends in icon metadata: {cycle}")
+        metadata = all_metadata[name]
+
+        def resolve_field(field: str) -> list[str]:
+            expanded: list[str] = []
+            for entry in metadata.get(field, []):
+                if entry.startswith(_EXTENDS_PREFIX):
+                    parent = entry.removeprefix(_EXTENDS_PREFIX)
+                    if parent not in all_metadata:
+                        raise ValueError(
+                            f"Icon {name!r} extends unknown icon {parent!r}"
+                        )
+                    expanded.extend(resolve(parent, (*stack, name))[field])
+                elif entry.startswith(_GROUP_PREFIX):
+                    group = entry.removeprefix(_GROUP_PREFIX)
+                    if field != "tags":
+                        raise ValueError(
+                            f"Icon {name!r} uses {entry!r} in {field!r};"
+                            " groups are only allowed in tags"
+                        )
+                    if group not in groups:
+                        raise ValueError(f"Icon {name!r} uses unknown group {group!r}")
+                    expanded.extend(groups[group])
+                else:
+                    expanded.append(entry)
+            return list(dict.fromkeys(expanded))
+
+        result = {**metadata, **{f: resolve_field(f) for f in _DIRECTIVE_FIELDS}}
+        resolved[name] = result
+        return result
+
+    for icon_name in all_metadata:
+        resolve(icon_name, ())
+    return resolved
+
+
 def _add_metadata_to_db(
     cursor: sqlite3.Cursor,
     icons_dir: pathlib.Path,
@@ -302,15 +403,22 @@ def _add_metadata_to_db(
     """
     json_files = list(icons_dir.glob("*.json"))
     malformed_count = 0
+    # Every sidecar is loaded, not only the included icons, because an
+    # included icon may $extends an excluded one.
+    all_metadata: dict[str, dict] = {}
     for json_file in json_files:
-        name = json_file.stem
-        if icons_to_include and name not in icons_to_include:
-            continue
         try:
-            data = json.loads(json_file.read_text())
+            all_metadata[json_file.stem] = json.loads(json_file.read_text())
         except (json.JSONDecodeError, OSError) as e:
             logger.warning("Skipping malformed metadata file %s: %s", json_file, e)
             malformed_count += 1
+
+    resolved = resolve_metadata_directives(
+        all_metadata, _load_tag_groups(icons_dir.parent / "groups")
+    )
+
+    for name, data in resolved.items():
+        if icons_to_include and name not in icons_to_include:
             continue
 
         for tag in data.get("tags", []):
@@ -458,106 +566,37 @@ def _cmd_db(args: argparse.Namespace) -> int:
     if output_path:
         print(f"Success! Database created at: {output_path}")
         return 0
-    print("Failed to create database.")
+    print("Failed to create database.", file=sys.stderr)
     if not args.verbose:
-        print("Run with --verbose for more details.")
+        print("Run with --verbose for more details.", file=sys.stderr)
     return 1
 
 
-def _cmd_describe(args: argparse.Namespace) -> int:
-    """Handle ``lucide describe``."""
-    from .build_search import generate_descriptions  # noqa: PLC0415
-
-    _setup_logging(args.verbose)
-
-    icons_db = _resolve_icons_db(args.icons_db)
-    if icons_db is None:
-        return 1
-
-    output = pathlib.Path(
-        args.output or icons_db.parent / "gemini-icon-descriptions.jsonl"
-    )
-    icons_dir = pathlib.Path(args.icons_dir) if args.icons_dir else None
-
-    try:
-        count = generate_descriptions(
-            icons_db,
-            output,
-            icons_dir=icons_dir,
-            api_key=args.gemini_api_key,
-            incremental=not args.no_incremental,
-            verbose=args.verbose,
-        )
-        print(f"Generated {count} descriptions → {output}")
-    except Exception as e:
-        print(f"Error: {e}")
-        if not args.verbose:
-            print("Run with --verbose for more details.")
-        return 1
-    return 0
-
-
-def _cmd_build_search(args: argparse.Namespace) -> int:
-    """Handle ``lucide build-search``."""
-    from .build_search import build_search_db  # noqa: PLC0415
-
-    _setup_logging(args.verbose)
-
-    descriptions_file = pathlib.Path(args.descriptions_file)
-    if not descriptions_file.exists():
-        print(f"Descriptions file not found: {descriptions_file}")
-        print("Generate descriptions first with: lucide describe")
-        return 1
-
-    clusters_file = pathlib.Path(args.clusters_file)
-    if not clusters_file.exists():
-        print(f"Clusters file not found: {clusters_file}")
-        print("Generate clusters first with: lucide cluster")
-        return 1
-
-    search_db = pathlib.Path(
-        args.output or descriptions_file.parent / "lucide-search.db"
-    )
-
-    icons_db = pathlib.Path(args.icons_db) if args.icons_db else None
-
-    try:
-        build_search_db(
-            descriptions_file,
-            search_db,
-            clusters_file,
-            icons_db_path=icons_db,
-            verbose=args.verbose,
-        )
-        print(f"Search DB built → {search_db}")
-    except Exception as e:
-        print(f"Error: {e}")
-        if not args.verbose:
-            print("Run with --verbose for more details.")
-        return 1
-    return 0
-
-
-def _first_run_downloads(model: str) -> list[str]:
+def _first_run_downloads(model: str, search_db: pathlib.Path | None) -> list[str]:
     """Human-readable one-time downloads the next search will trigger.
 
     Best-effort: peeks at candle-embed's model cache and the search-DB cache;
     any surprise in their layout just means the notice is skipped.
     """
+    import os  # noqa: PLC0415
+
     from .search import search_available  # noqa: PLC0415
 
     pending = []
     try:
         from candle_embed import _cache_root, _safe_cache_dir  # noqa: PLC0415
 
-        model_repo = EMBEDDING_MODELS[model].fastembed_model
+        model_repo = EMBEDDING_MODELS[model].python_model
         model_dir = _safe_cache_dir(_cache_root(), model_repo, "main")
         if not (model_dir / "model.safetensors").exists():
             pending.append("embedding model")
     except Exception:
         pass
-    if not search_available():
-        pending.append("search index (11 MB)")
+    # An explicit search DB is never downloaded; if it is missing, the
+    # search itself reports that
+    explicit = search_db is not None or os.environ.get("LUCIDE_SEARCH_DB_PATH")
+    if not explicit and not search_available():
+        pending.append("search index")
     return pending
 
 
@@ -569,24 +608,30 @@ def _cmd_search(args: argparse.Namespace) -> int:
 
     _setup_logging(args.verbose)
 
+    search_db: pathlib.Path | None = None
     if args.search_db:
-        os.environ["LUCIDE_SEARCH_DB_PATH"] = str(args.search_db)
+        search_db = pathlib.Path(args.search_db)
     elif not os.environ.get("LUCIDE_SEARCH_DB_PATH"):
-        # Check for search DB alongside the icons DB
+        # A locally built search DB alongside the icons DB (a dev checkout)
         from .db import get_default_db_path  # noqa: PLC0415
 
         icons_db = get_default_db_path()
         if icons_db:
             candidate = icons_db.parent / "lucide-search.db"
             if candidate.exists():
-                os.environ["LUCIDE_SEARCH_DB_PATH"] = str(candidate)
+                search_db = candidate
+
+    # Fail before announcing a model download that could never be used
+    if search_db is not None and not search_db.exists():
+        print(f"Error: Search database {search_db} not found", file=sys.stderr)
+        return 1
 
     # Downloading without a token is expected here; the hf_xet download
     # backend's HF_TOKEN nudge reads like an error mid-download, so keep
     # warnings from its logger out of the way
     logging.getLogger("hf_xet").setLevel(logging.ERROR)
 
-    pending = _first_run_downloads(args.model)
+    pending = _first_run_downloads(args.model, search_db)
     if pending:
         print(
             f"First run: downloading {' and '.join(pending)} — "
@@ -595,26 +640,49 @@ def _cmd_search(args: argparse.Namespace) -> int:
         )
 
     try:
-        results = search_icons(args.query, limit=args.limit, model=args.model)
+        results = search_icons(
+            args.query, limit=args.limit, model=args.model, db_path=search_db
+        )
     except Exception as e:
-        print(f"Error: {e}")
+        print(f"Error: {e}", file=sys.stderr)
         return 1
 
     if not results:
         print("No results found.")
         return 0
 
-    show_icons, graphics_tip = _graphics_support()
+    _print_search_results(results, verbose=args.verbose)
+    return 0
+
+
+def _print_search_results(results: "list[SearchResult]", *, verbose: bool) -> None:
+    """Print ranked search results, decorated only when stdout is a terminal.
+
+    Args:
+        results: ``SearchResult`` items in rank order.
+        verbose: Also print each icon's description.
+    """
+    import os  # noqa: PLC0415
+
+    # Escape sequences only make sense on a terminal; piped output stays
+    # plain, and NO_COLOR (https://no-color.org) turns colour off anywhere.
+    on_tty = sys.stdout.isatty()
+    show_icons, graphics_tip = _graphics_support() if on_tty else (False, None)
     if graphics_tip:
         print(graphics_tip, file=sys.stderr)
     svgs: dict[str, str] = {}
     if show_icons:
         svgs = _load_svgs_for_results([r.name for r in results])
 
-    dim = "\033[2m"
-    bold = "\033[1m"
-    reset = "\033[0m"
-    cyan = "\033[38;2;100;200;220m"
+    if on_tty and not os.environ.get("NO_COLOR"):
+        dim, bold, reset, cyan = (
+            "\033[2m",
+            "\033[1m",
+            "\033[0m",
+            "\033[38;2;100;200;220m",
+        )
+    else:
+        dim = bold = reset = cyan = ""
 
     for r in results:
         prefix = "  "
@@ -624,10 +692,8 @@ def _cmd_search(args: argparse.Namespace) -> int:
             # step over it to keep names aligned whether or not it drew
             prefix = "\033[3C" if drawn else "   "
         print(f"{prefix}{bold}{cyan}{r.name}{reset}  {dim}{r.score:.0%}{reset}")
-        if args.verbose and r.description:
+        if verbose and r.description:
             print(f"    {dim}{r.description[:100]}{reset}")
-
-    return 0
 
 
 def _graphics_support() -> tuple[bool, str | None]:
@@ -748,52 +814,6 @@ def _display_kitty_image(svg_content: str) -> bool:
     return True
 
 
-def _cmd_cluster(args: argparse.Namespace) -> int:
-    """Handle ``lucide cluster``."""
-    from .build_clusters import (  # noqa: PLC0415
-        build_cluster_visualization,
-        discover_clusters,
-        name_clusters,
-        save_clusters_json,
-    )
-
-    _setup_logging(args.verbose)
-
-    search_db: pathlib.Path | None
-    if args.search_db:
-        search_db = pathlib.Path(args.search_db)
-    else:
-        # Mirror `lucide search`: look for the search DB alongside the icons DB
-        from .db import get_default_db_path  # noqa: PLC0415
-
-        icons_db = get_default_db_path()
-        search_db = icons_db.parent / "lucide-search.db" if icons_db else None
-
-    if search_db is None or not search_db.exists():
-        print(f"Search DB not found: {search_db}")
-        print("Build it first with: lucide build-search")
-        return 1
-
-    output = pathlib.Path(args.output or search_db.parent / "lucide-icon-clusters.json")
-
-    try:
-        data = discover_clusters(search_db, min_cluster_size=args.min_cluster_size)
-        data = name_clusters(data, api_key=args.gemini_api_key)
-        save_clusters_json(data, output)
-        print(f"Clusters saved → {output}")
-
-        if args.html:
-            html_path = pathlib.Path(args.html)
-            build_cluster_visualization(data, html_path)
-            print(f"Visualization → {html_path}")
-    except Exception as e:
-        print(f"Error: {e}")
-        if not args.verbose:
-            print("Run with --verbose for more details.")
-        return 1
-    return 0
-
-
 def _cmd_version(_args: argparse.Namespace) -> int:
     """Handle ``lucide version``."""
     from .dev_utils import print_version_status  # noqa: PLC0415
@@ -814,8 +834,8 @@ def _resolve_icons_db(
         path = get_default_db_path()
 
     if path is None or not path.exists():
-        print(f"Icons database not found: {path}")
-        print("Build it first with: lucide db")
+        print(f"Icons database not found: {path}", file=sys.stderr)
+        print("Build it first with: lucide db", file=sys.stderr)
         return None
     return path
 
@@ -870,77 +890,6 @@ def main() -> int:
         help="Enable verbose output",
     )
 
-    # -- lucide describe --------------------------------------------------
-    desc_parser = subparsers.add_parser(
-        "describe",
-        help="Generate icon descriptions via VLM (Gemini)",
-    )
-    desc_parser.add_argument(
-        "--icons-db",
-        help="Path to the icons database (auto-detected if omitted)",
-        default=None,
-    )
-    desc_parser.add_argument(
-        "-o",
-        "--output",
-        help="Output JSONL path (default: alongside icons DB)",
-        default=None,
-    )
-    desc_parser.add_argument(
-        "--icons-dir",
-        help="Lucide repo icons/ directory (auto-cloned if omitted)",
-        default=None,
-    )
-    desc_parser.add_argument(
-        "--gemini-api-key",
-        help="Gemini API key (or set GEMINI_API_KEY env var)",
-        default=None,
-    )
-    desc_parser.add_argument(
-        "--no-incremental",
-        action="store_true",
-        help="Regenerate all descriptions, not just new icons",
-    )
-    desc_parser.add_argument(
-        "-v",
-        "--verbose",
-        action="store_true",
-        help="Enable verbose output",
-    )
-
-    # -- lucide build-search ----------------------------------------------
-    build_parser = subparsers.add_parser(
-        "build-search",
-        help="Build search SQLite DB from descriptions JSONL",
-    )
-    build_parser.add_argument(
-        "--descriptions-file",
-        help="Input JSONL file with icon descriptions",
-        required=True,
-    )
-    build_parser.add_argument(
-        "--clusters-file",
-        help="Input JSON file with cluster assignments",
-        required=True,
-    )
-    build_parser.add_argument(
-        "--icons-db",
-        help="Icons database for filtering and version metadata",
-        default=None,
-    )
-    build_parser.add_argument(
-        "-o",
-        "--output",
-        help="Output path for the search database",
-        default=None,
-    )
-    build_parser.add_argument(
-        "-v",
-        "--verbose",
-        action="store_true",
-        help="Enable verbose output",
-    )
-
     # -- lucide search ----------------------------------------------------
     search_parser = subparsers.add_parser(
         "search",
@@ -975,45 +924,6 @@ def main() -> int:
         help="Show descriptions in results",
     )
 
-    # -- lucide cluster ---------------------------------------------------
-    cluster_parser = subparsers.add_parser(
-        "cluster",
-        help="Discover and name semantic clusters in the embedding space",
-    )
-    cluster_parser.add_argument(
-        "--search-db",
-        help="Path to the search database",
-        default=None,
-    )
-    cluster_parser.add_argument(
-        "-o",
-        "--output",
-        help="Output JSON path for cluster data",
-        default=None,
-    )
-    cluster_parser.add_argument(
-        "--html",
-        help="Also generate an interactive HTML visualization",
-        default=None,
-    )
-    cluster_parser.add_argument(
-        "--min-cluster-size",
-        type=int,
-        default=5,
-        help="Minimum icons to form a cluster",
-    )
-    cluster_parser.add_argument(
-        "--gemini-api-key",
-        help="Gemini API key for cluster naming (or set GEMINI_API_KEY)",
-        default=None,
-    )
-    cluster_parser.add_argument(
-        "-v",
-        "--verbose",
-        action="store_true",
-        help="Enable verbose output",
-    )
-
     # -- lucide version ---------------------------------------------------
     subparsers.add_parser(
         "version",
@@ -1028,10 +938,7 @@ def main() -> int:
 
     handlers = {
         "db": _cmd_db,
-        "describe": _cmd_describe,
-        "build-search": _cmd_build_search,
         "search": _cmd_search,
-        "cluster": _cmd_cluster,
         "version": _cmd_version,
     }
     return handlers[args.command](args)

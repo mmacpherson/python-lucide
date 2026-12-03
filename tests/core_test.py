@@ -2,6 +2,8 @@
 import contextlib
 import importlib.metadata
 import importlib.resources
+import inspect
+import pickle
 import re
 import sqlite3
 import warnings
@@ -135,7 +137,7 @@ def test_unresolved_alias_uses_normal_placeholder(mock_db_path_fixture, icon_nam
     result = core.lucide_icon(icon_name, fallback_text="Missing")
     root = get_svg_root(result)
     assert root.get("data-missing-icon") == icon_name
-    assert root.find(SVG_NAMESPACE + "text").text == "Missing"
+    assert root.findtext(SVG_NAMESPACE + "text") == "Missing"
     assert "DB Error" not in result
 
 
@@ -488,7 +490,7 @@ def test_lucide_icon_not_found_placeholder(mock_db_path_fixture):
     assert "lucide-placeholder" in root.get("class", "").split()
     text_element = root.find(SVG_NAMESPACE + "text")
     assert text_element is not None
-    assert text_element.text.strip() == icon_name
+    assert (text_element.text or "").strip() == icon_name
 
 
 def test_lucide_icon_not_found_with_custom_fallback_text(
@@ -504,7 +506,7 @@ def test_lucide_icon_not_found_with_custom_fallback_text(
     assert root.get("data-missing-icon") == icon_name
     text_element = root.find(SVG_NAMESPACE + "text")
     assert text_element is not None
-    assert text_element.text.strip() == fallback
+    assert (text_element.text or "").strip() == fallback
 
 
 def test_lucide_icon_db_connection_failure_returns_placeholder(
@@ -549,6 +551,80 @@ def test_lucide_icon_db_query_error_returns_placeholder(
         assert root.get("data-missing-icon") == "circle"
 
 
+@pytest.fixture
+def db_without_icons_table(tmp_path, monkeypatch):
+    """Point lucide at a real, valid SQLite file that has no icons table."""
+    db_file = tmp_path / "no-icons.db"
+    with contextlib.closing(sqlite3.connect(db_file)) as conn, conn:
+        conn.execute("CREATE TABLE unrelated (x)")
+    monkeypatch.setenv("LUCIDE_DB_PATH", str(db_file))
+    core.lucide_icon.cache_clear()
+    yield db_file
+    core.lucide_icon.cache_clear()
+
+
+def test_get_db_connection_propagates_errors_from_with_body(db_without_icons_table):
+    with (
+        pytest.raises(sqlite3.OperationalError, match="no such table"),
+        db.get_db_connection() as conn,
+    ):
+        assert conn is not None
+        conn.execute("SELECT svg FROM icons")
+    assert conn is not None
+    with pytest.raises(sqlite3.ProgrammingError):
+        conn.execute("SELECT 1")  # closed despite the error
+
+
+def test_get_db_connection_yields_none_when_connect_fails(tmp_path):
+    # A directory exists but cannot be opened as a database.
+    with db.get_db_connection(tmp_path) as conn:
+        assert conn is None
+
+
+def test_lucide_icon_missing_table_returns_db_error_placeholder(
+    db_without_icons_table,
+):
+    result = core.lucide_icon("circle")
+    assert "DB Error: no such table: icons" in result
+    assert get_svg_root(result).get("data-missing-icon") == "circle"
+
+
+@pytest.mark.parametrize("broken_state", ["no_file", "no_table", "no_icon"])
+def test_placeholder_is_not_cached(tmp_path, monkeypatch, broken_state):
+    db_file = tmp_path / "late.db"
+    if broken_state != "no_file":
+        with contextlib.closing(sqlite3.connect(db_file)) as conn, conn:
+            if broken_state == "no_icon":
+                conn.execute("CREATE TABLE icons (name TEXT PRIMARY KEY, svg TEXT)")
+    monkeypatch.setenv("LUCIDE_DB_PATH", str(db_file))
+    core.lucide_icon.cache_clear()
+    try:
+        assert "lucide-placeholder" in core.lucide_icon("dot")
+        assert core.lucide_icon.cache_info().currsize == 0
+
+        with contextlib.closing(sqlite3.connect(db_file)) as conn, conn:
+            conn.execute("CREATE TABLE IF NOT EXISTS icons (name TEXT, svg TEXT)")
+            conn.execute(
+                "INSERT INTO icons VALUES ('dot', "
+                "'<svg xmlns=\"http://www.w3.org/2000/svg\"/>')"
+            )
+
+        repaired = core.lucide_icon("dot")
+        assert "lucide-placeholder" not in repaired
+        assert core.lucide_icon("dot") == repaired
+        assert core.lucide_icon.cache_info().currsize == 1
+        assert core.lucide_icon.cache_info().hits == 1
+    finally:
+        core.lucide_icon.cache_clear()
+
+
+def test_lucide_icon_keeps_public_signature_and_pickles_by_reference():
+    parameters = inspect.signature(core.lucide_icon).parameters
+    assert list(parameters)[:3] == ["icon_name", "cls", "fallback_text"]
+    assert core.lucide_icon.__name__ == "lucide_icon"
+    assert pickle.loads(pickle.dumps(core.lucide_icon)) is core.lucide_icon
+
+
 def test_configurable_cache_size():
     """Test that the LRU cache size is configurable via config."""
     # Test that the function is decorated with a cache of the configured size
@@ -584,11 +660,8 @@ def test_lucide_icon_caching_behavior(mock_db_path_fixture):
             yield conn
 
     # Patch at the core module level since that's where it's being called from
-    with (
-        mock.patch("lucide.core.get_db_connection", counting_get_db_connection_wrapper),
-        mock.patch(
-            "lucide.core.get_default_db_path", return_value=mock_db_path_fixture
-        ),
+    with mock.patch(
+        "lucide.core.get_db_connection", counting_get_db_connection_wrapper
     ):
         # Call 1: Fetch "circle"
         icon1_str = core.lucide_icon("circle")
@@ -665,20 +738,16 @@ def test_lucide_icon_invalid_svg_from_db_fallback(mock_db_path_fixture):
     conn.commit()
     conn.close()
 
-    # When patching the db path, we should get our malformed SVG back
-    with mock.patch(
-        "lucide.core.get_default_db_path", return_value=mock_db_path_fixture
-    ):
-        # Simple case - no attributes or classes
-        icon_str = core.lucide_icon("circle")
-        # We should get back the exact malformed SVG content that was in the DB
-        assert icon_str == malformed_svg, "Should return original SVG on parse error"
+    # Simple case - no attributes or classes
+    icon_str = core.lucide_icon("circle")
+    # We should get back the exact malformed SVG content that was in the DB
+    assert icon_str == malformed_svg, "Should return original SVG on parse error"
 
-        # Now try with a class parameter - should still return original malformed SVG
-        icon_str_with_class = core.lucide_icon("circle", cls="test")
-        assert icon_str_with_class == malformed_svg, (
-            "Should return original SVG on parse error with cls"
-        )
+    # Now try with a class parameter - should still return original malformed SVG
+    icon_str_with_class = core.lucide_icon("circle", cls="test")
+    assert icon_str_with_class == malformed_svg, (
+        "Should return original SVG on parse error with cls"
+    )
 
 
 def test_placeholder_svg_escapes_untrusted_inputs():

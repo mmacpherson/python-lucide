@@ -17,7 +17,7 @@ icons](https://lucide.dev/) as SVG strings. Just import and use any Lucide icon
 in your Python projects, with no javascript in sight.
 
 ## Features
-- 🎨 **Access 1600+ Lucide icons** directly from Python
+- 🎨 **Access 2,100+ Lucide icons** directly from Python
 - 🔍 **Semantic search** - find icons by meaning, in the terminal or [in the browser](https://mmacpherson.github.io/python-lucide/)
 - 🛠 **Customize icons** with classes, sizes, colors, and other SVG attributes
 - 🚀 **Framework-friendly** with examples for FastHTML, Flask, Django, and more
@@ -132,8 +132,9 @@ lucide search "celebrate a big achievement"
 In terminals supporting the Kitty graphics protocol (kitty, Ghostty,
 WezTerm), the icons render inline as above — inside tmux too, with
 `tmux set -g allow-passthrough on`. Elsewhere you get the plain text
-list. (Rendering uses the cairo system library; if it's missing, the
-CLI prints a hint.)
+list, as you do when output is piped. Setting `NO_COLOR` turns off colour.
+(Rendering uses the cairo system library; if it's missing, the CLI prints a
+hint.)
 
 Icons are matched against AI-generated descriptions using the same embedding
 model the [web app](https://mmacpherson.github.io/python-lucide/) uses,
@@ -144,9 +145,17 @@ keywords. Options:
   best for English)
 - `--limit N` — number of results; `--verbose` — include each icon's description
 
-The first search downloads the embedding model (~67 MB) and the pre-built
-search index (11 MB); both are cached, and every search after that runs
-locally in well under a second.
+The first search downloads the embedding model (~133 MB for `bge-small`,
+~471 MB for `multilingual`) and the pre-built search index (~10 MB). Both are
+cached, and later searches run locally. The index is stored in
+`~/.cache/python-lucide/` and the models in `~/.cache/candle-embed/`.
+
+To use a search database you built or downloaded yourself, set
+`LUCIDE_SEARCH_DB_PATH` or pass `lucide search --search-db`. Without either,
+`lucide search` uses a `lucide-search.db` sitting next to the icons database if
+there is one. A path you name explicitly must exist and match this package's
+search schema; otherwise you get an error, not a silent fallback to the cache or
+a download.
 
 The same search is available as a Python API:
 
@@ -155,6 +164,17 @@ from lucide.search import search_icons
 
 for r in search_icons("secure login", limit=5):
     print(r.name, r.score)
+```
+
+`search_icons` and the two helpers below also accept `db_path=`, which takes
+precedence over `LUCIDE_SEARCH_DB_PATH`. The helpers inspect local search data
+without ever downloading it:
+
+```python
+from lucide import get_icon_description, search_available
+
+search_available()             # True once the search index is available locally
+get_icon_description("house")  # Its AI-generated description, or None
 ```
 
 Prefer not to install anything? The [browser version](https://mmacpherson.github.io/python-lucide/)
@@ -275,7 +295,9 @@ lucide_icon(
 - `stroke_linecap`: How the ends of strokes are rendered ("round", "butt", "square")
 - `stroke_linejoin`: How corners are rendered ("round", "miter", "bevel")
 
-**Returns:** SVG string
+**Returns:** SVG string. If the icon or database is unavailable, you get a
+placeholder SVG instead. Successful renders are cached; placeholders are not, so
+a repaired database or newly added icon is picked up without a restart.
 
 **Example:**
 ```python
@@ -302,19 +324,34 @@ print(f"Available icons: {len(icons)}")
 print(icons[:5])  # ['activity', 'airplay', 'alarm-check', ...]
 ```
 
+## Command Line
+
+| Command | Purpose |
+| --- | --- |
+| `lucide search` | Find icons by meaning (needs the `search` extra) |
+| `lucide db` | Build an icon database from a Lucide release |
+| `lucide version` | Check for Lucide version updates |
+
+Run `lucide <command> --help` for options. `lucide-db` is shorthand for
+`lucide db`.
+
+The search-data pipeline is not part of the installed package; in a checkout,
+see [Search Data Maintenance](#search-data-maintenance) or run
+`uv run python -m lucide_data --help`.
+
 ## Advanced Usage
 
 ### Building a Custom Icon Set
 If you want to include only specific icons or use a different version of Lucide:
 ```bash
 # Build with specific icons only
-lucide-db -i home,settings,user,heart,star -o custom-icons.db
+lucide-db -i house,settings,user,heart,star -o custom-icons.db
 
 # Use a specific Lucide version
 lucide-db -t 0.350.0 -o lucide-v0.350.0.db
 
 # Build from a file listing icon names
-echo -e "home\nsettings\nuser" > my-icons.txt
+echo -e "house\nsettings\nuser" > my-icons.txt
 lucide-db -f my-icons.txt -o my-icons.db
 ```
 
@@ -351,6 +388,9 @@ make install-hooks
 
 # Run tests
 make test
+
+# Type check with ty (also run by pre-commit)
+uv run ty check
 ```
 
 ### Rebuilding the Icon Database
@@ -376,23 +416,41 @@ make check-lucide-version
 uv run check-lucide-version
 ```
 
-**Weekly Automation**: The repository automatically checks for new Lucide releases every Monday and creates update PRs when new versions are available.
+**Weekly Automation**: The repository automatically checks for new Lucide releases every Sunday and creates update PRs when new versions are available.
+
+### Search Data Maintenance
+Descriptions and cluster theme names come from Gemini, so those steps only run
+when you pass `ALLOW_PAID=1`:
+
+```bash
+make search-data              # Report what would be described, then build (free)
+make search-data ALLOW_PAID=1 # Describe new and stale icons, then build
+make data-check               # Strict, read-only check; the release gate
+make recluster ALLOW_PAID=1   # Re-fit and rename every cluster
+```
+
+The weekly update places new icons into the existing cluster map. To re-fit the
+map, run the **Re-cluster icons** workflow, which opens a PR listing the renamed
+themes.
 
 ### Release Process
-This project follows a manual release process:
+This project follows a manual release process (replace `X.Y.Z` with the new
+version). The release stops if `make data-check` fails, so bring the search
+data up to date on main first, and run **Re-cluster icons** if you want a fresh
+map.
 
 1. **Update version** in `pyproject.toml`:
    ```bash
    # Create release branch
-   git checkout -b release/v0.2.0
+   git checkout -b release/vX.Y.Z
 
    # Edit pyproject.toml to bump version
-   # version = "0.2.0"
+   # version = "X.Y.Z"
 
    # Commit and push
    git add pyproject.toml
-   git commit -m "Bump version to 0.2.0"
-   git push -u origin release/v0.2.0
+   git commit -m "Bump version to X.Y.Z"
+   git push -u origin release/vX.Y.Z
    ```
 
 2. **Create and merge PR** for the version bump
@@ -400,14 +458,16 @@ This project follows a manual release process:
 3. **Tag the merged commit on main** with the same version:
    ```bash
    git checkout main && git pull
-   git tag v0.2.0
-   git push origin v0.2.0
+   git tag vX.Y.Z
+   git push origin vX.Y.Z
    ```
 
 4. **Automatic publishing**: The `release.yml` workflow checks that the tag
    matches `pyproject.toml` and is on main, runs CI on the tagged commit,
    publishes that build to PyPI using trusted publishing, creates the GitHub
    Release, and attaches the rebuilt search database to its `search-v*` release.
+   It then redeploys the web app, which shows the data of the latest release
+   rather than whatever is on main.
 
 ## How It Works
 The package comes with a pre-built SQLite database containing all Lucide icons. When you call `lucide_icon()`, it fetches the icon's SVG from the database and applies your customizations. This approach means:
