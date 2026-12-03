@@ -889,6 +889,12 @@ class TestSearchDataCommands:
         assert "40 current" in out
         assert "Would describe 0 icons" in out
 
+    def test_describe_accepts_the_flag_the_makefile_passes(self, data_dir, capsys):
+        jsonl = data_dir / "gemini-icon-descriptions.jsonl"
+        args = [*self._paths(data_dir), "--descriptions-file", str(jsonl)]
+        assert _run("describe", *args) == 0
+        assert "Would describe 0 icons" in capsys.readouterr().out
+
     def test_cluster_refuses_without_allow_paid(self, data_dir):
         assert _run("cluster", *self._paths(data_dir)) == 2
 

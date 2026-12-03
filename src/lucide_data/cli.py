@@ -261,6 +261,8 @@ def main(argv: list[str] | None = None) -> int:
     desc_parser.add_argument(
         "-o",
         "--output",
+        # The name the other commands use for the same file
+        "--descriptions-file",
         dest="descriptions_file",
         help="Descriptions JSONL (default: alongside the icons DB)",
         default=None,
