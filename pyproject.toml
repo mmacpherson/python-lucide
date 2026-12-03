@@ -14,9 +14,7 @@ dev = [
   "pydantic-ai-slim[google]>=1.0.0",
   "raso>=0.2.0",
   "ruff>=0.1.0",
-  "ty>=1.0.0",
-  "types-setuptools>=80.9.0.20250529",
-  "typing-extensions>=4.1.0"
+  "ty>=1.0.0"
 ]
 test-core = ["pytest-cov>=4.0.0", "pytest>=7.0.0"]
 
