@@ -92,6 +92,10 @@ jobs:
     - name: Install Node dependencies
       run: npm ci
       working-directory: web
+      env:
+        # onnxruntime-node's install script otherwise downloads CUDA binaries
+        # the browser build never uses, from a release URL that now 404s.
+        ONNXRUNTIME_NODE_INSTALL_CUDA: skip
 
     - name: Export icon data and embeddings
       run: uv run --no-dev --with numpy python web/scripts/export-data.py
