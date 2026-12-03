@@ -1,10 +1,11 @@
 name: Deploy Search App
 
 on:
+  # Data changes on main are not a trigger: the site shows the latest release's
+  # data, and release.yml dispatches this workflow after publishing one.
   push:
     branches: [main]
     paths:
-    - src/lucide/data/**
     - web/**
     - .github/workflows/deploy-search.yml
   workflow_dispatch:
@@ -98,7 +99,9 @@ jobs:
         ONNXRUNTIME_NODE_INSTALL_CUDA: skip
 
     - name: Export icon data and embeddings
-      run: uv run --no-dev --with numpy python web/scripts/export-data.py
+      run: >-
+        uv run --no-dev --with numpy python web/scripts/export-data.py
+        --package-version "$PACKAGE_VERSION"
 
     - name: Build Vite app
       run: npm run build
