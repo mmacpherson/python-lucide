@@ -7,7 +7,9 @@ Reads from:
 
 All three must come from one snapshot. The deploy pairs the released search DB
 with the data files of the same release, not with whatever main holds; the
-export refuses a mix.
+export refuses a mix. It also names that release with --package-version,
+because the installed package is main's and may carry an unreleased version.
+Local runs omit the flag and get the installed version.
 
 Writes:
   - public/data/icons.json
@@ -19,11 +21,13 @@ time — the browser only embeds the query, so Python and web search score
 against identical document vectors.
 """
 
+import argparse
 import contextlib
 import importlib.metadata
 import json
 import sqlite3
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
 import numpy as np
@@ -84,7 +88,7 @@ def _export_names() -> list[str]:
     return sorted(svgs & described)
 
 
-def export_icons(names: list[str]) -> None:
+def export_icons(names: list[str], package_version: str) -> None:
     """Export icon metadata and SVGs to icons.json."""
     icons_conn = sqlite3.connect(f"file:{ICONS_DB}?mode=ro", uri=True)
     search_conn = sqlite3.connect(f"file:{SEARCH_DB}?mode=ro", uri=True)
@@ -122,11 +126,6 @@ def export_icons(names: list[str]) -> None:
                 "cluster": cluster_themes.get(name, ""),
             }
         )
-
-    try:
-        package_version = importlib.metadata.version("python-lucide")
-    except importlib.metadata.PackageNotFoundError:
-        package_version = ""
 
     output = {
         "version": version,
@@ -187,6 +186,13 @@ def export_embeddings(names: list[str]) -> None:
             file=sys.stderr,
         )
     conn.close()
+
+
+def _installed_version() -> str:
+    try:
+        return importlib.metadata.version("python-lucide")
+    except importlib.metadata.PackageNotFoundError:
+        return ""
 
 
 def _read_version(db_path: Path) -> str:
@@ -261,16 +267,31 @@ def export_umap_coords(names: list[str], coords_array: np.ndarray) -> None:
     )
 
 
-def main() -> None:
-    """Export all web app data files."""
+def main(argv: Sequence[str] = ()) -> None:
+    """Export all web app data files.
+
+    Args:
+        argv: Command-line arguments, without the program name.
+    """
+    parser = argparse.ArgumentParser(description="Export the web app's data files.")
+    parser.add_argument(
+        "--package-version",
+        help="release the data comes from (default: the installed version)",
+    )
+    package_version = parser.parse_args(argv).package_version
+    if package_version is None:
+        package_version = _installed_version()
+    elif not package_version.strip():
+        parser.error("--package-version must not be empty")
+
     _check_versions()
     names = _export_names()
     coords = _load_coords(names)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    export_icons(names)
+    export_icons(names, package_version)
     export_embeddings(names)
     export_umap_coords(names, coords)
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

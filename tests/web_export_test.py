@@ -1,4 +1,5 @@
 import contextlib
+import importlib.metadata
 import importlib.util
 import json
 import sqlite3
@@ -128,6 +129,24 @@ def test_export_keeps_names_coords_and_vectors_aligned(script, snapshot):
             continue
         raw = (snapshot["OUTPUT_DIR"] / f"embeddings-{cfg.id}.bin").read_bytes()
         assert len(raw) == len(names) * cfg.dim * 4
+
+
+def test_export_labels_the_data_with_the_deployed_release(script, snapshot):
+    # The deploy runs main's code, whose installed version may be unreleased.
+    script.main(["--package-version", "0.0.7"])
+    assert read_output(snapshot, "icons.json")["packageVersion"] == "0.0.7"
+
+
+def test_local_export_labels_the_data_with_the_installed_version(script, snapshot):
+    script.main()
+    installed = importlib.metadata.version("python-lucide")
+    assert read_output(snapshot, "icons.json")["packageVersion"] == installed
+
+
+def test_export_rejects_an_empty_release_version(script, snapshot):
+    with pytest.raises(SystemExit):
+        script.main(["--package-version", ""])
+    assert not list(snapshot["OUTPUT_DIR"].glob("*"))
 
 
 def test_export_ignores_coords_of_icons_the_release_lacks(script, snapshot):
