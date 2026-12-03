@@ -52,6 +52,7 @@ jobs:
           exit 1
         fi
         echo "Using data from $TAG"
+        echo "PACKAGE_VERSION=${TAG#v}" >> "$GITHUB_ENV"
         git fetch --depth 1 origin "refs/tags/$TAG"
         git checkout FETCH_HEAD -- \
           src/lucide/data/lucide-icons.sql \
@@ -71,17 +72,12 @@ jobs:
         VERSION=$(sqlite3 src/lucide/data/lucide-icons.db "SELECT value FROM metadata WHERE key='version';")
         TAG="search-v${VERSION}"
         echo "Using release $TAG"
-        # Asset name must match config.SEARCH_DB_URL_TEMPLATE; releases made
-        # before schema-keyed names carry only the schema-2 lucide-search.db
-        SCHEMA=$(uv run --no-sync python -c "from lucide.config import SEARCH_DB_SCHEMA_VERSION; print(SEARCH_DB_SCHEMA_VERSION)")
-        ASSET="lucide-search-schema${SCHEMA}.db"
-        if ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qx "$ASSET"; then
-          if [ "$SCHEMA" = "2" ]; then
-            ASSET=lucide-search.db
-          else
-            echo "$TAG has no $ASSET" >&2
-            exit 1
-          fi
+        # Asset name must match config.SEARCH_DB_URL_TEMPLATE. Package
+        # releases up to 0.5.15 published only the unkeyed lucide-search.db.
+        ASSET="lucide-search-${PACKAGE_VERSION}.db"
+        if ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qxF "$ASSET"; then
+          echo "$TAG has no $ASSET; using the unkeyed lucide-search.db"
+          ASSET=lucide-search.db
         fi
         gh release download "$TAG" --pattern "$ASSET" \
           --output src/lucide/data/lucide-search.db

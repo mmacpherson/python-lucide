@@ -85,10 +85,12 @@ quote-style = "double"
 
 [tool.ruff.lint]
 ignore = [
+  "ANN401",  # Any is a deliberate choice where it appears
   "D203",  # one-blank-line-before-class
   "D213"  # multi-line-summary-second-line
 ]
 select = [
+  "ANN",  # flake8-annotations: ty checks annotations, this requires them
   "E",  # pycodestyle errors
   "F",  # pyflakes
   "I",  # isort
@@ -122,8 +124,8 @@ section-order = [
 
 [tool.ruff.lint.per-file-ignores]
 "**/__init__.py" = ["F401"]
-"scripts/**/*.py" = ["D", "SLF001", "PLR2004", "PLR0915", "PLC0415", "ERA001", "E741", "C408"]
-"tests/**/*.py" = ["D", "SLF001", "PLR2004", "ARG005"]
+"scripts/**/*.py" = ["D", "SLF001", "PLR2004", "PLR0915", "PLC0415", "ERA001", "E741", "C408", "ANN"]
+"tests/**/*.py" = ["D", "SLF001", "PLR2004", "ARG005", "ANN"]
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
