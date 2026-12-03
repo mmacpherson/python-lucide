@@ -621,6 +621,11 @@ def _cmd_search(args: argparse.Namespace) -> int:
             if candidate.exists():
                 search_db = candidate
 
+    # Fail before announcing a model download that could never be used
+    if search_db is not None and not search_db.exists():
+        print(f"Error: Search database {search_db} not found", file=sys.stderr)
+        return 1
+
     # Downloading without a token is expected here; the hf_xet download
     # backend's HF_TOKEN nudge reads like an error mid-download, so keep
     # warnings from its logger out of the way
