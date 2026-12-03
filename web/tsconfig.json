@@ -8,9 +8,12 @@
     "allowJs": true,
     "checkJs": true,
     "isolatedModules": true,
+    // Node runs the tests by stripping types, so they import with extensions
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
     "moduleDetection": "force",
     "strict": true
   },
-  "include": ["src/**/*.ts", "src/**/*.svelte"],
+  "include": ["src/**/*.ts", "src/**/*.svelte", "tests/**/*.ts"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

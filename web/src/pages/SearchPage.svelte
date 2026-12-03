@@ -3,6 +3,8 @@
   import type { IconsManifest, IconData, ModelConfig, SearchResult } from "../lib/types";
   import { loadEmbeddings, search } from "../lib/embeddings";
   import { loadModel, embed } from "../lib/model-loader";
+  import { createLiveSearch } from "../lib/live-search";
+  import { copyToClipboard } from "../lib/clipboard";
   import { clusterColor } from "../lib/clusters";
   import DetailPanel from "../components/DetailPanel.svelte";
 
@@ -15,7 +17,7 @@
   }: {
     manifest: IconsManifest;
     clusterColors: Map<string, string>;
-    showToast: (msg: string) => void;
+    showToast: (msg: string, failed?: boolean) => void;
   } = $props();
 
   let results: SearchResult[] = $state([]);
@@ -88,11 +90,28 @@
       .slice(0, 8);
   });
 
-  // Monotonic counter so a superseded load or search can't apply stale state
-  let generation = 0;
+  const liveSearch = createLiveSearch<SearchResult>({
+    find: async (q) => {
+      const matrix = embeddingsMatrix;
+      const config = manifest.models.find((m) => m.id === activeModelId);
+      if (!ready || !matrix || !config) return null;
+      const queryVec = await embed(q, config);
+      return search(queryVec, matrix, config.dim, 50).map((h) => ({
+        icon: manifest.icons[h.index],
+        score: h.score,
+        index: h.index,
+      }));
+    },
+    show: (next) => void withFlip(() => { results = next; }),
+    onError: (e) => console.error("Search failed:", e),
+  });
+
+  // Monotonic counter so a superseded model load can't apply stale state
+  let loadGeneration = 0;
 
   async function switchModel(config: ModelConfig) {
-    const gen = ++generation;
+    const gen = ++loadGeneration;
+    liveSearch.cancel();
     ready = false;
     modelProgress = 0;
     loadBytes = null;
@@ -102,19 +121,19 @@
       const [emb] = await Promise.all([
         loadEmbeddings(`${BASE}data/${config.file}?v=${manifest.version}`, manifest.icons.length, config.dim),
         loadModel(config, (p) => {
-          if (gen !== generation) return;
+          if (gen !== loadGeneration) return;
           modelProgress = p.percent;
           loadBytes = { loaded: p.loadedBytes, total: p.totalBytes };
         }),
       ]);
-      if (gen !== generation) return;
+      if (gen !== loadGeneration) return;
       embeddingsMatrix = emb;
       modelProgress = -1;
       loadBytes = null;
       ready = true;
-      if (query) await doSearch(query);
+      if (query) await liveSearch.run(query);
     } catch (e) {
-      if (gen !== generation) return;
+      if (gen !== loadGeneration) return;
       loadError = `Failed to load model: ${e}`;
       modelProgress = -1;
       loadBytes = null;
@@ -127,65 +146,22 @@
     switchModel(config);
   }
 
-  async function doSearch(q: string) {
-    if (!embeddingsMatrix || !ready) return;
-    const config = manifest.models.find((m) => m.id === activeModelId);
-    if (!config) return;
-
-    const gen = ++generation;
-    try {
-      const queryVec = await embed(q, config);
-      if (gen !== generation) return;
-      const hits = search(queryVec, embeddingsMatrix, config.dim, 50);
-      await withFlip(() => {
-        results = hits.map((h) => ({
-          icon: manifest.icons[h.index],
-          score: h.score,
-          index: h.index,
-        }));
-      });
-    } catch (e) {
-      if (gen === generation) console.error("Search failed:", e);
-    }
-  }
-
-  function handleInput() {
-    if (searchTimeout) clearTimeout(searchTimeout);
-    searchTimeout = setTimeout(() => {
-      if (query.trim()) {
-        doSearch(query);
-      } else {
-        withFlip(() => { results = []; });
-      }
-    }, 150);
-  }
-
-  let searchTimeout: ReturnType<typeof setTimeout> | null = null;
-
   function handleKeydown(e: KeyboardEvent) {
-    if (e.key === "Escape") {
-      withFlip(() => {
-        query = "";
-        results = [];
-      });
-    }
+    if (e.key === "Escape") resetSearch();
+  }
+
+  function resetSearch() {
+    query = "";
+    liveSearch.clear();
   }
 
   function clearSearch() {
-    withFlip(() => {
-      query = "";
-      results = [];
-    });
+    resetSearch();
     inputRef?.focus();
   }
 
   function copyText(value: string, label: string) {
-    const done = () => showToast(label);
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(value).then(done, done);
-    } else {
-      done();
-    }
+    void copyToClipboard(value, label, showToast, navigator.clipboard);
   }
 
   // Curated with scripts/eval-prompts.mjs: each retrieves clearly relevant
@@ -216,7 +192,7 @@
 
   function runExample(q: string) {
     query = q;
-    doSearch(q);
+    void liveSearch.run(q);
   }
 
   let modelInfoOpen = $state(false);
@@ -242,7 +218,7 @@
       <input
         bind:this={inputRef}
         bind:value={query}
-        oninput={handleInput}
+        oninput={(e) => liveSearch.type(e.currentTarget.value)}
         onkeydown={handleKeydown}
         placeholder="Describe an icon by meaning..."
         disabled={!ready}
