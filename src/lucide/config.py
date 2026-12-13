@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 # Default Lucide tag to use when building the icon database
-DEFAULT_LUCIDE_TAG = "1.84.0"
+DEFAULT_LUCIDE_TAG = "1.88.0"
 
 # Default size for the LRU cache used by lucide_icon function
 DEFAULT_ICON_CACHE_SIZE = 128
