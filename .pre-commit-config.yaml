@@ -17,7 +17,7 @@ repos:
     args: [--pytest]
   - id: trailing-whitespace
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  rev: v0.17.6
+  rev: v0.17.7
   hooks:
   - id: ruff
     args: [--fix, --exit-non-zero-on-fix]
@@ -40,6 +40,6 @@ repos:
   - id: pretty-format-yaml
     args: [--autofix, --indent, '2']
 - repo: https://github.com/astral-sh/ty-pre-commit
-  rev: v1.2.0
+  rev: v1.4.0
   hooks:
   - id: ty
