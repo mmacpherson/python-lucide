@@ -673,6 +673,8 @@ INSERT INTO "icon_categories" VALUES('between-vertical-start','design');
 INSERT INTO "icon_categories" VALUES('between-vertical-start','layout');
 INSERT INTO "icon_categories" VALUES('biceps-flexed','emoji');
 INSERT INTO "icon_categories" VALUES('biceps-flexed','sports');
+INSERT INTO "icon_categories" VALUES('big-wave','nature');
+INSERT INTO "icon_categories" VALUES('big-wave','weather');
 INSERT INTO "icon_categories" VALUES('binary','development');
 INSERT INTO "icon_categories" VALUES('binary','text');
 INSERT INTO "icon_categories" VALUES('binoculars','nature');
@@ -2136,6 +2138,8 @@ INSERT INTO "icon_categories" VALUES('house-arrow-right','buildings');
 INSERT INTO "icon_categories" VALUES('house-arrow-right','home');
 INSERT INTO "icon_categories" VALUES('house-cog','buildings');
 INSERT INTO "icon_categories" VALUES('house-cog','home');
+INSERT INTO "icon_categories" VALUES('house-crack-ground','buildings');
+INSERT INTO "icon_categories" VALUES('house-crack-ground','nature');
 INSERT INTO "icon_categories" VALUES('house-heart','buildings');
 INSERT INTO "icon_categories" VALUES('house-heart','home');
 INSERT INTO "icon_categories" VALUES('house-plug','buildings');
@@ -2696,7 +2700,11 @@ INSERT INTO "icon_categories" VALUES('motorbike','transportation');
 INSERT INTO "icon_categories" VALUES('mound-shovel','nature');
 INSERT INTO "icon_categories" VALUES('mound-shovel','tools');
 INSERT INTO "icon_categories" VALUES('mountain','nature');
+INSERT INTO "icon_categories" VALUES('mountain','sports');
+INSERT INTO "icon_categories" VALUES('mountain','travel');
 INSERT INTO "icon_categories" VALUES('mountain-snow','nature');
+INSERT INTO "icon_categories" VALUES('mountain-snow','sports');
+INSERT INTO "icon_categories" VALUES('mountain-snow','travel');
 INSERT INTO "icon_categories" VALUES('mouse','devices');
 INSERT INTO "icon_categories" VALUES('mouse-left','devices');
 INSERT INTO "icon_categories" VALUES('mouse-off','devices');
@@ -4248,6 +4256,9 @@ INSERT INTO "icon_categories" VALUES('virus-off','science');
 INSERT INTO "icon_categories" VALUES('virus-off','security');
 INSERT INTO "icon_categories" VALUES('voicemail','communication');
 INSERT INTO "icon_categories" VALUES('voicemail','devices');
+INSERT INTO "icon_categories" VALUES('volcano','nature');
+INSERT INTO "icon_categories" VALUES('volcano','travel');
+INSERT INTO "icon_categories" VALUES('volcano','weather');
 INSERT INTO "icon_categories" VALUES('volleyball','sports');
 INSERT INTO "icon_categories" VALUES('volleyball','travel');
 INSERT INTO "icon_categories" VALUES('volume','communication');
@@ -7889,6 +7900,17 @@ INSERT INTO "icon_tags" VALUES('biceps-flexed','muscular');
 INSERT INTO "icon_tags" VALUES('biceps-flexed','strong');
 INSERT INTO "icon_tags" VALUES('biceps-flexed','toned');
 INSERT INTO "icon_tags" VALUES('biceps-flexed','working out');
+INSERT INTO "icon_tags" VALUES('big-wave','coast');
+INSERT INTO "icon_tags" VALUES('big-wave','disaster');
+INSERT INTO "icon_tags" VALUES('big-wave','flood');
+INSERT INTO "icon_tags" VALUES('big-wave','hazard');
+INSERT INTO "icon_tags" VALUES('big-wave','ocean');
+INSERT INTO "icon_tags" VALUES('big-wave','sea');
+INSERT INTO "icon_tags" VALUES('big-wave','surf');
+INSERT INTO "icon_tags" VALUES('big-wave','swell');
+INSERT INTO "icon_tags" VALUES('big-wave','tide');
+INSERT INTO "icon_tags" VALUES('big-wave','tsunami');
+INSERT INTO "icon_tags" VALUES('big-wave','water');
 INSERT INTO "icon_tags" VALUES('binary','boolean');
 INSERT INTO "icon_tags" VALUES('binary','code');
 INSERT INTO "icon_tags" VALUES('binary','computer');
@@ -21887,6 +21909,21 @@ INSERT INTO "icon_tags" VALUES('house-cog','residence');
 INSERT INTO "icon_tags" VALUES('house-cog','settings');
 INSERT INTO "icon_tags" VALUES('house-cog','sprocket');
 INSERT INTO "icon_tags" VALUES('house-cog','tools');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','architecture');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','building');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','damage');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','disaster');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','earthquake');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','fracture');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','hazard');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','home');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','homepage');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','insurance');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','living');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','quake');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','residence');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','seismic');
+INSERT INTO "icon_tags" VALUES('house-crack-ground','tremor');
 INSERT INTO "icon_tags" VALUES('house-heart','abode');
 INSERT INTO "icon_tags" VALUES('house-heart','architecture');
 INSERT INTO "icon_tags" VALUES('house-heart','building');
@@ -26776,12 +26813,48 @@ INSERT INTO "icon_tags" VALUES('mound-shovel','soil');
 INSERT INTO "icon_tags" VALUES('mound-shovel','spade');
 INSERT INTO "icon_tags" VALUES('mound-shovel','stockpile');
 INSERT INTO "icon_tags" VALUES('mound-shovel','treasure');
+INSERT INTO "icon_tags" VALUES('mountain','alpine');
+INSERT INTO "icon_tags" VALUES('mountain','altitude');
+INSERT INTO "icon_tags" VALUES('mountain','cliff');
 INSERT INTO "icon_tags" VALUES('mountain','climb');
+INSERT INTO "icon_tags" VALUES('mountain','elevation');
 INSERT INTO "icon_tags" VALUES('mountain','hike');
+INSERT INTO "icon_tags" VALUES('mountain','hiking');
+INSERT INTO "icon_tags" VALUES('mountain','landscape');
+INSERT INTO "icon_tags" VALUES('mountain','mountaineering');
+INSERT INTO "icon_tags" VALUES('mountain','outdoors');
+INSERT INTO "icon_tags" VALUES('mountain','peak');
+INSERT INTO "icon_tags" VALUES('mountain','ridge');
 INSERT INTO "icon_tags" VALUES('mountain','rock');
+INSERT INTO "icon_tags" VALUES('mountain','summit');
+INSERT INTO "icon_tags" VALUES('mountain','terrain');
+INSERT INTO "icon_tags" VALUES('mountain','trekking');
+INSERT INTO "icon_tags" VALUES('mountain','wilderness');
 INSERT INTO "icon_tags" VALUES('mountain-snow','alpine');
+INSERT INTO "icon_tags" VALUES('mountain-snow','altitude');
+INSERT INTO "icon_tags" VALUES('mountain-snow','cliff');
 INSERT INTO "icon_tags" VALUES('mountain-snow','climb');
-INSERT INTO "icon_tags" VALUES('mountain-snow','snow');
+INSERT INTO "icon_tags" VALUES('mountain-snow','cold');
+INSERT INTO "icon_tags" VALUES('mountain-snow','elevation');
+INSERT INTO "icon_tags" VALUES('mountain-snow','glacier');
+INSERT INTO "icon_tags" VALUES('mountain-snow','hike');
+INSERT INTO "icon_tags" VALUES('mountain-snow','hiking');
+INSERT INTO "icon_tags" VALUES('mountain-snow','ice');
+INSERT INTO "icon_tags" VALUES('mountain-snow','landscape');
+INSERT INTO "icon_tags" VALUES('mountain-snow','mountaineering');
+INSERT INTO "icon_tags" VALUES('mountain-snow','outdoors');
+INSERT INTO "icon_tags" VALUES('mountain-snow','peak');
+INSERT INTO "icon_tags" VALUES('mountain-snow','resort');
+INSERT INTO "icon_tags" VALUES('mountain-snow','ridge');
+INSERT INTO "icon_tags" VALUES('mountain-snow','rock');
+INSERT INTO "icon_tags" VALUES('mountain-snow','ski');
+INSERT INTO "icon_tags" VALUES('mountain-snow','skiing');
+INSERT INTO "icon_tags" VALUES('mountain-snow','snowboarding');
+INSERT INTO "icon_tags" VALUES('mountain-snow','summit');
+INSERT INTO "icon_tags" VALUES('mountain-snow','terrain');
+INSERT INTO "icon_tags" VALUES('mountain-snow','trekking');
+INSERT INTO "icon_tags" VALUES('mountain-snow','wilderness');
+INSERT INTO "icon_tags" VALUES('mountain-snow','winter');
 INSERT INTO "icon_tags" VALUES('mouse','click');
 INSERT INTO "icon_tags" VALUES('mouse','device');
 INSERT INTO "icon_tags" VALUES('mouse','scroll');
@@ -40773,6 +40846,16 @@ INSERT INTO "icon_tags" VALUES('voicemail','phone');
 INSERT INTO "icon_tags" VALUES('voicemail','recording');
 INSERT INTO "icon_tags" VALUES('voicemail','reel');
 INSERT INTO "icon_tags" VALUES('voicemail','tape');
+INSERT INTO "icon_tags" VALUES('volcano','ash');
+INSERT INTO "icon_tags" VALUES('volcano','crater');
+INSERT INTO "icon_tags" VALUES('volcano','disaster');
+INSERT INTO "icon_tags" VALUES('volcano','eruption');
+INSERT INTO "icon_tags" VALUES('volcano','geology');
+INSERT INTO "icon_tags" VALUES('volcano','hazard');
+INSERT INTO "icon_tags" VALUES('volcano','lava');
+INSERT INTO "icon_tags" VALUES('volcano','magma');
+INSERT INTO "icon_tags" VALUES('volcano','mountain');
+INSERT INTO "icon_tags" VALUES('volcano','nature');
 INSERT INTO "icon_tags" VALUES('volleyball','beach');
 INSERT INTO "icon_tags" VALUES('volleyball','bounce');
 INSERT INTO "icon_tags" VALUES('volleyball','embroidery');
@@ -45075,6 +45158,22 @@ INSERT INTO "icons" VALUES('biceps-flexed','<svg
   <path d="M9.964 6.825C8.019 7.977 9.5 13 8 15" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('big-wave','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 14c.6.5 1.2 1 2.5 1 .633 0 1.106-.128 1.5-.32" />
+  <path d="M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+  <path d="M2 7.383C4.583 5.313 6.397 3 10 3c1.984 0 3.63 1.083 3.946 2.504.06.27-.17.496-.446.496a1 1 0 1 0 0 9c3 0 3-2 6-2 1.3 0 1.9.5 2.5 1" />
+</svg>
+');
 INSERT INTO "icons" VALUES('binary','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -47526,8 +47625,8 @@ INSERT INTO "icons" VALUES('camcorder','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M12 14.472V18a2 2 0 01-2 2H5.914a2 2 0 01-2-2v-3.606" />
-  <path d="M12 16h8a2 2 0 002-2v-4a2 2 0 00-2-2h-6.341" />
+  <path d="M12 14.472V18a2 2 0 0 1-2 2H5.914a2 2 0 0 1-2-2v-3.606" />
+  <path d="M12 16h8a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-6.341" />
   <circle cx="8" cy="10" r="2" />
   <circle cx="8" cy="10" r="6" />
 </svg>
@@ -47543,11 +47642,11 @@ INSERT INTO "icons" VALUES('camcorder-off','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M10 10a2 2 0 11-2-2" />
-  <path d="M10.002 4.344A6 6 0 0113.659 8H20a2 2 0 012 2v4a2 2 0 01-.767 1.575" />
-  <path d="M12 14.472V18a2 2 0 01-2 2H5.914a2 2 0 01-2-2v-3.606" />
+  <path d="M10 10a2 2 0 1 1-2-2" />
+  <path d="M10.002 4.344A6 6 0 0 1 13.659 8H20a2 2 0 0 1 2 2v4a2 2 0 0 1-.767 1.575" />
+  <path d="M12 14.472V18a2 2 0 0 1-2 2H5.914a2 2 0 0 1-2-2v-3.606" />
   <path d="M12 16h4" />
-  <path d="M13.123 13.123a6 6 0 11-8.246-8.246" />
+  <path d="M13.123 13.123a6 6 0 1 1-8.246-8.246" />
   <path d="m2 2 20 20" />
 </svg>
 ');
@@ -59238,6 +59337,24 @@ INSERT INTO "icons" VALUES('house-cog','<svg
   <circle cx="18" cy="18" r="3" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('house-crack-ground','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 16-2.766 1.76a.5.5 0 0 0-.067.793l1.625 1.464a.5.5 0 0 1-.051.784L9 22" />
+  <path d="m12.961 16.32 1.215-4.534a1 1 0 0 0-.709-1.228l-1.936-.52a1 1 0 0 0-1.227.71l-1.15 4.303" />
+  <path d="M17.084 17.34a2 2 0 0 1-1.158-.032" />
+  <path d="m18.213 17.033 1.851-6.914a1.6 1.6 0 0 0-.232-1.331L15.657 2.68a1.6 1.6 0 0 0-2.002-.538l-6.667 3.2a1.6 1.6 0 0 0-.865 1.036L3.816 15" />
+  <path d="M2 15h6.838a1 1 0 0 1 .316.051l6.772 2.257a2 2 0 0 0 1.158.033L22 16" />
+</svg>
+');
 INSERT INTO "icons" VALUES('house-heart','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -64314,7 +64431,7 @@ INSERT INTO "icons" VALUES('mountain','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="m8 3 4 8 5-5 5 15H2z" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('mountain-snow','<svg
@@ -64328,8 +64445,8 @@ INSERT INTO "icons" VALUES('mountain-snow','<svg
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="m8 3 4 8 5-5 5 15H2z" />
-  <path d="M4.14 15.08q3.93-2.355 7.86.42c2.74 1.94 5.49 2 8.23.19" />
+  <path d="m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114" />
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" />
 </svg>
 ');
 INSERT INTO "icons" VALUES('mouse','<svg
@@ -77840,6 +77957,24 @@ INSERT INTO "icons" VALUES('voicemail','<svg
   <line x1="6" x2="18" y1="16" y2="16" />
 </svg>
 ');
+INSERT INTO "icons" VALUES('volcano','<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5V2" />
+  <path d="M19 3a3 3 0 0 0-2.83 2" />
+  <path d="M2 22c1.817-2.18 3.378-4.49 4.551-7a24.6 24.6 0 0 0 1.794-5.316.856.856 0 0 1 1.26-.566l.88.472a3 3 0 0 0 3.03 0l.878-.47a.856.856 0 0 1 1.261.565A25 25 0 0 0 17.942 16c1.104 2.127 2.485 4.112 4.058 6" />
+  <path d="M5 3a3 3 0 0 1 2.83 2" />
+  <path d="M6.551 15H9a2 2 0 0 1 2 2v1a2 2 0 0 0 4 0v-1a1 1 0 0 1 1-1h1.942" />
+</svg>
+');
 INSERT INTO "icons" VALUES('volleyball','<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -79026,7 +79161,7 @@ INSERT INTO "icons" VALUES('zoom-out','<svg
 </svg>
 ');
 CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-INSERT INTO "metadata" VALUES('version','1.88.0');
+INSERT INTO "metadata" VALUES('version','1.91.0');
 CREATE UNIQUE INDEX idx_alias ON icon_aliases(alias);
 CREATE INDEX idx_category ON icon_categories(category, name);
 CREATE INDEX idx_tag ON icon_tags(tag, name);
