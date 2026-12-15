@@ -30,6 +30,7 @@
         "between-vertical-end",
         "between-vertical-start",
         "biceps-flexed",
+        "big-wave",
         "binary",
         "biohazard",
         "birdhouse",
@@ -362,6 +363,7 @@
         "vegan",
         "virus",
         "virus-off",
+        "volcano",
         "volume",
         "volume-x",
         "wallpaper",
@@ -1837,6 +1839,7 @@
         "doghouse",
         "fence",
         "house",
+        "house-crack-ground",
         "house-heart",
         "houses",
         "rocking-chair",
@@ -3551,6 +3554,10 @@
     "biceps-flexed": [
       0.04911,
       0.92415
+    ],
+    "big-wave": [
+      0.53361,
+      -4.73972
     ],
     "binary": [
       0.09485,
@@ -6831,6 +6838,10 @@
     "house-cog": [
       -3.32031,
       -4.65176
+    ],
+    "house-crack-ground": [
+      -2.12518,
+      1.6411
     ],
     "house-heart": [
       -2.21858,
@@ -11212,6 +11223,10 @@
       -2.61039,
       -0.36169
     ],
+    "volcano": [
+      -2.10647,
+      2.43603
+    ],
     "volleyball": [
       0.22646,
       1.5856
@@ -11496,6 +11511,7 @@
   "placed": [
     "app-window-mac-x",
     "app-window-x",
+    "big-wave",
     "bug-stop",
     "bug-x",
     "calendar-rss",
@@ -11507,6 +11523,7 @@
     "grid-lines-horizontal",
     "grid-lines-vertical",
     "hands-folded",
+    "house-crack-ground",
     "house-plus-center",
     "image-exclamation-point",
     "link-broken",
@@ -11534,7 +11551,8 @@
     "rectangle-vertical-arrow-down",
     "search-sparkles",
     "square-list",
-    "user-round-stethoscope"
+    "user-round-stethoscope",
+    "volcano"
   ],
   "generated_at": "2026-12-03T17:14:05.765378+00:00",
   "naming_model": "gemini-2.5-flash",
