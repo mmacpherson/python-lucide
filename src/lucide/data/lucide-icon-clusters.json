@@ -589,6 +589,7 @@
         "belarusian-ruble",
         "bitcoin",
         "circle-dollar-sign",
+        "circle-dollar-sign-off",
         "circle-euro",
         "circle-pound-sterling",
         "coins",
@@ -1232,6 +1233,8 @@
         "bone",
         "cat",
         "dog",
+        "duck",
+        "leather",
         "origami",
         "panda",
         "paw-print",
@@ -1309,6 +1312,7 @@
         "citrus",
         "cooking-pot",
         "egg",
+        "egg-crack",
         "egg-fried",
         "fish-symbol",
         "groceries",
@@ -1457,6 +1461,7 @@
         "circle-off",
         "circle-slash",
         "circle-slash-2",
+        "circle-small-off",
         "copy-slash",
         "eye-off",
         "flag-off",
@@ -1566,6 +1571,7 @@
         "drill",
         "gavel",
         "hammer",
+        "hammer-ball-peen",
         "hard-hat",
         "mound-shovel",
         "pickaxe",
@@ -1577,6 +1583,7 @@
         "sword",
         "tool-case",
         "toolbox",
+        "trowel",
         "wrench"
       ],
       "theme": "Tools and Construction Equipment"
@@ -1811,7 +1818,8 @@
         "church",
         "dome",
         "landmark",
-        "mosque"
+        "mosque",
+        "wardrobe"
       ],
       "theme": "Architectural Landmarks And Buildings"
     },
@@ -2019,7 +2027,9 @@
         "file-question-mark",
         "mail-question-mark",
         "package-question-mark",
-        "question-mark"
+        "question-mark",
+        "user-question-mark",
+        "user-round-question-mark"
       ],
       "theme": "Badges and Question Marks"
     },
@@ -2142,6 +2152,7 @@
         "circle-x",
         "clipboard-minus",
         "clipboard-x",
+        "clock-x",
         "copy-minus",
         "copy-x",
         "delete",
@@ -2244,6 +2255,7 @@
         "equal-approximately",
         "equal-approximately-not",
         "equal-not",
+        "folder-box",
         "menu",
         "radical",
         "square-divide",
@@ -2261,6 +2273,7 @@
         "table-cells-merge",
         "table-cells-split",
         "table-columns-split",
+        "table-dictionary",
         "table-properties",
         "table-rows-split"
       ],
@@ -2307,6 +2320,7 @@
         "blocks",
         "boxes",
         "circle-pile",
+        "circles-small",
         "columns-2",
         "columns-2-plus-left",
         "columns-2-plus-right",
@@ -2649,6 +2663,7 @@
     },
     "110": {
       "icons": [
+        "shield-arrow-right-enter",
         "square-arrow-down-enter",
         "square-arrow-down-left-enter",
         "square-arrow-down-right-enter",
@@ -4619,6 +4634,10 @@
       3.09908,
       2.78627
     ],
+    "circle-dollar-sign-off": [
+      3.00081,
+      2.84005
+    ],
     "circle-dot": [
       -1.24217,
       -1.36726
@@ -4831,6 +4850,10 @@
       -0.14225,
       -1.00682
     ],
+    "circle-small-off": [
+      -3.99085,
+      -0.39852
+    ],
     "circle-speed-lines": [
       0.14118,
       -0.61358
@@ -4854,6 +4877,10 @@
     "circle-x": [
       -2.3528,
       -2.14066
+    ],
+    "circles-small": [
+      0.38779,
+      -1.64814
     ],
     "circuit-board": [
       -2.82221,
@@ -5010,6 +5037,10 @@
     "clock-plus": [
       -2.67897,
       -5.5659
+    ],
+    "clock-x": [
+      -2.44251,
+      -2.35132
     ],
     "closed-caption": [
       -0.99681,
@@ -5595,6 +5626,10 @@
       -3.90201,
       2.29152
     ],
+    "duck": [
+      -3.23803,
+      2.09543
+    ],
     "dumbbell": [
       0.09101,
       0.84271
@@ -5630,6 +5665,10 @@
     "egg": [
       -3.778,
       2.43451
+    ],
+    "egg-crack": [
+      -3.86674,
+      2.43939
     ],
     "egg-fried": [
       -3.90297,
@@ -6123,6 +6162,10 @@
       -1.60096,
       -3.32861
     ],
+    "folder-box": [
+      -0.38531,
+      -1.82569
+    ],
     "folder-check": [
       -3.63073,
       -3.56495
@@ -6610,6 +6653,10 @@
     "hammer": [
       -0.42007,
       0.97545
+    ],
+    "hammer-ball-peen": [
+      -0.41464,
+      0.96717
     ],
     "hand": [
       -0.01024,
@@ -7166,6 +7213,10 @@
     "leafy-green": [
       -3.33183,
       2.73838
+    ],
+    "leather": [
+      -2.97276,
+      1.94876
     ],
     "lectern": [
       -5.9866,
@@ -9403,6 +9454,10 @@
       -6.53365,
       -2.15861
     ],
+    "shield-arrow-right-enter": [
+      1.9003,
+      -5.4491
+    ],
     "shield-ban": [
       -6.57655,
       -2.1548
@@ -10515,6 +10570,10 @@
       0.63533,
       -2.5482
     ],
+    "table-dictionary": [
+      0.61555,
+      -2.5935
+    ],
     "table-of-contents": [
       -0.54469,
       -2.62522
@@ -10911,6 +10970,10 @@
       0.41059,
       1.08488
     ],
+    "trowel": [
+      -0.38049,
+      0.9235
+    ],
     "truck": [
       -1.08031,
       2.14516
@@ -11043,6 +11106,10 @@
       -5.1687,
       -2.28561
     ],
+    "user-question-mark": [
+      -3.15417,
+      -3.11759
+    ],
     "user-round": [
       -5.23517,
       -2.38393
@@ -11086,6 +11153,10 @@
     "user-round-plus": [
       -5.1829,
       -2.32309
+    ],
+    "user-round-question-mark": [
+      -3.2021,
+      -3.05136
     ],
     "user-round-search": [
       -5.13672,
@@ -11278,6 +11349,10 @@
     "wand-sparkles": [
       -1.0619,
       3.8131
+    ],
+    "wardrobe": [
+      -1.74791,
+      1.77428
     ],
     "warehouse": [
       -1.47645,
@@ -11517,15 +11592,24 @@
     "calendar-rss",
     "camcorder",
     "camcorder-off",
+    "circle-dollar-sign-off",
     "circle-list",
+    "circle-small-off",
+    "circles-small",
+    "clock-x",
     "display-port",
+    "duck",
+    "egg-crack",
+    "folder-box",
     "grid-lines",
     "grid-lines-horizontal",
     "grid-lines-vertical",
+    "hammer-ball-peen",
     "hands-folded",
     "house-crack-ground",
     "house-plus-center",
     "image-exclamation-point",
+    "leather",
     "link-broken",
     "link-horizontal",
     "link-horizontal-broken",
@@ -11550,9 +11634,15 @@
     "persons-holding-hands",
     "rectangle-vertical-arrow-down",
     "search-sparkles",
+    "shield-arrow-right-enter",
     "square-list",
+    "table-dictionary",
+    "trowel",
+    "user-question-mark",
+    "user-round-question-mark",
     "user-round-stethoscope",
-    "volcano"
+    "volcano",
+    "wardrobe"
   ],
   "generated_at": "2026-12-03T17:14:05.765378+00:00",
   "naming_model": "gemini-2.5-flash",
