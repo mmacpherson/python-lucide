@@ -17,7 +17,7 @@ icons](https://lucide.dev/) as SVG strings. Just import and use any Lucide icon
 in your Python projects, with no javascript in sight.
 
 ## Features
-- 🎨 **Access 2,100+ Lucide icons** directly from Python
+- 🎨 **Access 2,200+ Lucide icons** directly from Python
 - 🔍 **Semantic search** - find icons by meaning, in the terminal or [in the browser](https://mmacpherson.github.io/python-lucide/)
 - 🛠 **Customize icons** with classes, sizes, colors, and other SVG attributes
 - 🚀 **Framework-friendly** with examples for FastHTML, Flask, Django, and more
