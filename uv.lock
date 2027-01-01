@@ -1500,19 +1500,19 @@ wheels = [
 
 [[package]]
 name = "raso"
-version = "0.2.0"
+version = "0.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/42/41/79732c961d69c811739c19e2b3b209598d4cd0984ec09f4d4cd7cdf301e2/raso-0.2.0.tar.gz", hash = "sha256:8fd5afe143b901c4967356bdc6e4b60de43dc31e8fbd8ae63d85c71fa879907a", size = 123396, upload-time = "2026-12-02T21:33:00.808Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/85/0d/8f5e1bf3a01e3ea73e256298cbee14450d0457436fb93563c4116bd41b33/raso-0.4.1.tar.gz", hash = "sha256:8710c67b7ae97ce97ca25878da381a0eb9796de8de08fbca39491ad07a768145", size = 271729, upload-time = "2026-12-08T16:40:17.445Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/63/8d/9350d1622e9f1ea99d8e32dad4fea79dc97be49e86b5d8413d85fec9ec0a/raso-0.2.0-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:46d26d1c650150d3ae5a88ea52eb1aac4de2bdb3cc94ce2a7750e44362f7f280", size = 629255, upload-time = "2026-12-02T21:32:54.178Z" },
-    { url = "https://files.pythonhosted.org/packages/ca/dc/ee50e0679d279256f16c9ad23b15ca9f15e98e74c026e781461c6980d5a6/raso-0.2.0-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:20b117b00b367b74cc110d9ff5a1b530ef5398c43ba78a330be0bc93d4834580", size = 605637, upload-time = "2026-12-02T21:32:55.644Z" },
-    { url = "https://files.pythonhosted.org/packages/e3/47/94113d1f407e729b68b19e534617a53b8593ce42e4344e365dafa1de82d9/raso-0.2.0-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:6a5b41f20d645942c6825e9dfece96b602d13298326577c890ccdd3f5c86fc2a", size = 663055, upload-time = "2026-12-02T21:32:56.818Z" },
-    { url = "https://files.pythonhosted.org/packages/ba/64/6676357040dc7cd656d57aef529a039fec7e2f2f96cfc8b66a111655ea58/raso-0.2.0-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:bd70ba3cf5ad3ae2a373b5010ca47c4535063643030859e9ce6a585b4a49ed0c", size = 692841, upload-time = "2026-12-02T21:32:58.337Z" },
-    { url = "https://files.pythonhosted.org/packages/2d/6c/47c3bf7f06b337fa41a27f89a3e15d053d7129c86d1f2599a3e1d4f1797b/raso-0.2.0-cp311-abi3-win_amd64.whl", hash = "sha256:9e25b37d93616effec38d37be724ccaecdd69bc5c1258da2fc8a8c96e00e2418", size = 500695, upload-time = "2026-12-02T21:32:59.727Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/a0/33cdf6e008e95af187d28ce660ec3b21122db35cd368fb0977c47ade8395/raso-0.4.1-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:2f5bebf58f7e4eb665a3a90153d52fa133a65f7dc03b1cf17aa85f7c1081880f", size = 842695, upload-time = "2026-12-08T16:40:09.482Z" },
+    { url = "https://files.pythonhosted.org/packages/f0/0d/500d75d7a6dee3699c29b032bacfb1b0e9d2c14f35a686619a286d9dd3d5/raso-0.4.1-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:552f40e15ce668655e9c5db587d4a57dd4feaa384b61ff49f57c30b50895127f", size = 807400, upload-time = "2026-12-08T16:40:11.028Z" },
+    { url = "https://files.pythonhosted.org/packages/24/d8/27529391b8f6e71cd55e87a7f11c3a20a45717d37bbe4baa7a6c76fc02d3/raso-0.4.1-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:7c9d9235d546a2e6d1e2b31a5c004b90dacfee16c184dc6417520e98af5169bb", size = 877445, upload-time = "2026-12-08T16:40:12.934Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/d1/918553703ad2a5cf09d3e931961e9505b4362aa29325eda6a8c657c8a5e8/raso-0.4.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:9b801675d56a49eb43b609b47f04660239944e719775929bf44dc57526488422", size = 925194, upload-time = "2026-12-08T16:40:14.31Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/20/6e1edca7b5bac86d502cac7a8bd8951c027fb8284094e314855b0e16c660/raso-0.4.1-cp311-abi3-win_amd64.whl", hash = "sha256:3d7b6e3314df55b28b6d4dd505165e472d2f762d94cd8c31dd150fd21efb3666", size = 712946, upload-time = "2026-12-08T16:40:15.907Z" },
 ]
 
 [[package]]
